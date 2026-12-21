@@ -194,12 +194,6 @@ tarp_header(
           <p>Certified K9 officer, creator, and founder. His streams and community work started the Bridge the Gap movement.</p>
           <span class="partner-link">View socials and merch</span>
         </a>
-        <a class="partner-card" href="/partner/samc/">
-          <p class="eyebrow">In-city medical</p>
-          <h3>SAMC</h3>
-          <p>San Andreas Medical Center staff portal. Clock in, train, and run the hospital from the TARP medical department.</p>
-          <span class="partner-link">Open the SAMC portal</span>
-        </a>
         <a class="partner-card partner-serve" href="https://www.servefirstfoundation.org/home" target="_blank" rel="noopener noreferrer">
           <p class="eyebrow">501(c)(3) nonprofit</p>
           <h3>Serve First Foundation</h3>

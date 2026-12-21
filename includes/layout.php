@@ -68,7 +68,6 @@ function tarp_footer(bool $streamers = false): void
       <a href="/join.php">How to Join</a>
       <a href="/streamers.php">Streamers</a>
       <a href="/messer.php">Officer Messer</a>
-      <a href="/partner/samc/">SAMC</a>
       <a href="https://messermerch.com/" target="_blank" rel="noopener noreferrer">Merch</a>
       <a href="https://www.servefirstfoundation.org/home" target="_blank" rel="noopener noreferrer">Serve First Foundation</a>
       <a href="https://discord.gg/officermesser" target="_blank" rel="noopener noreferrer">Discord</a>
