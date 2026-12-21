@@ -54,7 +54,7 @@ function tarp_header(string $title, string $description, string $active = 'home'
     <?php
 }
 
-function tarp_footer(bool $streamers = false): void
+function tarp_footer(bool $streamers = false, array $scripts = []): void
 {
     ?>
   <footer class="site-footer">
@@ -79,6 +79,9 @@ function tarp_footer(bool $streamers = false): void
   <?php if ($streamers): ?>
   <script src="/streamers.js?v=3"></script>
   <?php endif; ?>
+  <?php foreach ($scripts as $src): ?>
+  <script src="<?= tarp_h((string) $src) ?>"></script>
+  <?php endforeach; ?>
 </body>
 </html>
     <?php
