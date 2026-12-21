@@ -55,6 +55,7 @@ function changelog_history(): array
         ['1.0.48', '2026-12-21', 'Lemon uniform hidden', 'Hid the Lemon certification uniform while leaving the rest of Lemon in place.'],
         ['1.0.49', '2026-12-21', 'Wider staff uniforms', 'Widened the staff uniform cards so the clothing list fits without sideways scrolling.'],
         ['1.0.50', '2026-12-21', 'TARP partner path', 'Moved the staff portal to academyroleplay.com/partner/samc so SAMC lives on the same site as The Academy Roleplay.'],
+        ['1.0.51', '2026-12-21', 'Three-wide uniforms', 'Showed rank and certification uniforms three across on desktop.'],
     ];
 }
 

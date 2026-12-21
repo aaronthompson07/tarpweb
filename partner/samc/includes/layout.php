@@ -44,7 +44,7 @@ function render_header(string $title, string $active, array $user, string $admin
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=<?= h(portal_version()) ?>">
 </head>
 <body class="portal-app">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -181,7 +181,7 @@ function render_patient_header(string $title, array $patient): void
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=<?= h(portal_version()) ?>">
 </head>
 <body class="portal-app">
   <a class="skip-link" href="#main">Skip to content</a>

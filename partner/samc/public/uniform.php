@@ -20,7 +20,7 @@ render_header('Uniform', 'uniform', $user);
 </section>
 
 <section class="section">
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <div class="section-head">
       <div>
         <p class="eyebrow">Your uniform</p>
