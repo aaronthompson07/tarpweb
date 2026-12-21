@@ -5,8 +5,5 @@ deployment:
     - /bin/cp -R * $DEPLOYPATH
     - /bin/cp -f .htaccess $DEPLOYPATH
     - /bin/cp -f .user.ini $DEPLOYPATH
-    - /bin/chmod 644 $DEPLOYPATH/.htaccess
-    - /bin/chmod 644 $DEPLOYPATH/.user.ini
-    - /bin/chmod 644 $DEPLOYPATH/index.php
-    - /bin/chmod 644 $DEPLOYPATH/styles.css
-    - /bin/chmod 644 $DEPLOYPATH/app.js
+    - /bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} \;
+    - /bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} \;

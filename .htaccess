@@ -1,14 +1,2 @@
-DirectoryIndex index.php index.html
-AddDefaultCharset UTF-8
-
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-
-  RewriteRule ^api/(stats|streamers|messer)/?$ api/$1.php [QSA,L]
-
-  RewriteCond %{REQUEST_URI} !/partner/samc/public/ [NC]
-  RewriteRule ^partner/samc/?$ partner/samc/public/index.php [QSA,L]
-
-  RewriteCond %{REQUEST_URI} !/partner/samc/public/ [NC]
-  RewriteRule ^partner/samc/(.*)$ partner/samc/public/$1 [QSA,L]
-</IfModule>
+RewriteEngine Off
+DirectoryIndex index.html index.php

@@ -1,0 +1,4 @@
+.htaccess text eol=lf
+.user.ini text eol=lf
+.cpanel.yml text eol=lf
+*.php text eol=lf
