@@ -76,9 +76,9 @@ function tarp_footer(bool $streamers = false): void
     <p class="fine-print">Not affiliated with Rockstar Games or Take-Two Interactive. FiveM is a multiplayer modification for Grand Theft Auto V.</p>
   </footer>
 
-  <script src="/app.js"></script>
+  <script src="/app.js?v=3"></script>
   <?php if ($streamers): ?>
-  <script src="/streamers.js"></script>
+  <script src="/streamers.js?v=3"></script>
   <?php endif; ?>
 </body>
 </html>
