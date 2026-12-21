@@ -57,6 +57,7 @@ try {
     header('Content-Type: text/html; charset=UTF-8');
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SAMC setup</title></head><body>';
     echo '<h1>SAMC could not open the database</h1>';
+    echo '<p>Place config.php above public_html (example: /home/academyr/config.php) using the site config.example.php.</p>';
     echo '<p>' . htmlspecialchars($exception->getMessage(), ENT_QUOTES, 'UTF-8') . '</p>';
     echo '</body></html>';
     exit;

@@ -5,6 +5,9 @@ deployment:
     - /bin/cp -R * $DEPLOYPATH
     - /bin/cp -f .htaccess $DEPLOYPATH
     - /bin/cp -f .user.ini $DEPLOYPATH
+    - if [ -f $DEPLOYPATH/partner/samc/config.php ] && [ ! -f /home/academyr/config.php ]; then /bin/mv $DEPLOYPATH/partner/samc/config.php /home/academyr/config.php; fi
+    - if [ -f $DEPLOYPATH/config.php ] && [ ! -f /home/academyr/config.php ]; then /bin/mv $DEPLOYPATH/config.php /home/academyr/config.php; fi
+    - /bin/rm -f $DEPLOYPATH/config.php $DEPLOYPATH/partner/samc/config.php
     - /bin/rm -f $DEPLOYPATH/server.py $DEPLOYPATH/start.bat $DEPLOYPATH/router.php $DEPLOYPATH/web.config
     - /bin/rm -f $DEPLOYPATH/index.html $DEPLOYPATH/join.html $DEPLOYPATH/messer.html $DEPLOYPATH/streamers.html
     - /bin/rm -f $DEPLOYPATH/includes/web.config $DEPLOYPATH/storage/web.config
@@ -13,3 +16,4 @@ deployment:
     - /bin/rm -rf $DEPLOYPATH/partner/samc/assets
     - /bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} \;
     - /bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} \;
+    - if [ -f /home/academyr/config.php ]; then /bin/chmod 600 /home/academyr/config.php; fi

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/tarp-store.php';
+
 const TARP_USER_AGENT = 'TARP-Website/1.0';
 const TARP_STATS_CACHE = 10;
 const TARP_STREAMER_CACHE = 30;
@@ -18,6 +20,11 @@ function tarp_cache_dir(): string
 
 function tarp_cache_get(string $name, int $seconds): ?array
 {
+    $fromDb = tarp_cache_read($name, $seconds);
+    if ($fromDb !== null) {
+        return $fromDb;
+    }
+
     $path = tarp_cache_dir() . DIRECTORY_SEPARATOR . $name . '.json';
     if (!is_file($path)) {
         return null;
@@ -31,10 +38,14 @@ function tarp_cache_get(string $name, int $seconds): ?array
 
 function tarp_cache_set(string $name, array $payload): void
 {
-    file_put_contents(
-        tarp_cache_dir() . DIRECTORY_SEPARATOR . $name . '.json',
-        json_encode($payload, JSON_UNESCAPED_SLASHES)
-    );
+    tarp_cache_write($name, $payload);
+    $dir = tarp_cache_dir();
+    if (is_dir($dir) && is_writable($dir)) {
+        file_put_contents(
+            $dir . DIRECTORY_SEPARATOR . $name . '.json',
+            json_encode($payload, JSON_UNESCAPED_SLASHES)
+        );
+    }
 }
 
 function tarp_curl_request(string $url, string $method, float $timeout, array $headers, ?string $body = null): string
@@ -123,29 +134,29 @@ function tarp_http_post_json(string $url, array $payload, array $headers = [], f
 
 function tarp_servers(): array
 {
-    return [
-        [
-            'id' => 'partnered',
-            'name' => 'Partnered',
-            'code' => 'xlzaylm',
-            'fallback' => 'http://143.20.58.21:30120/',
-            'defaultMax' => 310,
-        ],
-        [
-            'id' => 'ambassador',
-            'name' => 'Ambassador',
-            'code' => 'y9vd5d9',
-            'fallback' => 'http://178.239.199.82:30120/',
-            'defaultMax' => 310,
-        ],
-        [
-            'id' => 'outbreak',
-            'name' => 'Outbreak',
-            'code' => '3ygaoj8',
-            'fallback' => 'http://178.239.199.133:30120/',
-            'defaultMax' => 280,
-        ],
-    ];
+    try {
+        tarp_ensure();
+        $rows = app_db()->query(
+            'SELECT id, name, code, fallback, default_max FROM tarp_servers ORDER BY sort_order ASC, name ASC'
+        )->fetchAll();
+        $servers = [];
+        foreach ($rows as $row) {
+            $servers[] = [
+                'id' => (string) $row['id'],
+                'name' => (string) $row['name'],
+                'code' => (string) $row['code'],
+                'fallback' => (string) $row['fallback'],
+                'defaultMax' => (int) $row['default_max'],
+            ];
+        }
+        if ($servers !== []) {
+            return $servers;
+        }
+    } catch (Throwable $exception) {
+        // Fall back to the built-in list if MySQL is not ready yet.
+    }
+
+    return tarp_default_servers();
 }
 
 function tarp_resolve_endpoint(string $code, string $fallback): string
@@ -262,6 +273,25 @@ function tarp_stats(): array
 
 function tarp_streamer_roster(): array
 {
+    try {
+        tarp_ensure();
+        $rows = app_db()->query(
+            'SELECT name, login FROM tarp_streamers ORDER BY sort_order ASC, name ASC'
+        )->fetchAll();
+        $roster = [];
+        foreach ($rows as $row) {
+            $roster[] = [
+                'name' => (string) $row['name'],
+                'login' => (string) $row['login'],
+            ];
+        }
+        if ($roster !== []) {
+            return $roster;
+        }
+    } catch (Throwable $exception) {
+        // Fall back to the seed file if MySQL is not ready yet.
+    }
+
     $path = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'streamers.json';
     $decoded = json_decode((string) file_get_contents($path), true);
     return is_array($decoded) ? $decoded : [];
