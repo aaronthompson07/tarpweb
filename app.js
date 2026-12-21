@@ -48,12 +48,12 @@ function renderNetwork(payload) {
 
 async function loadStats() {
   try {
-    const response = await fetch("/api/stats", { cache: "no-store" });
+    const response = await fetch("/api/stats.php", { cache: "no-store" });
     if (!response.ok) throw new Error(`Stats request failed: ${response.status}`);
     const payload = await response.json();
     renderNetwork(payload);
   } catch (error) {
-    els.note.textContent = "Live stats need the local site server. Run start.bat, then refresh this page.";
+    els.note.textContent = "Live stats are unavailable right now.";
     document.querySelectorAll(".status").forEach((status) => {
       status.textContent = "Unavailable";
       status.classList.remove("online");
@@ -113,7 +113,7 @@ async function loadMesserTwitch() {
   if (!els.twitchBar) return;
 
   try {
-    const response = await fetch("/api/messer", { cache: "no-store" });
+    const response = await fetch("/api/messer.php", { cache: "no-store" });
     if (!response.ok) throw new Error(`Twitch request failed: ${response.status}`);
     renderMesserTwitch(await response.json());
   } catch (error) {

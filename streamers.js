@@ -58,14 +58,14 @@ function escapeHtml(value) {
 
 async function loadStreamers() {
   try {
-    const response = await fetch("/api/streamers", { cache: "no-store" });
+    const response = await fetch("/api/streamers.php", { cache: "no-store" });
     if (!response.ok) throw new Error(`Streamer request failed: ${response.status}`);
     const payload = await response.json();
     renderStreamers(payload.streamers || []);
     const stamp = payload.updatedAt ? new Date(payload.updatedAt) : new Date();
     note.textContent = `Last updated ${stamp.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })}`;
   } catch (error) {
-    note.textContent = "Live Twitch status needs the local site server. Run start.bat, then refresh this page.";
+    note.textContent = "Live Twitch status is unavailable right now.";
   }
 }
 
