@@ -5,5 +5,11 @@ deployment:
     - /bin/cp -R * $DEPLOYPATH
     - /bin/cp -f .htaccess $DEPLOYPATH
     - /bin/cp -f .user.ini $DEPLOYPATH
+    - /bin/rm -f $DEPLOYPATH/server.py $DEPLOYPATH/start.bat $DEPLOYPATH/router.php $DEPLOYPATH/web.config
+    - /bin/rm -f $DEPLOYPATH/index.html $DEPLOYPATH/join.html $DEPLOYPATH/messer.html $DEPLOYPATH/streamers.html
+    - /bin/rm -f $DEPLOYPATH/includes/web.config $DEPLOYPATH/storage/web.config
+    - /bin/rm -f $DEPLOYPATH/partner/samc/index.html
+    - /bin/rm -f $DEPLOYPATH/partner/samc/includes/web.config $DEPLOYPATH/partner/samc/storage/web.config
+    - /bin/rm -rf $DEPLOYPATH/partner/samc/assets
     - /bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} \;
     - /bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} \;

@@ -1,4 +1,4 @@
-DirectoryIndex index.php index.html
+DirectoryIndex index.php
 
 <IfModule mod_authz_core.c>
   <FilesMatch "^(config\.php|config\.example\.php)$">
