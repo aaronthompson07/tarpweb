@@ -1,0 +1,13 @@
+# Local secrets and live portal data
+config.php
+storage/ai.json
+storage/employees.json
+storage/timeclock.json
+storage/psych.json
+storage/fto.json
+storage/calendar.json
+storage/sops.json
+storage/carousel/*
+!storage/carousel/.htaccess
+storage/uniforms/*
+!storage/uniforms/.htaccess

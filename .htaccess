@@ -1,0 +1,49 @@
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+# Comment out the next line only if cPanel shows HTTP 500 after upload.
+Options -Indexes -MultiViews
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(router\.php|server\.py|start\.bat)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^(router\.php|server\.py|start\.bat)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # AutoSSL / Let's Encrypt must stay on HTTP.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  RewriteCond %{HTTP_HOST} !^127\.0\.0\.1
+  RewriteCond %{HTTP_HOST} !^\[::1\]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  RewriteRule ^\.git - [F,L]
+  RewriteRule ^(includes|storage)(/|$) - [F,L]
+  RewriteRule ^partner/samc/(includes|storage)(/|$) - [F,L]
+  RewriteRule ^partner/samc/config(\.example)?\.php$ - [F,L]
+
+  RewriteRule ^(index|join|streamers|messer)\.html$ /$1.php [R=301,L]
+
+  RewriteRule ^api/(stats|streamers|messer)/?$ api/$1.php [QSA,L]
+
+  RewriteCond %{THE_REQUEST} \s/+partner/samc/public/ [NC]
+  RewriteRule ^partner/samc/public/(.*)$ /partner/samc/$1 [R=301,L]
+
+  RewriteCond %{REQUEST_URI} !^/partner/samc/public/ [NC]
+  RewriteRule ^partner/samc/?$ partner/samc/public/index.php [QSA,L]
+
+  RewriteCond %{REQUEST_URI} !^/partner/samc/public/ [NC]
+  RewriteRule ^partner/samc/(.*)$ partner/samc/public/$1 [QSA,L]
+</IfModule>

@@ -1,0 +1,20 @@
+# Local secrets and generated data
+config.php
+partner/samc/config.php
+storage/*.json
+partner/samc/storage/ai.json
+partner/samc/storage/employees.json
+partner/samc/storage/timeclock.json
+partner/samc/storage/psych.json
+partner/samc/storage/fto.json
+partner/samc/storage/calendar.json
+partner/samc/storage/sops.json
+partner/samc/storage/carousel/*
+!partner/samc/storage/carousel/.htaccess
+partner/samc/storage/uniforms/*
+!partner/samc/storage/uniforms/.htaccess
+partner/samc/public/_local-session.php
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db

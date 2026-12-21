@@ -1,0 +1,2502 @@
+[
+    {
+        "id": "samc-standard-operating-guidelines",
+        "chapter": "Front Matter",
+        "title": "SAMC Standard Operating Guidelines",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "SAN ANDREAS MEDICAL CENTER"
+            },
+            {
+                "type": "p",
+                "text": "STANDARD OPERATING GUIDELINES"
+            },
+            {
+                "type": "p",
+                "text": "RULES & REGULATIONS"
+            },
+            {
+                "type": "image",
+                "file": "samc-logo.png",
+                "alt": "San Andreas Medical Center Central Hospital logo",
+                "caption": "San Andreas Medical Center — Central Hospital"
+            },
+            {
+                "type": "p",
+                "text": "The Academy RP - San Andreas Medical Center"
+            },
+            {
+                "type": "p",
+                "text": "Rules and Regulations/SOGs"
+            },
+            {
+                "type": "p",
+                "text": "Hospital Staff"
+            },
+            {
+                "type": "p",
+                "text": "Proposed Rev. 9 - August 31, 2026"
+            }
+        ]
+    },
+    {
+        "id": "document-guide",
+        "chapter": "Front Matter",
+        "title": "Document Guide",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "This book follows the Revised SAMC SOG 2026. Use the contents, page controls, or arrow keys to move through each section."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Mission Statements",
+                        "level": 0
+                    },
+                    {
+                        "text": "Definitions, Duty Status & Policy Interpretation (Added - Proposed Rev. 9)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Application, Training & Promotions",
+                        "level": 0
+                    },
+                    {
+                        "text": "Ethical Behavior and Hospital Staff Guidelines",
+                        "level": 0
+                    },
+                    {
+                        "text": "Rank Structure and Job Descriptions",
+                        "level": 0
+                    },
+                    {
+                        "text": "Roxwood, Staffing, Ride Alongs & FTO",
+                        "level": 0
+                    },
+                    {
+                        "text": "On-Duty, MedFlight & Off-Duty Requirements",
+                        "level": 0
+                    },
+                    {
+                        "text": "Hospital Armory - Prohibited Transfer or Distribution (Added - Proposed Rev. 9)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Time Cards, Bonuses, Prescriptions & Events",
+                        "level": 0
+                    },
+                    {
+                        "text": "Vehicle Authorization & Rank Compliance (Added - Proposed Rev. 9)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Take-Home Vehicles (Expanded - Proposed Rev. 9)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Treatment, Transport & Invoicing",
+                        "level": 0
+                    },
+                    {
+                        "text": "Discipline, General Misconduct & Gross Misconduct",
+                        "level": 0
+                    },
+                    {
+                        "text": "Advanced Medical System Guide",
+                        "level": 0
+                    },
+                    {
+                        "text": "Self Check Procedure",
+                        "level": 0
+                    },
+                    {
+                        "text": "Dispatch SOP",
+                        "level": 0
+                    },
+                    {
+                        "text": "Controlled Substance Prescription Protocol",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "san-andreas-medical-center-mission-statement",
+        "chapter": "Mission Statements",
+        "title": "San Andreas Medical Center Mission Statement",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "The mission of the San Andreas Medical Center is to serve the San Andreas Community by providing exceptional physical, emotional and spiritual care for each of our patients and their families."
+            }
+        ]
+    },
+    {
+        "id": "emergency-management-division-mission-statement",
+        "chapter": "Mission Statements",
+        "title": "Emergency Management Division Mission Statement",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "San Andreas Emergency Management Division will help prepare, safeguard and protect the residents and property of San Andreas. It is the mission of the Emergency Management Division to develop plans to help protect the residents and property of San Andreas from localized or widespread disaster incidents. The Division will accomplish this mission by developing and maintaining comprehensive emergency management plans, effectively training staff to administer these plans and collecting and communicating information for the elected officials, media, residents and other stakeholders."
+            }
+        ]
+    },
+    {
+        "id": "definitions-duty-status-policy-interpretation",
+        "chapter": "Definitions & Duty Status",
+        "title": "Definitions, Duty Status & Policy Interpretation",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "COMMAND / DEPARTMENT HEADS / HIGH COMMAND: For purposes of this SOP, SAMC Department Heads and Command Staff are the Chief Medical Officer (CMO), Chief Executive Officer (CEO), Chief Administrative Officer (CAO), and Chief Clinical Officer (CCO). Unless a section specifically states otherwise, the term High Command has the same meaning."
+            },
+            {
+                "type": "p",
+                "text": "HIGHEST-RANKING MEMBER ON DUTY: The on-duty SAMC member holding the highest position in the published SAMC Rank Structure. When two or more personnel hold the same rank, the member assigned command responsibility for that shift or scene shall have operational authority."
+            },
+            {
+                "type": "p",
+                "text": "ON DUTY: An employee is considered ON DUTY when they have activated their SAMC duty status and clocked into the SAMC Timeclock App. While on duty, the employee shall also remain logged into MDT and the appropriate radio channel unless temporarily prevented by a documented technical issue."
+            },
+            {
+                "type": "p",
+                "text": "OFF DUTY: An employee is considered OFF DUTY after they have clocked out of the SAMC Timeclock App and in-city duty/service system, logged out of MDT, left SAMC operational radio, changed out of the SAMC duty uniform, and returned all equipment required by policy."
+            },
+            {
+                "type": "p",
+                "text": "SELF CHECK STATUS: Personnel using an authorized Self Check remain ON DUTY and remain subject to all on-duty rules."
+            },
+            {
+                "type": "p",
+                "text": "POLICY EVASION: Changing duty status does not authorize conduct otherwise prohibited by this SOP. Personnel may not temporarily clock out, use another employee, alter registration/ownership, use a third party, or use any other technicality for the purpose of circumventing SAMC policy."
+            },
+            {
+                "type": "p",
+                "text": "CORE VALUES VS. DISCIPLINE: SAMC ethical values establish expected conduct; however, disciplinary action should identify the specific SOP, TARP rule, safety standard, order, or misconduct provision violated whenever practicable. A core value alone should not be used as the sole disciplinary charge when a specific violation can be identified."
+            }
+        ]
+    },
+    {
+        "id": "application-process",
+        "chapter": "Application, Training & Promotions",
+        "title": "Application Process",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "Applications for the San Andreas Medical Center (SAMC) are completed through the Discord Appy Bot. The applications will be located in the Application Center of the The Academy Roleplay Discord. Applications must be detailed and as informative as possible."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Application Minimum requirements:",
+                        "level": 0
+                    },
+                    {
+                        "text": "All word counts for questions that require them, must be met for consideration.",
+                        "level": 0
+                    },
+                    {
+                        "text": "All SAMC Department Heads will review the applications for the minimum requirements, as stated above.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If an applicant has met the above application minimum requirements, the applicant will be given notification of acceptance, instructions about the follow-up interview, and a copy of the SOP, from the Chief Medical Officer or the Chief Executive Officer, via Discord Direct Message. The applicant will also be given the The Academy Roleplay (TAPR) Discord role of SAMC Interviewee.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If an applicant has not met the above minimum requirements, the applicant will be given notification of denial from the Chief Medical Officer or the Chief Executive Officer, via Discord Direct Message.",
+                        "level": 0
+                    },
+                    {
+                        "text": "The Interview Process will be handled at a time to be determined by the Chief Medical Officer and/or the Chief Executive Officer. The interview should be held at a time that is convenient for all the SAMC Department Heads and the applicants.",
+                        "level": 0
+                    },
+                    {
+                        "text": "The interview will consist of standardized questions that each applicant will be asked. The SAMC Department Heads will assess the applicants on clarity of the answers and professional attitude during the interview process.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If the applicant satisfactorily answers the interview questions and conducts themselves in a manner that is expected of an SAMC member, they will be given access to the TARP Emergency Services Discord by the Chief Medical Officer or by the Chief Executive Officer. Upon confirmation that the applicant has proper access to the TARP Emergency Services Discord, a SAMC Department Head will assign the roles of SAMC Medical Student and SAMC Medical School.",
+                        "level": 1
+                    },
+                    {
+                        "text": "If an applicant does not satisfactorily answer the interview questions, or does not conduct themselves in a manner that is expected of an SAMC member, they will be given notification of denial from the Chief Medical Officer or the Chief Executive Officer, via Discord Direct Message and the The Academy Roleplay Discord role of SAMC Interviewee will be removed.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "accepted-applications",
+        "chapter": "Application, Training & Promotions",
+        "title": "Accepted Applications",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "All accepted applicants will be notified of their training times and locations via SAMC Announcements located in the SAMC Training Threads of the TARP Emergency Services Discord."
+            },
+            {
+                "type": "h3",
+                "text": "The structure for training is as follows"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Training Day 1 - Classroom, Roles, Pharmacy Supplies, Uniforms & EVOC (Ambulance and critical care unit). Training Day 1 must be completed within one week from the training start date.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Training Day 2 - Treating Patients at Central Hospital (Shadowed by FTO).",
+                        "level": 0
+                    },
+                    {
+                        "text": "Training Day 3 - Stabilizing on Scenes and Driving Ambulances (Riding with FTO)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Training Day 4 - Evaluation Day (Department Heads, Attending Physicians, and Doctors). A survey to assess learning and evaluate the training experience will be given at the end of training.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "All Medical Student training requirements must be completed within 30 calendar days of acceptance unless a written extension is approved by the Department Head before the deadline. Failure to complete training within the approved period may result in removal from the training program and require reapplication."
+            }
+        ]
+    },
+    {
+        "id": "promotion-structure",
+        "chapter": "Application, Training & Promotions",
+        "title": "Promotion Structure",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Promotion consideration is performance based and shall include activity, quality of RP, SOP compliance, disciplinary history, required training/certifications, leadership, professionalism, reliability, and departmental need. Meeting minimum requirements does not guarantee promotion.",
+                        "level": 0
+                    },
+                    {
+                        "text": "All promotions are subject to a 90-day promotional probation. During that period, failure to maintain activity requirements, SOP compliance, required certifications, assigned responsibilities, or satisfactory job performance may result in return to the employee's previous rank.",
+                        "level": 0
+                    },
+                    {
+                        "text": "You cannot receive a promotion while on active LOA",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Personnel shall not repeatedly solicit, pressure, or harass Command regarding promotion. A good-faith request for promotion requirements, performance feedback, or areas for improvement is permitted and shall not by itself negatively affect promotion consideration. Promotions remain performance based and will be announced through SAMC Announcements, the monthly SAMC Voice Call meeting, or direct Command contact when appropriate."
+            }
+        ]
+    },
+    {
+        "id": "volunteer-samc-role",
+        "chapter": "Application, Training & Promotions",
+        "title": "Volunteer SAMC Role",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "To qualify for the Volunteer SAMC role, you must have been in a role with SAMC for 10 months. You must be a resident or higher to qualify. You must still be active in discord and still pull a minimum 4 hrs. a month. In this role you forfeit any promotions until you come off this role and pull your normal full-time hours for a 60-day period. Any Exceptions to this has to be unanimously voted by all 4 Department Heads."
+            }
+        ]
+    },
+    {
+        "id": "ethical-behavior-on-off-duty",
+        "chapter": "Ethical Behavior & Staff Guidelines",
+        "title": "Ethical Behavior on/off-duty",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Practice Safety - Personnel shall not knowingly engage in conduct while representing SAMC that creates an unnecessary or unreasonable risk to patients, staff, civilians, or emergency responders.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Panics- Cannot be used while off duty. Panics are for on duty distress calls only if you are in danger. Panics do not qualify for ejections or any harm that is self inflicted. If caught doing so can result in disciplinary action up to termination.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Do the Right Thing - This is an SAMC core value requiring honesty, integrity, and responsible conduct. When discipline is considered, Command should cite the specific SOP, TARP rule, order, or misconduct provision violated rather than relying on this value alone.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Be the Expert – San Andreas Medical Center performs a vital life-saving mission in and around our community. Those we serve expect us to perform decisively and competently. Know your craft and execute with precision when called upon.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Be Professional – Be professional in all that you do. Your demeanor and actions must send a clear message that you respond to the “High Calling” of serving others.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Lead by Example - Set high standards, adhere to them, and maintain dignity and respect. Felony conduct is governed by the Felony Conduct standard below and shall be handled through the required disciplinary review process.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Be Responsive and Accountable - Act with urgency and clear focus on those we serve. SAMC's Duty to Act applies while an employee is ON DUTY or has been specifically activated for an authorized SAMC assignment. Off-duty employees do not gain emergency-service authority solely because they are SAMC members.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Be Nice – Always act with respect, kindness, patience, and consideration. This applies to not only our patients but also to our co-workers.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Make Fact-based Decisions – It is easy to let emotions cloud our judgments. Gather the facts and make a logical decision. Support Organizational Goals and Objectives – Find ways to enhance what you already do and work together as a team to accomplish organizations goals. Understand the goals and objectives and contribute to the team’s success.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Have Fun – The San Andreas Medical Center is a family made up of various types of personalities and experiences. It is ok to have fun as long as EVERYONE is having fun and it is not at the expense of anyone else. It will show if you aren’t!",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "In addition to the above acceptable behaviors, all members of the San Andreas Medical Center are required to be truthful in all official verbal and written communications and reports. Employees will be truthful in any court related testimony."
+            },
+            {
+                "type": "p",
+                "text": "FELONY CONDUCT: A substantiated felony under applicable San Andreas/TARP law shall result in termination from SAMC following the required disciplinary review. An allegation, arrest, or pending charge alone is not a final finding. For this policy, felony conduct is substantiated by conviction, plea, admission, final court disposition, or another final determination recognized by TARP rules or the RP Medical Team."
+            }
+        ]
+    },
+    {
+        "id": "hospital-staff-guidelines",
+        "chapter": "Ethical Behavior & Staff Guidelines",
+        "title": "Hospital Staff Guidelines",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Maintain professionalism in the hospital setting.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Medical RP only in the skybox. (IE: Opening up Roxwood Med, or answering permission to self check/self transport)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Ensure only hospital/EMS staff and patients are the only people to enter the patient treatment areas.",
+                        "level": 0
+                    },
+                    {
+                        "text": "All visitors must remain in the waiting area or outside of the hospital until patients are released from the hospital.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Visitors may only enter patient care areas when approved by medical staff in critical situations.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Be aware of surroundings at all times and respond appropriately to situations that may arise in the hospital setting.",
+                        "level": 0
+                    },
+                    {
+                        "text": "All SAMC Members are REQUIRED to go through EVOC training prior to driving an Ambulance and/or critical care unit.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If you are the only SAMC Staff on duty make sure Central is taken care of first then you can run calls. If a call comes in and the ER is clear of patients and none incoming you then are allowed to pull an ambo and run to an available call, once call is complete you would staff Central until another patient or call comes in.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "treatment-of-family-members-spouse-child-etc",
+        "chapter": "Ethical Behavior & Staff Guidelines",
+        "title": "Treatment of Family Members (Spouse, Child, Etc)",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "For purposes of this section, an eligible physician provider means Resident MD, Fellow MD, Attending Physician, or a Department Head serving in a physician role."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "When a family member of a medical staff member arrives for treatment and three (3) or more eligible physician providers are working the ER, the staff member related to the patient shall transfer care to another eligible physician provider.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If a staff member responds to a scene where a family member is a patient, the SAMC staff member shall stabilize and transport the patient as medically appropriate. Upon arrival at the ER, care shall be transferred to another eligible physician provider when one is available.",
+                        "level": 0
+                    },
+                    {
+                        "text": "When two (2) or fewer eligible physician providers are working the ER, the related SAMC staff member may treat the family member, provided full medical RP and normal documentation requirements are completed.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "treatment-of-hostage-scenes",
+        "chapter": "Ethical Behavior & Staff Guidelines",
+        "title": "Treatment of Hostage Scenes",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Upon arriving at a possible hostage situation, SAMC staff shall ensure the scene is safe for entering.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If possible, treat the hostage on scene to continue RP with that scene.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Should a hostage be brought into the ER by the hostage takers, the ER DR shall move the patient to a private room. The DR in charge shall carry out the RP to ensure not to break the RP of the hostage scene.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Once the scene is complete, the DR in charge shall discharge the patient as they would any other patient. Then, the DR may obtain a clothing description, person description of the hostage/hostage takers and may report it to law enforcement.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "rank-structure",
+        "chapter": "Rank Structure & Job Descriptions",
+        "title": "Rank Structure",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Chief Medical Officer - Gunnar Johnson",
+                        "level": 0
+                    },
+                    {
+                        "text": "Chief Executive Officer - Lexa Castiano",
+                        "level": 0
+                    },
+                    {
+                        "text": "Chief Administrative Officer - Rich Castiano",
+                        "level": 0
+                    },
+                    {
+                        "text": "Chief Clinical Officer - Cole Pierce",
+                        "level": 0
+                    },
+                    {
+                        "text": "Attending Physician - Valerik Grimhold",
+                        "level": 0
+                    },
+                    {
+                        "text": "Attending Physician - Rei Knievel",
+                        "level": 0
+                    },
+                    {
+                        "text": "Attending Physician- Adam Prophet",
+                        "level": 0
+                    },
+                    {
+                        "text": "Attending Physician- Jesus Perez",
+                        "level": 0
+                    },
+                    {
+                        "text": "Fellow MD",
+                        "level": 0
+                    },
+                    {
+                        "text": "Resident MD",
+                        "level": 0
+                    },
+                    {
+                        "text": "Physician Assistant",
+                        "level": 0
+                    },
+                    {
+                        "text": "Registered Nurse",
+                        "level": 0
+                    },
+                    {
+                        "text": "CNA",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "job-descriptions",
+        "chapter": "Rank Structure & Job Descriptions",
+        "title": "Job Descriptions",
+        "blocks": [
+            {
+                "type": "h3",
+                "text": "Chief Medical Officer"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Chief Medical Officer is the highest authority holder management official in the hospital management hierarchy of the San Andreas Medical Center and is directly responsible for proper and efficient operations of every medical center in the state. The Chief Medical Officer carries out the leadership duties for the hospital(s) in an exquisite and progressive manner as well as handles all dive training, rescue training, and keeps the roster up to date. The Chief Medical Officer reports to the City Manager and serves as the Emergency Management Co-Coordinator.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Chief Executive Officer"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Chief Executive Officer serves as second in command to the Chief Medical Officer and assists directly in planning, directing, managing, and overseeing the activities of Hospital Operations. This includes taking care of the profit loss financial statements, employee bonuses, time logs, management of medical supply inventory, the managing/handling of smooth administration of the hospital in support of the SAMC Department Head, coordinates assigned activities with outside agencies, keeps the roster up to date, and may represent the San Andreas Medical Center in the absence of the Chief Medical Officer.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Chief Administrative Officer"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Chief Administrative Officer is responsible for efficiently running the hospital, medical student training, overseeing staff recruitment, implementing regulations, and improving communication. The Chief Administrative Officer is responsible for making sure that students are completing their training in the amount of time given. The Chief Administrative Officer also keeps the roster up to date.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Chief Clinical Officer"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Chief Clinical Officer is responsible for the manning of the Roxwood Medical Center, in charge of the Mountain Rescue Training program, overseeing the clinical services, and assisting with promotion evaluations. They act as liaisons between governing boards, medical staff, and department heads and integrate the activities of all departments so they function as a whole. Following policies set by a governing board of trustees, administrators plan, organize, direct, control and coordinate medical and health services. The Chief Clinical Officer also keeps the roster up to date.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Attending Physician"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Attending Physician role is responsible for duties assigned. They are responsible to carry out all duties assigned to the best of their ability and to partner with their supervisors (Department Head Staff) if they have any question or concerns about policy or procedures.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Physician Relations"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Physician Relations Supervises the Doctors in the hospital to make sure that all policies are being followed and that training is being completed properly. The Physician Relations acts as a liaison between the doctors and the administration team to communicate any changes in the State and Federal regulations.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Assistant Physician Relations"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The Assistant Physician Relations is responsible for the morale of the hospital. They assist Physician Relations with making sure that any and all changes that have been made are being followed. They also are the voice of the hospital staff and take all issues that can’t be handled directly to the Physician Relations.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "roxwood-medical",
+        "chapter": "Roxwood, Staffing, Ride Alongs & FTO",
+        "title": "Roxwood Medical",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Roxwood Medical’s jurisdiction begins at Route 68, North.",
+                        "level": 0
+                    },
+                    {
+                        "text": "At no time should Roxwood Medical be open without SAMC staff at Central Medical.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Roxwood Medical may be opened ONLY when all of the following conditions are met: (1) at least three ambulances are operational between SAFR and SAMC, (2) at least three SAMC staff are on duty, and (3) at least two SAMC employees remain assigned to Central Medical.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "staffing-operations",
+        "chapter": "Roxwood, Staffing, Ride Alongs & FTO",
+        "title": "Staffing & Operations",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "When all Roxwood opening requirements above are satisfied, one SAMC staff member should operate from Roxwood. This staffing guideline does not override the requirement that at least two SAMC employees remain at Central or any other Roxwood opening requirement.",
+                        "level": 0
+                    },
+                    {
+                        "text": "MedFlight-trained personnel take priority due to longer response times.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If city calls become backed up, return to the city to assist.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ambulance-parking",
+        "chapter": "Roxwood, Staffing, Ride Alongs & FTO",
+        "title": "Ambulance Parking",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Ambulances may park under the canopy instead of the bay to avoid moving patients through the break room.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Ambulances may use the canopy only when doing so does not obstruct emergency access, patient movement, hospital entrances, or other active emergency units.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "Helicopter Operations"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Approved landing location established.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Helicopters can be pulled from the Coast Guard lot nearby.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Roxwood currently does not have a helipad.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ride-alongs",
+        "chapter": "Roxwood, Staffing, Ride Alongs & FTO",
+        "title": "Ride Alongs",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "All ride alongs shall fill out the Ride Along Request Form found in the #server-resources channel of the main discord.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Ride alongs shall not have a felony background. A background check will be ran before a ride along will be approved.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Ride alongs shall be dressed in appropriate attire IE Slack, dress shirt, closed toe shoes, safety vest.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Ride-alongs are observers only. They shall not operate SAMC vehicles, access the armory, possess SAMC-issued equipment, independently treat patients, access confidential records/MDT information, enter an unsafe scene, or represent themselves as SAMC personnel."
+            },
+            {
+                "type": "p",
+                "text": "Ride-along approval must be documented before the ride-along begins by at least one SAMC Department Head through the designated SAMC approval process. Verbal or assumed approval is not sufficient when documentation can reasonably be obtained."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "If an SAMC employee knowingly provides a ride-along to a person who has not received documented Department Head approval, the SAMC employee is subject to disciplinary action and the unauthorized ride-along will be ineligible for the SAMC Ride Along Program for three (3) months.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "transfer-policy",
+        "chapter": "Roxwood, Staffing, Ride Alongs & FTO",
+        "title": "Transfer Policy",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "No standing SAMC-to-SAFR transfer process is currently authorized. A transfer may occur only with written approval from an SAMC Department Head and the appropriate SAFR command representative. Without written approval, personnel must follow the normal separation, application, or rehire process required by the receiving department.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "samc-preceptor-fto",
+        "chapter": "Roxwood, Staffing, Ride Alongs & FTO",
+        "title": "SAMC Preceptor (FTO)",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "SAMC Preceptor’s are responsible for training the new Medical Students and making sure that they understand the SOG’s of SAMC and have appropriate RP.",
+                        "level": 0
+                    },
+                    {
+                        "text": "In order to become a preceptor (FTO) you must submit an application/LOI and complete the FTO training program.",
+                        "level": 0
+                    },
+                    {
+                        "text": "The FTO training program is conducted by one of the department heads and/or the Lead FTO.",
+                        "level": 0
+                    },
+                    {
+                        "text": "The FTO program consists of classroom instruction and a written examination. A score of 80% or higher is required to pass. One retest is permitted after remedial training. A second failed attempt requires the applicant to wait 30 days before reapplying to the FTO program.",
+                        "level": 0
+                    },
+                    {
+                        "text": "You may not be a FTO if on active discipline.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "when-arriving-on-duty",
+        "chapter": "On-Duty, MedFlight & Off-Duty",
+        "title": "When Arriving On Duty",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Wear your appropriate uniform for your occupation. You can do this in the locker room.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Ensure all appropriate security tools are gathered and operational for your shift.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Activate SAMC duty status, clock into the SAMC Timeclock App, log into MDT, and go on duty. Enter the appropriate radio channel as part of reporting for duty.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Announce that you are on duty",
+                        "level": 0
+                    },
+                    {
+                        "text": "Confer with your superior to see your assignment for the day.",
+                        "level": 0
+                    },
+                    {
+                        "text": "* If SAFR is short staffed or is not on shift, have an Ambo staged and ready.",
+                        "level": 0
+                    },
+                    {
+                        "text": "** Have a Medflight staged and ready to assist if SAFR requests assistance.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Fill out a timecard after each shift. All SAMC staff must complete at least 10 hours monthly. Falsifying timesheets or not fulfilling this requirement will result in disciplinary action up to termination from SAMC.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Have fun!",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "* Medical Student and up once EVOC training is complete."
+            }
+        ]
+    },
+    {
+        "id": "med-flight",
+        "chapter": "On-Duty, MedFlight & Off-Duty",
+        "title": "Med Flight",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "At no point will civilians ride along with you in MedFlight.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Routine MedFlight patrol/standby shall not exceed 30 consecutive airborne minutes. Active response, patient transport, search/rescue, or an ongoing scene is exempt from the 30-minute limit until the mission is complete, after which the aircraft shall return to normal operating limits.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Except during authorized takeoff, landing, hoist/repel operations, rescue operations, or another documented operational necessity, MedFlight shall maintain at least 75 feet of clearance above buildings.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Although you can pilot MedFlight by yourself it is highly recommended to have a 2nd pilot with you to help run the camera and work the repel line.",
+                        "level": 0
+                    },
+                    {
+                        "text": "You must be in MedFlight uniform whenever flying MedFlight.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Med Flight will NEVER be landed on any buildings that DO NOT have a helicopter pad or within city limits unless approved by Dept Head or High Command.",
+                        "level": 0
+                    },
+                    {
+                        "text": "FTO’s that are Medflight certified are permitted to help train others but not certify, that must come from High Command Staff",
+                        "level": 0
+                    },
+                    {
+                        "text": "Any staff training on Medflight are NOT to actively answer any calls.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Registered Nurse personnel may participate in MedFlight crew training and serve in approved non-pilot crew roles, but may not act as Pilot in Command unless they separately meet the pilot rank requirement. PA and above may complete MedFlight pilot certification.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Only PA and above who have successfully completed MedFlight pilot certification may act as Pilot in Command.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Certified staff by High Command Staff are the only ones allowed to fly MedFlight.",
+                        "level": 0
+                    },
+                    {
+                        "text": "High Command staff are the only ones that can certify pilots on MedFlight.",
+                        "level": 0
+                    },
+                    {
+                        "text": "There are to only be 2 Medflights out at a time unless asked by a SAMC Department Head or Attending Physician for additional help.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Before deploying MedFlight, the pilot shall obtain approval from the highest-ranking on-duty SAMC member as defined by the Rank Structure and duty-status definitions in this SOP.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "disciplinary-action-for-med-flight",
+        "chapter": "On-Duty, MedFlight & Off-Duty",
+        "title": "Disciplinary Action For Med Flight",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "MedFlight Pilots are expected to be held to the highest standard and are expected to maintain this standard to show their professionalism during roleplay when on duty and acting as members of MedFlight. Failure to understand the policies of the Standard Operating Guideline Documents can result in suspension from MedFlight up to and including dismissal, and may be brought before the Command Staff for further disciplinary actions."
+            }
+        ]
+    },
+    {
+        "id": "off-duty-requirements",
+        "chapter": "On-Duty, MedFlight & Off-Duty",
+        "title": "Off Duty Requirements",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "When going off duty, personnel must change out of the SAMC duty uniform unless participating in an approved event or circumstance specifically authorized by Command.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Personnel must clock out of the SAMC Timeclock App and the applicable in-city duty/service system when ending their shift.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Personnel must leave SAMC operational radio and log out of MDT when going off duty.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Off-duty personnel shall not operate department-owned SAMC emergency vehicles. Authorized take-home vehicles are governed separately by the Take-Home Vehicle Policy and may be operated only for the uses permitted there.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Do not use your panic button while off duty to get a quick response.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Do not REVIVE anybody off of the clock, nor go on duty temporarily to revive then clock off.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Before going off duty, personnel shall return all SAMC/armory equipment except equipment specifically authorized for storage in an approved take-home vehicle or equipment specifically authorized in writing by Command for operational readiness.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Off-duty personnel shall not use, sell, trade, gift, loan, transfer, or distribute SAMC/armory equipment. Authorized take-home vehicle storage does not authorize off-duty use or distribution of the stored equipment.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Off-duty personnel may participate in ordinary civilian RP, but remain subject to TARP rules and the continuing employment standards in this SOP. Substantiated felony conduct is governed by the Felony Conduct standard and results in termination following disciplinary review.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "hospital-armory-prohibited-transfer-or-distribution",
+        "chapter": "Hospital Armory",
+        "title": "HOSPITAL ARMORY - PROHIBITED TRANSFER OR DISTRIBUTION",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "Except when specifically authorized for legitimate patient treatment, an approved prescription, approved training, transfer between authorized on-duty emergency personnel for an active SAMC purpose, or another official SAMC function, no item, equipment, weapon, ammunition, medical supply, or other property issued, stored, or obtained from the SAMC Hospital Armory may be sold, traded, gifted, loaned, transferred, bartered, exchanged, or otherwise distributed to any person or entity, whether the employee is on duty or off duty."
+            },
+            {
+                "type": "p",
+                "text": "Hospital Armory property remains SAMC property at all times unless a written SAMC policy expressly designates the item as personal property available for private purchase. Paying personal money for an armory/supply item does not by itself create personal ownership or resale rights."
+            },
+            {
+                "type": "p",
+                "text": "Intentional unauthorized removal, retention, possession, sale, transfer, distribution, stockpiling, or attempted transfer of Hospital Armory property constitutes Gross Misconduct. An employee who accidentally retains an item shall immediately report and return it. Failure to promptly report/return the item, or knowingly retaining it after discovery, constitutes unauthorized possession."
+            },
+            {
+                "type": "p",
+                "text": "A credible allegation of intentional theft, unauthorized sale/transfer, or deliberate personal profit involving Hospital Armory property may result in immediate administrative suspension pending investigation. If substantiated through the required disciplinary review, termination from SAMC is mandatory. The matter may also be referred to appropriate in-city law-enforcement authorities for investigation under applicable San Andreas/TARP law."
+            },
+            {
+                "type": "p",
+                "text": "Ignorance of this policy, off-duty status, financial hardship, personal circumstances, payment of personal funds, the intended recipient, or use of a third party shall not create an exception to this policy."
+            },
+            {
+                "type": "p",
+                "text": "Nothing in this section authorizes an employee to retain, transfer, or dispose of Hospital Armory property after separation, suspension, resignation, or termination from SAMC. All Hospital Armory property must be returned to SAMC through the designated chain of command or armory process."
+            }
+        ]
+    },
+    {
+        "id": "time-cards",
+        "chapter": "Time Cards, Bonuses, Prescriptions & Events",
+        "title": "Time Cards",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Employees will clock in using SAMC Timeclock App on the app or desktop.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Employee will enter their email address in the discord channel #samc-emails and that is how they will gain access to SAMC Timeclock App.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Employees will need to clock out at the end of their shift on SAMC Timeclock App",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "bonuses",
+        "chapter": "Time Cards, Bonuses, Prescriptions & Events",
+        "title": "Bonuses",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Monthly bonuses will be given out according to the hours worked each month listed in the SAMC time logs.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "table",
+                "headers": [
+                    "Hours worked",
+                    "Monthly bonus"
+                ],
+                "rows": [
+                    [
+                        "0-19 hours",
+                        "$0"
+                    ],
+                    [
+                        "20-24 hours",
+                        "$50,000"
+                    ],
+                    [
+                        "25-39 hours",
+                        "$100,000"
+                    ],
+                    [
+                        "40-49 hours",
+                        "$150,000"
+                    ],
+                    [
+                        "50-59",
+                        "$175,000"
+                    ],
+                    [
+                        "60-119 hours",
+                        "$200,000"
+                    ],
+                    [
+                        "120+ hours",
+                        "$250,000"
+                    ]
+                ]
+            },
+            {
+                "type": "p",
+                "text": "bonuses can be given out at any time by Chief, for going above and beyond and/or for special events/Holidays (these bonuses will not exceed 100k)"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Wheel spin bonus:",
+                        "level": 0
+                    },
+                    {
+                        "text": "The bonus wheel will be done at each monthly meeting for those that have hit their monthly requirement for hours and are in attendance for the meeting.",
+                        "level": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "requirements-for-full-time-employees",
+        "chapter": "Time Cards, Bonuses, Prescriptions & Events",
+        "title": "Requirements for Full Time Employees",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "You must work a minimum requirement of 10 hours each month.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Employees hired or rehired after the 15th calendar day of a month are exempt from the full monthly-hour minimum until the first complete calendar month following hire/rehire, unless Command assigns a prorated requirement in writing."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "If an employee fails to meet the applicable monthly-hour requirement for one calendar month, they will be placed on the WATCH LIST. Two consecutive calendar months below the applicable minimum, excluding approved LOA periods and approved partial-month exemptions, shall trigger Command review for demotion or termination.",
+                        "level": 0
+                    },
+                    {
+                        "text": "An LOA is valid for 30 calendar days. Any extension must be requested and approved in writing before the current LOA expires. If the LOA expires without an approved extension, the employee is subject to Command review for removal or demotion based on departmental staffing and prior communication.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Personnel on LOA or suspension shall not access the SAMC Hospital Armory. Unauthorized armory access while on LOA is a disciplinary violation. Removing or attempting to remove armory property while on LOA constitutes Gross Misconduct and, if substantiated through disciplinary review, results in mandatory termination.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "prescriptions",
+        "chapter": "Time Cards, Bonuses, Prescriptions & Events",
+        "title": "Prescriptions",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "Prescription authority is limited to Resident MD, Fellow MD, Attending Physician, and Department Head physician positions. Medical Students, CNAs, Registered Nurses, and Physician Assistants may not independently issue prescriptions unless a later written SAMC policy specifically grants that authority."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Prescriptions will not be longer than 30 days or to exceed more than 30 pills.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Prescriptions are to be given via the “Painkiller Bottle” found in the SAMC Armory.",
+                        "level": 0
+                    },
+                    {
+                        "text": "All prescriptions shall be documented in MDT immediately following issuance. If the SAMC website prescription card or another secondary prescription log is also required, that secondary log must be completed before the prescribing employee ends their shift.",
+                        "level": 0
+                    },
+                    {
+                        "text": "AT NO TIME WILL ILLEGAL NARCOTICS BE GIVEN OUT AS A PRESCRIPTION",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "events",
+        "chapter": "Time Cards, Bonuses, Prescriptions & Events",
+        "title": "Events",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Any event scheduled through the Academy Roleplay Events Team requires documented approval from at least one SAMC Department Head before SAMC personnel commit departmental staff, vehicles, supplies, or other resources. Event coordination shall then occur between the Events Team and SAMC Command.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Requests for planned SAMC medical assistance or event coverage must be submitted through the designated SAMC Department Complaint/ticket process in the TARP Emergency Services Discord before departmental resources are committed.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "standing-orders",
+        "chapter": "Time Cards, Bonuses, Prescriptions & Events",
+        "title": "Standing Orders",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "FailRP is just as likely to get you demoted or fired from the San Andreas Medical Center as committing any sort of illegal activity in game. - Please remember to enjoy yourself, but professionalism is expected.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If a situation arises that is FailRP, do not call it out, let it ride or try to button up the situation quickly, once that is done feel free to voice your concerns to an admin, the quality of RP in the server falls on the quality of roleplayers.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Hospital Equipment: All hospital-issued equipment must be returned when going off duty except. Department Heads and Attending Physicians may retain only equipment reasonably required and specifically authorized for operational readiness. This exception does not transfer ownership or permit personal use, sale, trade, gifting, civilian distribution, or criminal use.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Patients shall be prioritized by medical severity and immediate threat to life. When patients have comparable acuity, on-duty LEO/first responders may receive priority. An immediately life-threatening civilian condition shall not be delayed solely because another patient is LEO.",
+                        "level": 0
+                    },
+                    {
+                        "text": "SAMC personnel shall not respond to an officer panic until an authorized request is received from Dispatch or LEO through radio, CAD, or another officially recognized emergency communication system.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "vehicle-authorization-rank-compliance",
+        "chapter": "Vehicle Authorization",
+        "title": "VEHICLE AUTHORIZATION & RANK COMPLIANCE",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "SAMC employees may only operate SAMC vehicles that are authorized for their current rank and position.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Knowingly operating or taking control of an SAMC vehicle outside the employee's rank/certification authorization is prohibited. A first non-aggravated violation may result in a strike and loss of vehicle privileges for at least 30 days. Repeated, deliberate, deceptive, or circumvention-related violations may be classified as Gross Misconduct and result in suspension or termination following disciplinary review.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Employees are responsible for knowing which SAMC vehicles are authorized for their current rank. Lack of knowledge of vehicle restrictions will not excuse a violation.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "The Vehicle Authorization by Rank Guide contained in this SOP is the controlling authorization matrix for CNA, RN, PA, Resident, Fellow, and Attending vehicle privileges."
+            },
+            {
+                "type": "p",
+                "text": "A vehicle marked APPROVED authorizes operation by rank only. EVOC, MedFlight, and all other specialty certification requirements remain mandatory. All restrictions listed in the Special Notes column are mandatory operating restrictions."
+            },
+            {
+                "type": "p",
+                "text": "Where the same vehicle model appears more than once in the guide, authorization is use-specific. The Riata may be used for off-road rescue beginning at RN, while take-home or rapid-response use of the Riata is restricted to Fellow and Attending personnel as shown in the guide."
+            },
+            {
+                "type": "p",
+                "text": "POLICE VEHICLE: For purposes of this policy, a police vehicle is any vehicle designated as law-enforcement restricted in the Station 7 garage, Vehicle Authorization by Rank Guide, or other official TARP vehicle classification, regardless of livery, markings, or modifications."
+            }
+        ]
+    },
+    {
+        "id": "take-home-vehicles",
+        "chapter": "Take-Home Vehicles",
+        "title": "Take Home Vehicles",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "The following policy pertains to take-home vehicles for SAMC staff. Staff with the rank of PA and above may purchase a take-home vehicle only when that specific vehicle is authorized for their current rank in the Vehicle Authorization by Rank Guide. The vehicle-specific restrictions and special notes in that guide are mandatory."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Take-home vehicles are a privilege and are restricted to the specific take-home or rapid-response vehicles approved for the employee’s current rank in the Vehicle Authorization by Rank Guide.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "A vehicle approved for take-home or rapid-response use may not be used for patient transport when the Vehicle Authorization by Rank Guide states NO PATIENT TRANSPORT."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "An employee who purchases a take-home vehicle not authorized for their current rank shall immediately stop operating it and must sell or surrender it within 72 hours, unless Command gives a different written deadline. The vehicle may not be operated during that period except with written Command authorization solely for an approved sale/surrender purpose.",
+                        "level": 0
+                    },
+                    {
+                        "text": "SAMC will provide no reimbursement, compensation, refund, or other financial consideration for a vehicle purchased outside of the employee’s authorized rank.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Knowingly purchasing, possessing for continued unauthorized use, or operating a take-home vehicle outside the employee's authorized rank is a disciplinary violation. Repeated, deliberate, or circumvention-related conduct may be elevated to Gross Misconduct.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Employees may not circumvent vehicle restrictions by purchasing an unauthorized vehicle and having another employee operate or register it on their behalf.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Upon demotion, authorization to operate any take-home vehicle no longer permitted by the new rank ends immediately. The vehicle must be sold or surrendered within 72 hours or by another written Command deadline, and SAMC owes no reimbursement. Operation during the disposition period is prohibited unless Command authorizes a specific sale/surrender movement.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Any attempt to circumvent these restrictions through another person, vehicle registration, vehicle sharing, or any other means will be treated as a violation of this policy.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Each employee may purchase 1 (one) take home vehicle from the station 7 garage. The showroom is located inside the station marked with white chevrons.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Knowingly purchasing or operating a prohibited police vehicle constitutes Gross Misconduct. A credible allegation may result in immediate administrative suspension pending investigation; if substantiated through disciplinary review, termination from SAMC is mandatory.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Once purchased, it is the responsibility of the owner to maintain proper documentation on the vehicle. You are subject to the same with a take home as you are a personal vehicle for insurance / registration.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Authorized take-home vehicles may be used only for travel to/from an approved SAMC shift, approved SAMC training, approved event, authorized rapid-response activity where the vehicle is approved for that use, or another activity specifically authorized by Command. Take-home authorization does not permit unrestricted personal use.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Approved take-home vehicle storage of SAMC property from the armory is not permitted unless specifically authorized in writing by SAMC Command. Stored equipment remains SAMC property and may not be used, sold, traded, gifted, loaned, or distributed while off duty except during an authorized SAMC activation.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "The following is in regards to modifications on take home vehicles"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "At no point shall any take home vehicle have any performance modifications. Adding any engine, suspension, braking, turbo, etc to a take home vehicle will result in disciplinary action.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Staff are approved to take their take home vehicle to a mechanic shops and have the following",
+                        "level": 0
+                    },
+                    {
+                        "text": "Window tint: Window tint may be added but NO DARKER than 50%",
+                        "level": 1
+                    },
+                    {
+                        "text": "Livery: All take-home vehicles must display the required SAMC livery at all times. The motorworks garage behind Central SHALL NOT be used for take-home vehicle modifications; livery and other approved modifications must be completed at an approved mechanic shop.",
+                        "level": 1
+                    },
+                    {
+                        "text": "Paint: a pearlescent may be added.",
+                        "level": 1
+                    },
+                    {
+                        "text": "Lightbar: Each vehicle MUST have a lightbar",
+                        "level": 1
+                    },
+                    {
+                        "text": "Bumper: you may choose to add the front bumper to the vehicle.",
+                        "level": 1
+                    },
+                    {
+                        "text": "All take-home vehicle modifications must be completed at an approved mechanic shop. The motorworks garage behind Central is not authorized for take-home vehicle modification.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Be sure to place the vehicle in a garage IMMEDIATELY after leaving any mechanics shop"
+            }
+        ]
+    },
+    {
+        "id": "vehicle-structure-vehicle-authorization-by-rank-guide",
+        "chapter": "Vehicle Authorization",
+        "title": "Vehicle Structure - Vehicle Authorization by Rank Guide",
+        "blocks": [
+            {
+                "type": "image",
+                "file": "vehicle-authorization-by-rank.png",
+                "alt": "SAMC vehicle authorization by rank chart",
+                "caption": "Vehicle Authorization by Rank Guide"
+            },
+            {
+                "type": "p",
+                "text": "UPDATED VEHICLE STRUCTURE GUIDE - Rank authorization does not replace EVOC, MedFlight, or specialty certification requirements."
+            }
+        ]
+    },
+    {
+        "id": "when-to-transport",
+        "chapter": "Treatment, Transport & Invoicing",
+        "title": "When to Transport",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "The following conditions REQUIRE transport unless the patient refuses treatment/transport after appropriate RP, a higher-priority scene safety issue prevents immediate transport, or another documented RP circumstance makes transport impossible. Stabilize the patient before movement as medically appropriate."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "MVA involving a ejection",
+                        "level": 0
+                    },
+                    {
+                        "text": "MVA involving a motorcycle",
+                        "level": 0
+                    },
+                    {
+                        "text": "MVA at high rate of speed",
+                        "level": 0
+                    },
+                    {
+                        "text": "MVA involving a roll over",
+                        "level": 0
+                    },
+                    {
+                        "text": "GSWs",
+                        "level": 0
+                    },
+                    {
+                        "text": "Falls from heights over 10 feet",
+                        "level": 0
+                    },
+                    {
+                        "text": "Drownings",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "AMBOS, MEDFLIGHT AND MCI HEAVY RESCUE are the ONLY vehicles authorized for routine patient transport. EXCEPTION: During an off-road rescue, the Vagrant SXS and the Riata may move a patient only to MedFlight or an ambulance for transfer and continued transport, in accordance with the Vehicle Authorization by Rank Guide."
+            }
+        ]
+    },
+    {
+        "id": "when-to-treat-on-scene",
+        "chapter": "Treatment, Transport & Invoicing",
+        "title": "When to Treat on scene",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "Treat-on-scene guidance describes the initial treatment location and does not cancel transport requirements. A patient who meets a mandatory transport criterion shall be transported after appropriate stabilization unless an authorized exception applies."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Diabetic",
+                        "level": 0
+                    },
+                    {
+                        "text": "Fist fight",
+                        "level": 0
+                    },
+                    {
+                        "text": "Mass casualty (4 or more) - Perform initial triage and stabilization on scene. Patients who meet transport criteria shall be transported as resources and scene conditions permit.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Bad fly in",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "invoicing",
+        "chapter": "Treatment, Transport & Invoicing",
+        "title": "Invoicing",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Employees shall invoice each patient for whom they perform billable medical assessment or treatment through the billing menu. Casual medical conversation/advice without assessment or treatment, or care specifically exempted by this SOP, is not billed.",
+                        "level": 0
+                    },
+                    {
+                        "text": "The only people that shall not get charged for treatment are LEO, SAFR, SADOT, SAMC if they are ON DUTY at the time of treatment.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Gang Pushes: Invoicing for gang pushes shall be billed $1000 per downed person and billed to 1 person from each book club.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "termination-from-the-department",
+        "chapter": "Discipline",
+        "title": "Termination From The Department",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "If you are terminated due to your LOA days running out, you will be terminated, and can reapply in 60 days.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If you are terminated from the department due to disciplinary actions, you may not be able to be rehired to the department.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "disciplinary-actions-strike-system",
+        "chapter": "Discipline",
+        "title": "Disciplinary Actions (Strike System)",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "Only the CMO, CEO, CAO, or CCO may formally issue SAMC discipline. Supervisory personnel may refer alleged violations to a Department Head. The issuing Department Head does not need to be physically present or in city with the employee; discipline may be issued through the authorized SAMC disciplinary process after required review."
+            },
+            {
+                "type": "p",
+                "text": "CONFLICT OF INTEREST / RECUSAL: A Command member who is the accused, complainant, material witness, directly involved party, or has another material conflict shall not serve as the sole decision-maker for that case. An uninvolved Department Head and/or RP Medical Team representative shall conduct or participate in the review."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Progressive discipline applies to ordinary misconduct: first offense may result in verbal counseling and/or a written strike; a subsequent similar offense may result in demotion or loss of privileges; further or repeated misconduct may result in suspension or termination.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Command may bypass progressive discipline only when the SOP expressly designates the conduct as Serious/Gross Misconduct, when mandatory discipline is stated, or when documented aggravating circumstances justify escalation.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Administrative suspension pending investigation is not a finding of guilt and may be used when continued duty could threaten patient safety, evidence integrity, departmental property, or the fairness of the investigation.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Disciplinary decisions shall be based on facts, available evidence, severity, intent, prior discipline, mitigation/aggravation, and comparable prior cases. Standard strikes remain active for 30 days. Any extension must identify a specific expiration date, a documented reason, and the approving Department Head. While on active disciplinary probation, an employee is ineligible for promotion, FTO appointment, and new specialty certification unless Command expressly approves an exception in writing."
+            }
+        ]
+    },
+    {
+        "id": "general-misconduct",
+        "chapter": "Discipline",
+        "title": "General Misconduct",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "General Misconduct includes the following offenses and substantially similar conduct of comparable seriousness:"
+            },
+            {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                    [
+                        "Failing to comply with orders (insubordination)",
+                        "Improper Dress",
+                        "Appearance"
+                    ],
+                    [
+                        "Performance Standard Failing",
+                        "Not reporting lost equipment",
+                        "Feud or rivalry with one another"
+                    ],
+                    [
+                        "Failing a drug and alcohol test",
+                        "Health or safety Breach",
+                        "Negligence of Duty"
+                    ],
+                    [
+                        "Breach of confidentiality",
+                        "Bullying",
+                        "Harassment"
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gross-misconduct",
+        "chapter": "Discipline",
+        "title": "Gross Misconduct",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "Gross Misconduct includes the following offenses. Conduct not specifically listed may be classified as Gross Misconduct only when it is substantially similar in seriousness and Command documents the basis for that classification:"
+            },
+            {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                    [
+                        "Theft",
+                        "Negligence of duties",
+                        "Physical violence"
+                    ],
+                    [
+                        "verbal/mental abuse",
+                        "Drug and alcohol use on the job",
+                        "Vandalism of property"
+                    ],
+                    [
+                        "Breach of patient confidentiality",
+                        "Breach of legal standard compliance",
+                        "Sexual Harassment"
+                    ],
+                    [
+                        "Gross insubordination",
+                        "Severe/repeated harassment or deliberate disruption of SAMC operations",
+                        "Knowingly going against TARP rules and regulations, mission statement, or degrading TARP"
+                    ]
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Gross Misconduct may support administrative suspension pending investigation and, if substantiated, discipline up to and including termination. Where another section states that termination is mandatory after substantiation, that specific mandatory penalty controls."
+            },
+            {
+                "type": "h3",
+                "text": "Abusive, Threatening, or Violent Conduct"
+            },
+            {
+                "type": "p",
+                "text": "SAMC maintains a zero-tolerance standard for abusive, threatening, intimidating, or violent conduct toward another person. All SAMC personnel are expected to treat coworkers, patients, civilians, members of other departments, and community members with professionalism and respect."
+            },
+            {
+                "type": "h3",
+                "text": "Prohibited conduct includes, but is not limited to"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Verbal Abuse: Yelling at, berating, insulting, degrading, threatening, intimidating, or directing abusive or excessively hostile language toward another person.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Physical Abuse or Violence: Hitting, pushing, shoving, striking, grabbing, intentionally injuring, or otherwise making unwanted physical contact with another person in an aggressive or threatening manner.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Threats or Intimidation: Threatening physical harm, retaliation, or other actions intended to cause another person to reasonably fear for their safety.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Repeated Aggressive Conduct: Continuing hostile, confrontational, or abusive behavior after being instructed to stop or after it is apparent that the conduct is unwelcome.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Good-faith disagreements, constructive criticism, appropriate supervisory direction, and reasonable roleplay conflict are not automatically considered abuse. Command shall consider the context, severity, intent, available evidence, and whether the conduct was part of legitimate RP when reviewing an allegation."
+            },
+            {
+                "type": "p",
+                "text": "Any SAMC member found to have engaged in verbal abuse, physical abuse, threats, intimidation, or physical violence is subject to disciplinary action, up to and including immediate suspension or termination from SAMC. Serious physical violence, credible threats of violence, or severe/repeated abusive conduct may be classified as Gross Misconduct and may result in termination following disciplinary review."
+            },
+            {
+                "type": "p",
+                "text": "Nothing in this policy prevents conduct from also being referred to TARP Administration or appropriate in-city authorities when the conduct may violate TARP rules or applicable San Andreas law."
+            },
+            {
+                "type": "h3",
+                "text": "Depending on Offense strikes are as followed:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Suspension from SAMC",
+                        "level": 0
+                    },
+                    {
+                        "text": "Termination from SAMC",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Policy changes must be documented in writing, assigned an effective date, and communicated through the designated SAMC announcement/process before enforcement. Personnel shall not be disciplined under a newly adopted policy for conduct occurring before that policy's effective date."
+            }
+        ]
+    },
+    {
+        "id": "advanced-medical-system-guide",
+        "chapter": "Advanced Medical System",
+        "title": "Advanced Medical System Guide",
+        "blocks": [
+            {
+                "type": "table",
+                "headers": [
+                    "VITAL SIGNS",
+                    "Non-Existent",
+                    "Low",
+                    "Normal",
+                    "High"
+                ],
+                "rows": [
+                    [
+                        "Heart Rate",
+                        "No Heart Rate",
+                        "45 & Below",
+                        "80 - 99",
+                        "100+"
+                    ],
+                    [
+                        "Blood Pressure",
+                        "0 - 20",
+                        "20 - 99",
+                        "100 - 159",
+                        "160+"
+                    ]
+                ]
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "CARDIAC ARREST",
+                        "level": 0
+                    },
+                    {
+                        "text": "Heart Rate <20 / >200",
+                        "level": 1
+                    },
+                    {
+                        "text": "Blood Pressure >260-systolic and 170-diastolic",
+                        "level": 1
+                    },
+                    {
+                        "text": "Blood Pressure <40 & Heart Rate >190",
+                        "level": 1
+                    },
+                    {
+                        "text": "Blood Pressure >145 & Heart Rate >150",
+                        "level": 1
+                    },
+                    {
+                        "text": "DEFIBRILLATOR",
+                        "level": 0
+                    },
+                    {
+                        "text": "A tool used to treat life threatening conditions that affect the rhythm of the heart such as cardiac arrhythmia, ventricular fibrillation (VFIB) and pulseless ventricular tachycardia (P VTAC). Do not shock the patient if they have a heart rate within the low to normal range. Do not shock a patient suffering from pulseless electrical activity or asystole.",
+                        "level": 1
+                    }
+                ]
+            },
+            {
+                "type": "table",
+                "headers": [
+                    "INJECTIONS",
+                    "Effect"
+                ],
+                "rows": [
+                    [
+                        "Saline, Plasma & Blood",
+                        "Increases blood pressure by restoring the volume of fluid in the bloodstream."
+                    ],
+                    [
+                        "Morphine",
+                        "Lowers blood pressure & heart rate. Suppresses pain."
+                    ],
+                    [
+                        "Epinephrine",
+                        "Raises heart rate."
+                    ],
+                    [
+                        "Atropine",
+                        "Lowers heart rate."
+                    ]
+                ]
+            },
+            {
+                "type": "table",
+                "headers": [
+                    "BANDAGES EFFECTIVENESS",
+                    "Basic (Bandage)",
+                    "Bandage (Packing)",
+                    "Bandage (Elastic)",
+                    "QuikClot"
+                ],
+                "rows": [
+                    [
+                        "Abrasions",
+                        "Highest",
+                        "Highest",
+                        "Highest",
+                        "High"
+                    ],
+                    [
+                        "Avulsions",
+                        "Low",
+                        "Highest",
+                        "Low",
+                        "Lowest"
+                    ],
+                    [
+                        "Contusions",
+                        "Highest",
+                        "Highest",
+                        "Highest",
+                        "High"
+                    ],
+                    [
+                        "Crush Wounds",
+                        "Medium",
+                        "Medium",
+                        "Highest",
+                        "High"
+                    ],
+                    [
+                        "Cut Wounds",
+                        "Low",
+                        "Lowest",
+                        "Highest",
+                        "High"
+                    ],
+                    [
+                        "Lacerations",
+                        "High",
+                        "Low",
+                        "Highest",
+                        "High"
+                    ],
+                    [
+                        "Velocity Wounds",
+                        "Low",
+                        "Highest",
+                        "Medium",
+                        "High"
+                    ],
+                    [
+                        "Puncture wounds",
+                        "Medium",
+                        "Low",
+                        "Highest",
+                        "Medium"
+                    ]
+                ]
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "SURGICAL KIT",
+                        "level": 0
+                    },
+                    {
+                        "text": "Used to stitch a wound to prevent it from reopening.",
+                        "level": 1
+                    }
+                ]
+            },
+            {
+                "type": "table",
+                "headers": [
+                    "WOUNDS & EFFECTS",
+                    "Details",
+                    "Causes",
+                    "Effects"
+                ],
+                "rows": [
+                    [
+                        "Abrasions",
+                        "When skin is rubbed away by friction against a rough surface.",
+                        "Falling, rope-burns, vehicle crashes.",
+                        "- Extremely light pain.- Extremely slow bleeding."
+                    ],
+                    [
+                        "Avulsions",
+                        "Occur when an entire structure or part of a body is forcibly detached.",
+                        "Explosions, vehicle crashes, grenades, artillery shells, bullets, backblast, bites.",
+                        "- Extremely high pain.- Extremely fast bleeding.*"
+                    ],
+                    [
+                        "Contusions",
+                        "AKA bruises. Result of trauma that injures an internal structure without breaking the skin.",
+                        "Bullets, backblast, punches, vehicle crashes, falling.",
+                        "- Light pain.- No bleeding."
+                    ],
+                    [
+                        "Crush Wounds",
+                        "Occur when a heavy object falls onto a person, splitting the skin and shattering/tearing underlying structures.",
+                        "Falling, vehicle crashes, punches.",
+                        "- Light pain.**- Extremely slow bleeding.*"
+                    ],
+                    [
+                        "Cut Wounds",
+                        "Slicing wounds made with a sharp instrument, leaving even edges.",
+                        "Vehicle crashes, grenades, explosions, artillery shells, backblast, stabs.",
+                        "- Light pain.**- Bleeding.*"
+                    ],
+                    [
+                        "Lacerations",
+                        "Wounds with ragged edges, produced by a large force against the body by an internal or external source.",
+                        "Vehicle crashes, punches.",
+                        "- Light pain.**- Slow to medium bleeding.*"
+                    ],
+                    [
+                        "Velocity Wounds",
+                        "Caused by an object entering the body at a high speed.",
+                        "Bullets, shrapnel, grenades, explosions, artillery shells.",
+                        "- Extremely high pain.- Medium bleeding.*"
+                    ],
+                    [
+                        "Puncture Wounds",
+                        "Deep, narrow wounds produced by sharp objects.",
+                        "Stabs, grenades.",
+                        "- Light pain.**- Slow bleeding.*"
+                    ]
+                ]
+            },
+            {
+                "type": "p",
+                "text": "* Depends on wound size ** Depends on severity"
+            }
+        ]
+    },
+    {
+        "id": "conditions-for-self-check-activation",
+        "chapter": "Self Check Procedure",
+        "title": "Conditions for Self Check Activation",
+        "blocks": [
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "ER Overload Activation",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Central may be placed on self check for up to 10 minutes under the following conditions: Only one medical personnel is actively covering the ER. There are more than 5 patients waiting for treatment at one time."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "RP Scene Participation",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Self check may be utilized to allow staff participation in RP scenes if: The RP scene requires medical staff involvement. The number of active medical staff available is 3 or fewer."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Staff Decompression",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Staff Decompression Self Check is limited to 10 minutes per standard period and no more than two (2) standard Self Check periods per storm. Any additional period is an exceptional Command-approved extension and must be documented. Self Check remains an ON-DUTY status."
+            },
+            {
+                "type": "h3",
+                "text": "Procedure"
+            },
+            {
+                "type": "p",
+                "text": "Assessment: Confirm that at least one authorized Self Check condition is met and evaluate ER, incoming-patient, ambulance, and active-call load before initiating Self Check."
+            },
+            {
+                "type": "p",
+                "text": "Authorization: Self Check must be approved by the highest-ranking SAMC member currently on duty. If no Department Head or Attending Physician is on duty, the highest-ranking on-duty SAMC employee may authorize Self Check under the same restrictions."
+            },
+            {
+                "type": "p",
+                "text": "Announcement: Post a clear Skybox message stating: “Central is on self check until [time] due to [ER load / RP scene / decompression].” Include an expected return time."
+            },
+            {
+                "type": "p",
+                "text": "Duration / Extension: A standard Self Check period is limited to 10 minutes. Any extension must be approved before the initial 10-minute period expires and must state the additional approved duration. Extensions are exceptional and do not convert Self Check into off-duty status."
+            },
+            {
+                "type": "p",
+                "text": "Documentation: Every Self Check activation must be logged in Combined Medical Chat in the Emergency Services Discord, including the reason, start time, expected end time, and employee who authorized it."
+            },
+            {
+                "type": "p",
+                "text": "Restrictions: Do not use Self Check to avoid RP, patient care, calls, or assigned responsibilities. More than two standard periods in one storm requires exceptional Command approval and documentation."
+            },
+            {
+                "type": "p",
+                "text": "Enforcement: Improper or repeated misuse of Self Check is subject to disciplinary review and may result in suspension of Self Check privileges or other discipline under the normal disciplinary process."
+            }
+        ]
+    },
+    {
+        "id": "standard-operating-procedure-sop-dispatch",
+        "chapter": "Dispatch SOP",
+        "title": "Standard Operating Procedure (SOP) - Dispatch",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "When City Dispatch is both ON DUTY and actively operating in the dispatch radio channel, City Dispatch has primary dispatch authority. SAMC Charge Nurse Dispatch resumes when City Dispatch relinquishes responsibility, goes off duty, or leaves the active dispatch radio function."
+            },
+            {
+                "type": "h3",
+                "text": "1. Purpose"
+            },
+            {
+                "type": "p",
+                "text": "This SOP is here to make sure dispatching for medical calls runs smooth and realistic, while keeping hospital operations in check and giving EMS the support they need."
+            },
+            {
+                "type": "h3",
+                "text": "2. Dispatcher Responsibilities"
+            },
+            {
+                "type": "p",
+                "text": "Dispatcher eligibility is limited to Registered Nurse and above who have completed SAMC dispatch training or have been specifically authorized by a Department Head. The highest-ranking on-duty SAMC member may assign the dispatcher when needed."
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Be the main contact for emergency calls and hospital radio traffic.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Coordinate with EMS units, doctors, and nurses to make sure patients are handled properly.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Keep track of what’s going on: active calls, hospital bed space, and available units.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Always keep radio traffic short, clear, and professional.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "3. Dispatch Communication Protocols"
+            },
+            {
+                "type": "h4",
+                "text": "A. Call Intake"
+            },
+            {
+                "type": "p",
+                "text": "When a call comes in (911, CAD, or radio), make sure to grab:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Location",
+                        "level": 0
+                    },
+                    {
+                        "text": "Type of call",
+                        "level": 0
+                    },
+                    {
+                        "text": "Patient’s condition",
+                        "level": 0
+                    },
+                    {
+                        "text": "Number of patients",
+                        "level": 0
+                    },
+                    {
+                        "text": "Hazards (if any)",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h4",
+                "text": "B. Dispatching Units"
+            },
+            {
+                "type": "p",
+                "text": "Send out the closest unit(s) based on the situation:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Code 1 – Non-emergency (routine transfer/minor issue)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Code 2 – Urgent but no lights/sirens",
+                        "level": 0
+                    },
+                    {
+                        "text": "Code 3 – Emergency (life-threatening, lights/sirens)",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Confirm the unit got the call."
+            },
+            {
+                "type": "h4",
+                "text": "C. Radio Etiquette"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Keep it short and clear.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Use unit numbers/identifiers.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Example: “ER-29, respond Code 3 to Paleto Blvd for an unconscious male, possible cardiac arrest.”",
+                        "level": 0
+                    },
+                    {
+                        "text": "Make sure they confirm: “ER-29 copies, en route.”",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "4. Hospital Coordination"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Track open ER beds.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Let staff know when a patient is on the way.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "5. Documentation"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Make sure all units/calls are logged in CAD.",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "6. Escalation Protocols"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "If multiple major calls are active, prioritize by severity.",
+                        "level": 0
+                    },
+                    {
+                        "text": "If no EMS units are left, notify command (SAMC / SAFR higher up)",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "7. End of Shift"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Double-check that all calls taken care of.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Brief the next charge nurse/admin on what’s still active.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Secure radios/comms before leaving.",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "controlled-substance-prescription-protocol",
+        "chapter": "Controlled Substances",
+        "title": "Controlled Substance Prescription Protocol",
+        "blocks": [
+            {
+                "type": "p",
+                "text": "San Andreas Medical Center - Standard Operating Procedure Effective Date: 3/24/2026 Authorized By: Department Heads"
+            },
+            {
+                "type": "h3",
+                "text": "1. Purpose"
+            },
+            {
+                "type": "p",
+                "text": "This SOP establishes standardized guidelines for SAMC personnel regarding the evaluation, prescribing, documentation, and monitoring of controlled substances within the RP environment. The goal is to ensure patient safety, prevent misuse, and maintain accountability through proper documentation and professional medical judgment."
+            },
+            {
+                "type": "h3",
+                "text": "2. Scope"
+            },
+            {
+                "type": "p",
+                "text": "This controlled-substance policy applies only to SAMC personnel with prescription authority: Resident MD, Fellow MD, Attending Physician, and Department Head physician positions. Medical Students, CNAs, Registered Nurses, and Physician Assistants may not independently prescribe controlled substances unless a later written SAMC policy specifically grants that authority."
+            },
+            {
+                "type": "h3",
+                "text": "3. Controlled Medications Covered"
+            },
+            {
+                "type": "p",
+                "text": "The following medications are classified as controlled substances under this SOP:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Vicodin",
+                        "level": 0
+                    },
+                    {
+                        "text": "Morphine",
+                        "level": 0
+                    },
+                    {
+                        "text": "Adderall (referred to as “Nadderal” in RP context)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Xanax (referred to as “Zanny” in RP context)",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "4. Patient Evaluation Requirements"
+            },
+            {
+                "type": "p",
+                "text": "Prior to issuing any prescription, the attending provider must complete a thorough patient evaluation, including:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Review of presenting symptoms and medical complaint",
+                        "level": 0
+                    },
+                    {
+                        "text": "Assessment of pain level (if applicable)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Review of patient medical history (via MDT if available)",
+                        "level": 0
+                    },
+                    {
+                        "text": "Determination of medical necessity for the requested medication",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Note: Prescriptions must never be issued solely based on patient request without supporting clinical findings."
+            },
+            {
+                "type": "h3",
+                "text": "5. Documentation Procedures (MDT Requirement)"
+            },
+            {
+                "type": "p",
+                "text": "All prescriptions must be documented in the MDT (Mobile Data Terminal) immediately following issuance. If a secondary SAMC prescription card/log is required, it must also be completed before the provider ends the shift. Documentation must include:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Patient full name and identifier",
+                        "level": 0
+                    },
+                    {
+                        "text": "Date and time of evaluation",
+                        "level": 0
+                    },
+                    {
+                        "text": "Presenting complaint and findings",
+                        "level": 0
+                    },
+                    {
+                        "text": "Medication prescribed and dosage",
+                        "level": 0
+                    },
+                    {
+                        "text": "Justification for prescribing a controlled substance",
+                        "level": 0
+                    },
+                    {
+                        "text": "Name and title of prescribing provider",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "p",
+                "text": "Failure to document prescriptions may result in administrative review or disciplinary action."
+            },
+            {
+                "type": "h3",
+                "text": "6. Refill Policy"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "A controlled medication may not be refilled earlier than 72 hours after the previous issuance of that same controlled medication to that patient. Eligibility after 72 hours remains case-by-case and does not guarantee a refill.",
+                        "level": 0
+                    },
+                    {
+                        "text": "A new evaluation must be conducted prior to any refill approval",
+                        "level": 0
+                    },
+                    {
+                        "text": "Automatic refills are not permitted",
+                        "level": 0
+                    },
+                    {
+                        "text": "Providers must reassess necessity and monitor for behavioral patterns before issuing refills",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "7. Drug-Seeking Behavior"
+            },
+            {
+                "type": "p",
+                "text": "Due to the addictive nature of the medications listed, providers must remain vigilant for drug-seeking behavior, which may include:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Repeated requests for specific medications by name",
+                        "level": 0
+                    },
+                    {
+                        "text": "Frequent visits for similar complaints without clear medical cause",
+                        "level": 0
+                    },
+                    {
+                        "text": "Inconsistent or exaggerated symptoms",
+                        "level": 0
+                    },
+                    {
+                        "text": "Attempts to obtain early refills",
+                        "level": 0
+                    },
+                    {
+                        "text": "Visiting multiple providers for the same issue",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "8. Provider Discretion & Patient Discharge"
+            },
+            {
+                "type": "h3",
+                "text": "If drug-seeking behavior is suspected or confirmed"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "The provider has the authority to deny further prescriptions",
+                        "level": 0
+                    },
+                    {
+                        "text": "A controlled-substance warning/restriction may be entered in MDT for monitoring. The entry must identify the issuing provider, reason, date, and expected duration/review date.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Continued documented drug-seeking behavior may result in temporary or permanent restriction from controlled-substance eligibility. A permanent restriction requires review/approval by an Attending Physician or Department Head physician.",
+                        "level": 0
+                    },
+                    {
+                        "text": "Providers should document all concerns thoroughly to support their decision",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "9. Compliance & Accountability"
+            },
+            {
+                "type": "p",
+                "text": "All SAMC personnel are expected to adhere strictly to this SOP. Supervisors and command staff may conduct periodic audits of MDT records to ensure compliance. Failure to follow these procedures may result in:"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Internal disciplinary action",
+                        "level": 0
+                    },
+                    {
+                        "text": "Suspension of prescribing privileges",
+                        "level": 0
+                    },
+                    {
+                        "text": "Further administrative review",
+                        "level": 0
+                    }
+                ]
+            },
+            {
+                "type": "h3",
+                "text": "10. Additional Notes"
+            },
+            {
+                "type": "ul",
+                "items": [
+                    {
+                        "text": "Professional judgment should always take priority over patient demand",
+                        "level": 0
+                    },
+                    {
+                        "text": "When in doubt, consult a senior physician or supervisor before prescribing",
+                        "level": 0
+                    },
+                    {
+                        "text": "The integrity of SAMC depends on consistent enforcement of these standards",
+                        "level": 0
+                    }
+                ]
+            }
+        ]
+    }
+]
