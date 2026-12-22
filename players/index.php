@@ -20,20 +20,32 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 
 $uploads = tarp_upload_from_query($_GET['f'] ?? []);
+$pageUrl = '';
+if ($uploads !== []) {
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443'
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? 'academyroleplay.com');
+    $query = implode('&', array_map(
+        static fn(array $item): string => 'f[]=' . rawurlencode((string) $item['filename']),
+        $uploads
+    ));
+    $pageUrl = ($https ? 'https' : 'http') . '://' . $host . '/players/?' . $query;
+}
 
 tarp_header(
-    'Image uploads | The Academy Roleplay',
-    'Upload a photo and copy a public URL to use in the city.',
+    'Player uploads | The Academy Roleplay',
+    'Upload photos or a DXDiag report and copy one link for QA to review.',
     'players'
 );
 ?>
   <main class="qa-page">
     <section class="page-hero">
       <p class="eyebrow">Players</p>
-      <h1>Image uploads</h1>
+      <h1>Uploads</h1>
       <p class="hero-copy">
-        Upload a PNG, JPG, GIF, or WEBP photo. The site stores it under a random name so files never overwrite each other,
-        then gives you a URL you can paste in the city.
+        Upload screenshots and a DXDiag .txt in one go. Files get random names so nothing overwrites.
+        Copy the page link below so QA can see every file on one screen.
       </p>
     </section>
 
@@ -44,19 +56,42 @@ tarp_header(
 
       <form class="qa-upload-form" method="post" enctype="multipart/form-data">
         <label class="qa-file">
-          <span class="eyebrow">Choose photos</span>
-          <input type="file" name="photos[]" accept="image/jpeg,image/png,image/gif,image/webp" multiple required>
-          <span>Up to <?= TARP_UPLOAD_MAX_FILES ?> files, 8 MB each.</span>
+          <span class="eyebrow">Photos and DXDiag</span>
+          <input type="file" name="photos[]" accept="image/jpeg,image/png,image/gif,image/webp,.txt,text/plain" multiple required>
+          <span>PNG, JPG, GIF, WEBP, or a DXDiag .txt. Up to <?= TARP_UPLOAD_MAX_FILES ?> files.</span>
         </label>
+        <p class="qa-meta">
+          For a full DXDiag: Win+R, type <code>dxdiag</code>, then Save All Information.
+          Or <a href="/qa/tarp-dxdiag.cmd">download the helper</a> and upload the Desktop .txt with your screenshots.
+        </p>
         <button class="btn btn-red" type="submit">Upload</button>
       </form>
 
-      <?php if ($uploads !== []): ?>
+      <?php if ($uploads !== [] && $pageUrl !== ''): ?>
+        <div class="qa-share">
+          <div class="section-head">
+            <p class="eyebrow">QA link</p>
+            <h2>Copy this into your ticket</h2>
+            <p>This one link shows every file you just uploaded, including the full DXDiag text.</p>
+          </div>
+          <label class="qa-share-label" for="qa-page-link">Page link</label>
+          <div class="qa-share-row">
+            <input id="qa-page-link" type="text" readonly value="<?= tarp_h($pageUrl) ?>">
+            <button class="btn btn-red" type="button" data-copy="<?= tarp_h($pageUrl) ?>">Copy link</button>
+          </div>
+        </div>
+
         <div class="qa-upload-list">
           <?php foreach ($uploads as $upload): ?>
             <article class="qa-share qa-upload-card">
-              <img src="<?= tarp_h((string) $upload['url']) ?>" alt="Uploaded photo">
-              <label class="qa-share-label" for="url-<?= tarp_h((string) $upload['filename']) ?>">In-city URL</label>
+              <?php if (($upload['kind'] ?? '') === 'dxdiag'): ?>
+                <p class="eyebrow">DXDiag</p>
+                <h2>DirectX report</h2>
+                <textarea rows="22" readonly><?= tarp_h((string) ($upload['text'] ?? '')) ?></textarea>
+              <?php else: ?>
+                <img src="<?= tarp_h((string) $upload['url']) ?>" alt="Uploaded photo">
+              <?php endif; ?>
+              <label class="qa-share-label" for="url-<?= tarp_h((string) $upload['filename']) ?>">File URL</label>
               <div class="qa-share-row">
                 <input id="url-<?= tarp_h((string) $upload['filename']) ?>" type="text" readonly value="<?= tarp_h((string) $upload['url']) ?>">
                 <button class="btn btn-red" type="button" data-copy="<?= tarp_h((string) $upload['url']) ?>">Copy URL</button>
@@ -68,4 +103,4 @@ tarp_header(
     </section>
   </main>
 <?php
-tarp_footer(false, ['/players/images.js?v=1']);
+tarp_footer(false, ['/players/images.js?v=2']);
