@@ -5,6 +5,10 @@ function changelog_history(): array
 {
     return [
         ['1.0.0', '2026-12-21', 'Roxwood portal launch', 'Opened the Roxwood internal staff portal, copied from the SAMC tools, with its own rw_ database tables at academyroleplay.com/partner/roxwood.'],
+        ['1.0.1', '2026-12-22', 'Live page updates', 'Saved certs, clock punches, and other portal actions in place so the page stays put and reloads the new data without a full refresh.'],
+        ['1.0.2', '2026-12-22', 'Lottery and commission updates', 'Saved lottery receipts, commission drafts, draws, and payout marks in place, and showed the confirmation on the same page.'],
+        ['1.0.3', '2026-12-22', 'Lottery form layout', 'Kept the lottery receipt form full width after a ticket is added so the fields stay readable.'],
+        ['1.0.4', '2026-12-22', 'Live home and roster', 'Refreshed Home and Staff Roster on their own so clock-ins, clock-outs, and new certs show without leaving the page.'],
     ];
 }
 

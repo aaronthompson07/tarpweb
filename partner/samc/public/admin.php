@@ -1454,7 +1454,7 @@ render_header('Admin', 'admin', $user, $section);
       <p class="muted">Staff earn this percent of commissionable receipt sales after the receipt discount. Items marked as not earning commission still appear on receipts, but they do not add to the payout.</p>
       <section class="panel form bonus-scale-add">
         <h2>Commission percent</h2>
-        <p class="muted">The current default is 25%.</p>
+        <p class="muted">The current default is <?= h(format_commission_percent($commissionPercent)) ?>.</p>
         <?php if ($canEdit): ?>
           <form method="post" class="form">
             <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">

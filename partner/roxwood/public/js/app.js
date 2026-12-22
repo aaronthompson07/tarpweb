@@ -1,18 +1,202 @@
-document.querySelectorAll(".uniform-admin-wrap .uniform-gender-toggle").forEach((toggle) => {
-  const wrap = toggle.closest(".uniform-admin-wrap");
-  const select = wrap ? wrap.querySelector('select[name="gender"]') : null;
-  if (!select) {
-    return;
-  }
-  const syncGender = () => {
-    select.value = toggle.checked ? "female" : "male";
-  };
-  toggle.addEventListener("change", syncGender);
-  syncGender();
-});
+const portalLive = {
+  busy: false,
+  clockTimer: 0,
+  carouselTimer: 0,
+  watchTimer: 0,
+};
 
-const liveClock = document.querySelector("[data-live-clock]");
-if (liveClock) {
+function portalCanLive() {
+  return Boolean(document.body.classList.contains("portal-app") && document.getElementById("main"));
+}
+
+function portalSameOrigin(url) {
+  try {
+    return new URL(url, window.location.href).origin === window.location.origin;
+  } catch (error) {
+    return false;
+  }
+}
+
+function portalIsFullNav(url) {
+  const path = new URL(url, window.location.href).pathname.toLowerCase();
+  return /\/(logout|oauth|index)\.php$/.test(path) || path.endsWith("/logout.php") || path.endsWith("/oauth.php");
+}
+
+function portalToast(message, isError = false) {
+  if (!message) return;
+  let toast = document.querySelector("[data-portal-toast]");
+  if (!toast) {
+    toast = document.createElement("p");
+    toast.dataset.portalToast = "true";
+    toast.className = "portal-toast";
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.classList.toggle("is-error", isError);
+  toast.hidden = false;
+  window.clearTimeout(portalToast.timer);
+  portalToast.timer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 3200);
+}
+
+function portalStatusFrom(doc) {
+  const error = doc.querySelector("#main .form-status.error");
+  if (error && error.textContent.trim()) {
+    return { text: error.textContent.trim(), error: true };
+  }
+  const flash = [...doc.querySelectorAll("#main .form-status")].find((node) => !node.classList.contains("error") && node.textContent.trim());
+  return flash ? { text: flash.textContent.trim(), error: false } : null;
+}
+
+function portalSwap(doc) {
+  const nextHeader = doc.querySelector("header.site-header");
+  const nextNav = doc.querySelector("#site-nav");
+  const nextBar = doc.querySelector(".user-bar");
+  const nextMain = doc.querySelector("#main");
+  const nextFooter = doc.querySelector(".site-footer");
+  if (!nextMain) return false;
+
+  document.title = doc.title;
+  if (nextHeader && document.querySelector("header.site-header")) {
+    document.querySelector("header.site-header").replaceWith(nextHeader);
+  }
+  if (nextNav && document.querySelector("#site-nav")) {
+    document.querySelector("#site-nav").replaceWith(nextNav);
+  }
+  if (nextBar && document.querySelector(".user-bar")) {
+    document.querySelector(".user-bar").replaceWith(nextBar);
+  }
+  document.getElementById("main").replaceWith(nextMain);
+  if (nextFooter && document.querySelector(".site-footer")) {
+    document.querySelector(".site-footer").replaceWith(nextFooter);
+  }
+  return true;
+}
+
+function portalWatchPage() {
+  const path = window.location.pathname.toLowerCase();
+  return path.endsWith("/dashboard.php") || path.endsWith("/roster.php");
+}
+
+function portalUserEditing() {
+  const active = document.activeElement;
+  return active instanceof HTMLElement && Boolean(active.closest("input, textarea, select, [contenteditable='true']"));
+}
+
+function portalCarouselIndex() {
+  const active = document.querySelector("[data-carousel-dot].is-active");
+  return active ? Number(active.getAttribute("data-carousel-dot") || 0) : 0;
+}
+
+function portalMenuOpen() {
+  return document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "true";
+}
+
+function portalRestoreMenu() {
+  const toggle = document.querySelector(".menu-toggle");
+  const sideNav = document.querySelector(".side-nav");
+  if (!toggle || !sideNav) return;
+  sideNav.classList.add("open");
+  toggle.setAttribute("aria-expanded", "true");
+}
+
+async function portalLoad(url, options = {}) {
+  if (!portalCanLive() || portalLive.busy) return false;
+  portalLive.busy = true;
+  const quiet = Boolean(options.quiet);
+  if (!quiet) document.body.classList.add("portal-busy");
+  const keepScroll = Boolean(options.keepScroll);
+  const scrollY = window.scrollY;
+  const carouselIndex = quiet ? portalCarouselIndex() : 0;
+  const menuOpen = quiet && portalMenuOpen();
+  try {
+    const response = await fetch(url, {
+      method: options.method || "GET",
+      body: options.body,
+      credentials: "same-origin",
+      headers: { "X-Portal-Live": "1" },
+      redirect: "follow",
+    });
+    const finalUrl = response.url || url;
+    const type = response.headers.get("content-type") || "";
+    if (!type.includes("text/html")) {
+      const text = (await response.text()).trim();
+      if (!quiet) portalToast(text || "That action could not be completed.", true);
+      return false;
+    }
+    const html = await response.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    if (!doc.getElementById("main") || !doc.body.classList.contains("portal-app")) {
+      if (!quiet) window.location.href = finalUrl;
+      return false;
+    }
+    const postStatus = (options.method || "GET").toUpperCase() === "POST" ? portalStatusFrom(doc) : null;
+    if (!portalSwap(doc)) {
+      if (!quiet) window.location.href = finalUrl;
+      return false;
+    }
+    const next = new URL(finalUrl, window.location.href);
+    if (options.history !== "none") {
+      const method = options.history === "replace" ? "replaceState" : "pushState";
+      window.history[method]({}, "", next.pathname + next.search + next.hash);
+    }
+    initPortalPage({ carouselIndex, menuOpen });
+    if (postStatus) portalToast(postStatus.text, postStatus.error);
+    if (keepScroll) {
+      window.scrollTo(0, scrollY);
+    } else if (next.hash) {
+      document.getElementById(next.hash.slice(1))?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+    return true;
+  } catch (error) {
+    if (quiet) return false;
+    if (options.fallback) options.fallback();
+    else portalToast("The page could not update. Try again.", true);
+    return false;
+  } finally {
+    portalLive.busy = false;
+    document.body.classList.remove("portal-busy");
+  }
+}
+
+function portalRefreshWatch() {
+  if (!portalWatchPage() || portalLive.busy || document.hidden || portalUserEditing()) return;
+  portalLoad(window.location.href, {
+    quiet: true,
+    keepScroll: true,
+    history: "none",
+  });
+}
+
+function bindPortalWatch() {
+  if (!portalCanLive() || portalLive.watchTimer) return;
+  portalLive.watchTimer = window.setInterval(portalRefreshWatch, 8000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) portalRefreshWatch();
+  });
+}
+
+function portalGo(url, keepScroll = false) {
+  return portalLoad(url, { keepScroll, history: "push" });
+}
+
+function initUniformToggles() {
+  document.querySelectorAll(".uniform-admin-wrap .uniform-gender-toggle").forEach((toggle) => {
+    const wrap = toggle.closest(".uniform-admin-wrap");
+    const select = wrap ? wrap.querySelector('select[name="gender"]') : null;
+    if (!select) return;
+    const syncGender = () => {
+      select.value = toggle.checked ? "female" : "male";
+    };
+    toggle.addEventListener("change", syncGender);
+    syncGender();
+  });
+}
+
+function initLiveClock() {
   const clockFormat = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
     month: "short",
@@ -25,18 +209,23 @@ if (liveClock) {
     timeZoneName: "short",
   });
   const renderClock = () => {
+    const liveClock = document.querySelector("[data-live-clock]");
+    if (!liveClock) return;
     const parts = clockFormat.formatToParts(new Date());
     const value = (type) => parts.find((part) => part.type === type)?.value || "";
     liveClock.textContent = `${value("month")} ${value("day")}, ${value("year")} ${value("hour")}:${value("minute")}:${value("second")} ${value("dayPeriod")} ${value("timeZoneName")}`;
     liveClock.setAttribute("datetime", new Date().toISOString());
   };
   renderClock();
-  window.setInterval(renderClock, 1000);
+  if (!portalLive.clockTimer) {
+    portalLive.clockTimer = window.setInterval(renderClock, 1000);
+  }
 }
 
-const copyReport = document.querySelector("[data-copy-report]");
-const correctedReport = document.querySelector("[data-corrected-report]");
-if (copyReport && correctedReport) {
+function initCopyReport() {
+  const copyReport = document.querySelector("[data-copy-report]");
+  const correctedReport = document.querySelector("[data-corrected-report]");
+  if (!copyReport || !correctedReport) return;
   copyReport.addEventListener("click", async () => {
     const text = correctedReport.textContent || "";
     try {
@@ -48,10 +237,10 @@ if (copyReport && correctedReport) {
   });
 }
 
-const toggle = document.querySelector(".menu-toggle");
-const sideNav = document.querySelector(".side-nav");
-
-if (toggle && sideNav) {
+function initMenu() {
+  const toggle = document.querySelector(".menu-toggle");
+  const sideNav = document.querySelector(".side-nav");
+  if (!toggle || !sideNav) return;
   toggle.addEventListener("click", () => {
     const open = sideNav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
@@ -64,24 +253,27 @@ if (toggle && sideNav) {
   });
 }
 
-document.querySelectorAll(".edit-toggle").forEach((button) => {
-  button.addEventListener("click", () => {
-    const row = document.getElementById(button.dataset.editRow || "");
-    if (!row) return;
-    const open = row.hasAttribute("hidden");
-    document.querySelectorAll(".edit-row").forEach((item) => item.setAttribute("hidden", ""));
-    document.querySelectorAll(".edit-toggle").forEach((item) => {
-      item.textContent = "Edit";
+function initEditToggles() {
+  document.querySelectorAll(".edit-toggle").forEach((button) => {
+    button.addEventListener("click", () => {
+      const row = document.getElementById(button.dataset.editRow || "");
+      if (!row) return;
+      const open = row.hasAttribute("hidden");
+      document.querySelectorAll(".edit-row").forEach((item) => item.setAttribute("hidden", ""));
+      document.querySelectorAll(".edit-toggle").forEach((item) => {
+        item.textContent = "Edit";
+      });
+      if (open) {
+        row.removeAttribute("hidden");
+        button.textContent = "Close";
+      }
     });
-    if (open) {
-      row.removeAttribute("hidden");
-      button.textContent = "Close";
-    }
   });
-});
+}
 
-const sopEditor = document.querySelector("[data-sop-editor]");
-if (sopEditor) {
+function initSopEditor() {
+  const sopEditor = document.querySelector("[data-sop-editor]");
+  if (!sopEditor) return;
   const chapterField = sopEditor.querySelector('[data-sop-field="chapter"]');
   const titleField = sopEditor.querySelector('[data-sop-field="title"]');
   const blocksField = sopEditor.querySelector('[data-sop-field="blocks"]');
@@ -371,26 +563,9 @@ if (sopEditor) {
   });
 }
 
-const certBoards = document.querySelectorAll("[data-cert-board]");
-if (certBoards.length) {
-  certBoards.forEach((certBoard) => {
-    certBoard.querySelectorAll("form").forEach((form) => {
-      form.addEventListener("submit", () => {
-        sessionStorage.setItem("rwCertScroll", String(window.scrollY));
-      });
-    });
-  });
-  const savedScroll = sessionStorage.getItem("rwCertScroll");
-  if (savedScroll !== null) {
-    sessionStorage.removeItem("rwCertScroll");
-    const restore = () => window.scrollTo(0, Number(savedScroll) || 0);
-    restore();
-    window.requestAnimationFrame(restore);
-  }
-}
-
-const tocFilter = document.querySelector("[data-sop-toc-filter]");
-if (tocFilter) {
+function initTocFilter() {
+  const tocFilter = document.querySelector("[data-sop-toc-filter]");
+  if (!tocFilter) return;
   const items = [...document.querySelectorAll(".book-toc li")];
   const empty = document.querySelector("[data-sop-toc-empty]");
   const applyFilter = () => {
@@ -408,69 +583,134 @@ if (tocFilter) {
   tocFilter.addEventListener("input", applyFilter);
 }
 
-const book = document.querySelector(".book[data-page]");
-if (book) {
-  const page = Number(book.dataset.page || "1");
-  const total = Number(book.dataset.total || "1");
-  const prev = document.querySelector('.book-controls a[href*="p="]');
-  const next = document.querySelectorAll(".book-controls a")[1];
-
-  document.addEventListener("keydown", (event) => {
-    const target = event.target;
-    if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']")) {
-      return;
-    }
-    if (event.key === "ArrowRight" && next && next.getAttribute("aria-disabled") !== "true") {
-      book.classList.add("flip-next");
-      window.location.href = next.href;
-    }
-    if (event.key === "ArrowLeft" && prev && prev.getAttribute("aria-disabled") !== "true") {
-      book.classList.add("flip-prev");
-      window.location.href = prev.href;
-    }
-  });
-}
-
-const carousel = document.querySelector("[data-carousel]");
-if (carousel) {
+function initCarousel(startIndex = 0) {
+  window.clearInterval(portalLive.carouselTimer);
+  portalLive.carouselTimer = 0;
+  const carousel = document.querySelector("[data-carousel]");
+  if (!carousel) return;
   const slides = [...carousel.querySelectorAll("[data-carousel-slide]")];
   const dots = [...carousel.querySelectorAll("[data-carousel-dot]")];
   const prev = carousel.querySelector("[data-carousel-prev]");
   const next = carousel.querySelector("[data-carousel-next]");
-  if (slides.length > 1) {
-    let index = 0;
-    let timer = 0;
-    const show = (nextIndex) => {
-      index = (nextIndex + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const active = slideIndex === index;
-        slide.classList.toggle("is-active", active);
-        slide.toggleAttribute("hidden", !active);
-      });
-      dots.forEach((dot, dotIndex) => {
-        dot.classList.toggle("is-active", dotIndex === index);
-      });
-    };
-    const start = () => {
-      window.clearInterval(timer);
-      timer = window.setInterval(() => show(index + 1), 5000);
-    };
-    prev?.addEventListener("click", () => {
-      show(index - 1);
-      start();
+  if (slides.length <= 1) return;
+  let index = 0;
+  const show = (nextIndex) => {
+    index = (nextIndex + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === index;
+      slide.classList.toggle("is-active", active);
+      slide.toggleAttribute("hidden", !active);
     });
-    next?.addEventListener("click", () => {
-      show(index + 1);
-      start();
+    dots.forEach((dot, dotIndex) => {
+      dot.classList.toggle("is-active", dotIndex === index);
     });
-    dots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        show(Number(dot.getAttribute("data-carousel-dot") || 0));
-        start();
-      });
-    });
-    carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
-    carousel.addEventListener("mouseleave", start);
+  };
+  const start = () => {
+    window.clearInterval(portalLive.carouselTimer);
+    portalLive.carouselTimer = window.setInterval(() => show(index + 1), 5000);
+  };
+  prev?.addEventListener("click", () => {
+    show(index - 1);
     start();
-  }
+  });
+  next?.addEventListener("click", () => {
+    show(index + 1);
+    start();
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      show(Number(dot.getAttribute("data-carousel-dot") || 0));
+      start();
+    });
+  });
+  carousel.addEventListener("mouseenter", () => window.clearInterval(portalLive.carouselTimer));
+  carousel.addEventListener("mouseleave", start);
+  show(startIndex);
+  start();
 }
+
+function initPortalPage(state = {}) {
+  initUniformToggles();
+  initLiveClock();
+  initCopyReport();
+  initMenu();
+  if (state.menuOpen) portalRestoreMenu();
+  initEditToggles();
+  initSopEditor();
+  initTocFilter();
+  initCarousel(Number(state.carouselIndex || 0));
+}
+
+function bindPortalLive() {
+  if (!portalCanLive() || document.body.dataset.portalLiveBound === "1") return;
+  document.body.dataset.portalLiveBound = "1";
+
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || event.defaultPrevented) return;
+    if (form.dataset.fullNav === "true" || form.target === "_blank") return;
+    const action = form.getAttribute("action") || window.location.href;
+    if (!portalSameOrigin(action) || portalIsFullNav(action)) return;
+    event.preventDefault();
+    const method = (form.getAttribute("method") || "get").toLowerCase();
+    const keepScroll = method === "post";
+    if (method === "get") {
+      const url = new URL(action, window.location.href);
+      url.search = new URLSearchParams(new FormData(form)).toString();
+      portalLoad(url.toString(), {
+        keepScroll: false,
+        fallback: () => form.submit(),
+      });
+      return;
+    }
+    portalLoad(action, {
+      method: "POST",
+      body: new FormData(form),
+      keepScroll,
+      fallback: () => form.submit(),
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    if (link.target === "_blank" || link.hasAttribute("download") || link.dataset.fullNav === "true") return;
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    if (!portalSameOrigin(link.href) || portalIsFullNav(link.href)) return;
+    const next = new URL(link.href);
+    if (next.pathname === window.location.pathname && next.search === window.location.search && next.hash) return;
+    if (!next.pathname.includes("/partner/")) return;
+    event.preventDefault();
+    portalGo(link.href);
+  });
+
+  window.addEventListener("popstate", () => {
+    portalLoad(window.location.href, { history: "none", keepScroll: false });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const book = document.querySelector(".book[data-page]");
+    if (!book) return;
+    const target = event.target;
+    if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']")) {
+      return;
+    }
+    const prev = document.querySelector('.book-controls a[href*="p="]');
+    const next = document.querySelectorAll(".book-controls a")[1];
+    if (event.key === "ArrowRight" && next && next.getAttribute("aria-disabled") !== "true") {
+      book.classList.add("flip-next");
+      portalGo(next.href);
+    }
+    if (event.key === "ArrowLeft" && prev && prev.getAttribute("aria-disabled") !== "true") {
+      book.classList.add("flip-prev");
+      portalGo(prev.href);
+    }
+  });
+}
+
+initPortalPage();
+bindPortalLive();
+bindPortalWatch();

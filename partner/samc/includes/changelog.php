@@ -56,6 +56,10 @@ function changelog_history(): array
         ['1.0.49', '2026-12-21', 'Wider staff uniforms', 'Widened the staff uniform cards so the clothing list fits without sideways scrolling.'],
         ['1.0.50', '2026-12-21', 'TARP partner path', 'Moved the staff portal to academyroleplay.com/partner/samc so SAMC lives on the same site as The Academy Roleplay.'],
         ['1.0.51', '2026-12-21', 'Three-wide uniforms', 'Showed rank and certification uniforms three across on desktop.'],
+        ['1.0.52', '2026-12-22', 'Live page updates', 'Saved certs, clock punches, and other portal actions in place so the page stays put and reloads the new data without a full refresh.'],
+        ['1.0.53', '2026-12-22', 'Lottery and commission updates', 'Saved lottery receipts, commission drafts, draws, and payout marks in place, and showed the confirmation on the same page.'],
+        ['1.0.54', '2026-12-22', 'Lottery form layout', 'Kept the lottery receipt form full width after a ticket is added so the fields stay readable.'],
+        ['1.0.55', '2026-12-22', 'Live home and roster', 'Refreshed Home and Staff Roster on their own so clock-ins, clock-outs, and new certs show without leaving the page.'],
     ];
 }
 

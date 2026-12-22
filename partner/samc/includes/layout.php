@@ -235,7 +235,7 @@ function render_footer(): void
       </footer>
     </div>
   </div>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=<?= h(portal_version()) ?>"></script>
 </body>
 </html>
     <?php
