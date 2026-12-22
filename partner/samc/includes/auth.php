@@ -34,6 +34,35 @@ function unclaimed_staff_user(array $identity): array
     ];
 }
 
+function guest_portal_user(): array
+{
+    return [
+        'id' => 0,
+        'name' => 'Guest',
+        'callsign' => '',
+        'badge' => '',
+        'group' => '',
+        'title' => '',
+        'active' => true,
+        'unclaimed' => true,
+        'guest' => true,
+        'email' => '',
+    ];
+}
+
+function portal_public_viewer(): array
+{
+    $user = current_user();
+    if ($user !== null) {
+        return $user;
+    }
+    $identity = staff_google_identity();
+    if ($identity !== null) {
+        return unclaimed_staff_user($identity);
+    }
+    return guest_portal_user();
+}
+
 function current_user(): ?array
 {
     $id = $_SESSION['employee_id'] ?? null;

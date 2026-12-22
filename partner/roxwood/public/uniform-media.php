@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
-require_staff_portal();
+require_login();
 
 $file = uniform_media_filename((string) ($_GET['f'] ?? ''));
 $path = $file !== '' ? uniform_media_path($file) : null;

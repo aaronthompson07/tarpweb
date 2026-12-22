@@ -22,6 +22,5 @@ if (!is_array($payload)) {
 try {
     echo json_encode(tarp_speedtest_save($payload), JSON_UNESCAPED_SLASHES);
 } catch (Throwable $exception) {
-    http_response_code(500);
-    echo json_encode(['error' => $exception->getMessage()]);
+    tarp_qa_api_fail($exception, 'The speedtest result could not be saved.');
 }

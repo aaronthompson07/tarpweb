@@ -95,7 +95,7 @@ if ($isPatient) {
           <h2>Getting started</h2>
           <ul>
             <li>Open the login page and choose staff sign-in with Google.</li>
-            <li>If your Google account is not linked yet, claim your roster spot. ER-1 through ER-8 and Medical Board claims wait for High Command approval.</li>
+            <li>If your Google account is not linked yet, request your roster spot. High Command has to approve every claim.</li>
             <li>Use Sign out in the header when you are done. The live clock in the header is Eastern time.</li>
           </ul>
         </article>
@@ -114,8 +114,8 @@ if ($isPatient) {
           <article class="panel" id="claim-roster">
             <h2>Claim roster</h2>
             <ul>
-              <li>Pick your name from the unclaimed roster and submit the claim.</li>
-              <li>If the spot needs approval, wait for High Command. You can cancel a pending claim from the same page.</li>
+              <li>Pick your name from the unclaimed roster and request that person.</li>
+              <li>Wait for High Command to approve the claim. You can cancel a pending claim from the same page.</li>
               <li>Until the claim is finished you can still open Staff Roster, SOPs, Change log, and Help.</li>
             </ul>
           </article>

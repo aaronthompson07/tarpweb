@@ -2317,8 +2317,8 @@ render_header('Admin', 'admin', $user, $section);
       <?php endif; ?>
     <?php elseif ($section === 'approvals'): ?>
       <section class="panel" id="pending-claims">
-        <h2>Pending ER-1 through ER-8 and Medical Board claims</h2>
-        <p class="muted">High Command has to approve these claims before the Google account is linked. Other callsigns are claimed without approval.</p>
+        <h2>Pending roster claims</h2>
+        <p class="muted">High Command has to approve every claim before the Google account is linked.</p>
         <?php if (!$pendingClaims): ?>
           <p class="empty-note">No claims are waiting for approval.</p>
         <?php else: ?>
@@ -2493,7 +2493,7 @@ render_header('Admin', 'admin', $user, $section);
             </select>
           </label>
         </div>
-        <p class="muted">Enter a name and group. Leave the callsign blank to give them the next open callsign for that group. New staff stay unclaimed until they sign in with Google and claim this roster person. Adding someone to CNA also opens a Lemon certification request. A CNA who earns Lemon is promoted to Registered Nurse after 14 days. ER-1 through ER-8 and Medical Board claims wait for High Command approval.</p>
+        <p class="muted">Enter a name and group. Leave the callsign blank to give them the next open callsign for that group. New staff stay unclaimed until they sign in with Google and claim this roster person. Adding someone to CNA also opens a Lemon certification request. A CNA who earns Lemon is promoted to Registered Nurse after 14 days. Every claim waits for High Command approval.</p>
         <button class="btn btn-primary" type="submit">Add to roster</button>
       </form>
       <?php endif; ?>

@@ -649,11 +649,7 @@ function employee_by_google(string $sub, string $email): ?array
 
 function claim_requires_approval(array $employee): bool
 {
-    if (($employee['group'] ?? '') === 'medical_board') {
-        return true;
-    }
-    $number = callsign_er_number(employee_identifier($employee));
-    return $number !== null && $number >= 1 && $number <= 8;
+    return true;
 }
 
 function high_command_account_claimed(): bool
@@ -668,7 +664,10 @@ function high_command_account_claimed(): bool
 
 function claim_needs_high_command_approval(array $employee): bool
 {
-    return claim_requires_approval($employee) && high_command_account_claimed();
+    if (employee_is_high_command($employee) && !high_command_account_claimed()) {
+        return false;
+    }
+    return claim_requires_approval($employee);
 }
 
 function roster_claim_request_from_row(array $row): array
@@ -777,8 +776,8 @@ function request_roster_claim(int $employeeId, array $identity): array
     if (employee_is_claimed($employee)) {
         throw new RuntimeException('That roster person is already claimed.');
     }
-    if (!claim_requires_approval($employee)) {
-        throw new RuntimeException('That roster person does not need approval.');
+    if (!claim_needs_high_command_approval($employee)) {
+        throw new RuntimeException('That roster person can be claimed without a request.');
     }
     if (roster_claim_request_for_employee($employeeId)) {
         throw new RuntimeException('That roster person already has a claim waiting for approval.');

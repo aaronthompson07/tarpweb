@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
-$user = require_staff_portal();
+$user = portal_public_viewer();
 $groups = roster_groups();
 $employees = employees_all();
 $onDuty = on_duty_ids();

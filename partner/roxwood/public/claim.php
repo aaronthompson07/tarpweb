@@ -82,7 +82,7 @@ render_header('Claim roster', 'claim', $user);
   <div class="wrap">
     <p class="eyebrow">Staff portal</p>
     <h1>Claim your roster spot</h1>
-    <p class="lead">You are signed in as <?= h($identity['email']) ?>. Choose the unclaimed roster person that belongs to you. ER-1 through ER-8 and Medical Board need High Command approval. Every other callsign can be claimed right away. If no High Command account is linked yet, those claims can go through so the first High Command person can get in.</p>
+    <p class="lead">You are signed in as <?= h($identity['email']) ?>. Choose the unclaimed roster person that belongs to you. High Command has to approve every claim before that Google account is linked. If no High Command account is linked yet, the first High Command claim can go through so approvals can start. Staff Roster and SOPs stay open to view while you wait.</p>
   </div>
 </section>
 

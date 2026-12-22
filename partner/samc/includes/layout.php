@@ -3,10 +3,11 @@ declare(strict_types=1);
 
 function render_header(string $title, string $active, array $user, string $adminSection = ''): void
 {
-    $unclaimed = !empty($user['unclaimed']);
-    $open = $unclaimed ? null : open_punch((int) $user['id']);
-    $onLoa = !$unclaimed && employee_on_loa($user);
-    $adminMenu = $active === 'admin' && !$unclaimed;
+    $guest = !empty($user['guest']);
+    $unclaimed = !empty($user['unclaimed']) && !$guest;
+    $open = ($unclaimed || $guest) ? null : open_punch((int) $user['id']);
+    $onLoa = !$unclaimed && !$guest && employee_on_loa($user);
+    $adminMenu = $active === 'admin' && !$unclaimed && !$guest;
     if ($adminMenu && $adminSection === '') {
         $adminSection = (string) ($_GET['section'] ?? 'tasks');
     }
@@ -15,7 +16,7 @@ function render_header(string $title, string $active, array $user, string $admin
     $unpaidCommissionCount = 0;
     $openFtoCount = 0;
     $unreadPsychCount = 0;
-    if (!$unclaimed) {
+    if (!$unclaimed && !$guest) {
         if ($adminMenu || employee_can_view_admin($user)) {
             $unpaidBonusCount = unpaid_bonus_count();
             $unpaidCommissionCount = unpaid_commission_count();
@@ -27,10 +28,10 @@ function render_header(string $title, string $active, array $user, string $admin
             $unreadPsychCount = psych_unread_patient_note_count($user);
         }
     }
-    $canVote = !$unclaimed && employee_can_vote_eom($user) && !employee_on_loa($user);
+    $canVote = !$unclaimed && !$guest && employee_can_vote_eom($user) && !employee_on_loa($user);
     $hasVoted = $canVote && eom_vote_for_voter((int) $user['id'], current_month_key()) !== null;
     $pendingLoaCount = 0;
-    if (!$unclaimed && employee_can_view_admin($user)) {
+    if (!$unclaimed && !$guest && employee_can_view_admin($user)) {
         $pendingLoaCount = pending_loa_count();
     }
     ?>
@@ -50,7 +51,7 @@ function render_header(string $title, string $active, array $user, string $admin
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="<?= $unclaimed ? 'claim.php' : 'dashboard.php' ?>">
+      <a class="brand" href="<?= $guest ? 'index.php' : ($unclaimed ? 'claim.php' : 'dashboard.php') ?>">
         <img src="assets/logo@2x.png" alt="SAMC Central Hospital logo">
         <span class="brand-text">
           <strong>SAMC</strong>
@@ -61,10 +62,14 @@ function render_header(string $title, string $active, array $user, string $admin
         <time class="header-clock" data-live-clock datetime="<?= h((new DateTimeImmutable('now'))->format('c')) ?>"><?= h(format_live_clock()) ?></time>
         <?php if ($onLoa): ?>
           <span class="duty-pill loa">LOA</span>
-        <?php elseif (!$unclaimed): ?>
+        <?php elseif (!$unclaimed && !$guest): ?>
           <a class="duty-pill <?= $open ? 'on' : 'off' ?>" href="timeclock.php" aria-label="<?= $open ? 'On duty. Open timeclock' : 'Off duty. Open timeclock' ?>"><?= $open ? 'On duty' : 'Off duty' ?></a>
         <?php endif; ?>
-        <a class="nav-cta" href="logout.php">Sign out</a>
+        <?php if ($guest): ?>
+          <a class="nav-cta" href="index.php">Sign in</a>
+        <?php else: ?>
+          <a class="nav-cta" href="logout.php">Sign out</a>
+        <?php endif; ?>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span></span>
         </button>
@@ -103,6 +108,10 @@ function render_header(string $title, string $active, array $user, string $admin
             <a href="admin.php?section=sops" <?= $adminSection === 'sops' ? 'aria-current="page"' : '' ?>>SOPs</a>
             <a href="admin.php?section=ai" <?= $adminSection === 'ai' ? 'aria-current="page"' : '' ?>>Reports AI</a>
           <?php endif; ?>
+        <?php elseif ($guest): ?>
+          <a href="roster.php" <?= $active === 'roster' ? 'aria-current="page"' : '' ?>>Staff Roster</a>
+          <a href="sops.php" <?= $active === 'sops' ? 'aria-current="page"' : '' ?>>SOPs</a>
+          <a href="index.php">Sign in</a>
         <?php elseif ($unclaimed): ?>
           <a href="claim.php" <?= $active === 'claim' ? 'aria-current="page"' : '' ?>>Claim roster</a>
           <a href="roster.php" <?= $active === 'roster' ? 'aria-current="page"' : '' ?>>Staff Roster</a>
@@ -152,7 +161,10 @@ function render_header(string $title, string $active, array $user, string $admin
     <div class="portal-main">
       <div class="user-bar">
         <div class="wrap user-bar-inner">
-          <?php if ($unclaimed): ?>
+          <?php if ($guest): ?>
+            <span>Roster and SOPs are open to view</span>
+            <span>Sign in to claim a roster spot</span>
+          <?php elseif ($unclaimed): ?>
             <span><?= h($user['name']) ?> · <?= h((string) ($user['email'] ?? '')) ?></span>
             <span>Roster not claimed</span>
           <?php else: ?>

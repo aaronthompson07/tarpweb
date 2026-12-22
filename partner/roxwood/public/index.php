@@ -41,7 +41,8 @@ $googleReady = google_configured();
       <img class="login-logo" src="assets/logo@2x.png" alt="Roxwood logo">
       <p class="eyebrow">Roxwood</p>
       <h1>Staff portal</h1>
-      <p class="lead">Sign in with your Google account. If you have not claimed a roster person yet, you can view the roster and SOPs, then link yourself.</p>
+      <p class="lead">Sign in with your Google account. High Command has to approve every roster claim. Staff Roster and SOPs are open to view without signing in.</p>
+      <p><a href="roster.php">View staff roster</a> · <a href="sops.php">View SOPs</a></p>
       <?php if ($googleReady): ?>
         <a class="btn btn-primary google-btn" href="oauth.php?role=staff">Sign in with Google</a>
       <?php else: ?>

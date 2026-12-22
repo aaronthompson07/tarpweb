@@ -111,10 +111,10 @@ Portal times, duty, hours, and stamps are Eastern.
 Staff and patients sign in with Google.
 
 1. Staff Google sign-in opens the roster claim flow if that Google account is not linked yet.
-2. ER-1 through ER-8 and Medical Board claims wait for High Command approval.
+2. Every roster claim waits for High Command approval. If no High Command account is linked yet, the first High Command claim can go through so approvals can start.
 3. Patients sign in on the patient side, complete a psych profile on first visit, and then use My care.
 
-Unclaimed staff can open Staff Roster, SOPs, Change log, and Help until the claim is finished.
+Staff Roster and SOPs can be viewed without signing in. Unclaimed staff can also open Change log and Help until the claim is finished.
 
 Google Cloud must allow both live callbacks:
 

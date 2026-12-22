@@ -357,3 +357,16 @@ function tarp_speedtest_no_store(): void
     header('Expires: 0');
     header('X-Accel-Buffering: no');
 }
+
+function tarp_qa_api_fail(Throwable $exception, string $fallback): void
+{
+    if ($exception instanceof RuntimeException && !$exception instanceof PDOException) {
+        http_response_code(400);
+        echo json_encode(['error' => $exception->getMessage()]);
+        return;
+    }
+
+    error_log('QA API error: ' . $exception->getMessage());
+    http_response_code(500);
+    echo json_encode(['error' => $fallback]);
+}

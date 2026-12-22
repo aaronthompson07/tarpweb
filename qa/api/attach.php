@@ -41,10 +41,6 @@ try {
         throw new RuntimeException('The extra details could not be saved onto this result.');
     }
     echo json_encode($saved, JSON_UNESCAPED_SLASHES);
-} catch (RuntimeException $exception) {
-    http_response_code(400);
-    echo json_encode(['error' => $exception->getMessage()]);
 } catch (Throwable $exception) {
-    http_response_code(500);
-    echo json_encode(['error' => $exception->getMessage()]);
+    tarp_qa_api_fail($exception, 'The extra details could not be saved onto this result.');
 }
