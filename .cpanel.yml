@@ -14,6 +14,8 @@ deployment:
     - /bin/rm -f $DEPLOYPATH/partner/samc/index.html
     - /bin/rm -f $DEPLOYPATH/partner/samc/includes/web.config $DEPLOYPATH/partner/samc/storage/web.config
     - /bin/rm -rf $DEPLOYPATH/partner/samc/assets
+    - /bin/mkdir -p $DEPLOYPATH/uploads
     - /bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} \;
     - /bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} \;
+    - /bin/chmod 755 $DEPLOYPATH/uploads
     - if [ -f /home/academyr/config.php ]; then /bin/chmod 600 /home/academyr/config.php; fi

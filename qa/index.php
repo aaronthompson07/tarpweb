@@ -43,6 +43,10 @@ tarp_header(
         This measures your connection to academyroleplay.com, the same host players use for the website.
         Ping is idle latency. Download and upload latency are measured while the line is busy, like Speedtest.
       </p>
+      <p class="qa-tools">
+        <a href="/qa/" aria-current="page">Speedtest</a>
+        <a href="/qa/images.php">Image uploads</a>
+      </p>
     </section>
 
     <section class="content-section">

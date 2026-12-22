@@ -1,6 +1,8 @@
 # Local secrets and generated data
 config.php
 partner/samc/config.php
+uploads/*
+!uploads/.htaccess
 storage/*.json
 partner/samc/storage/ai.json
 partner/samc/storage/employees.json
