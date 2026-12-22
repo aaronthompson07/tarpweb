@@ -4,7 +4,8 @@ declare(strict_types=1);
 // Live cPanel: copy this file to /home/academyr/config.php (above public_html).
 // Local: copy this file to config.php in the site folder. Do not put config.php in GitHub.
 //
-// TARP and SAMC share this one MySQL database. TARP tables are named tarp_*.
+// TARP, SAMC, and Roxwood share this one MySQL database.
+// TARP tables are tarp_*. SAMC tables are unprefixed. Roxwood tables are rw_*.
 return [
     'db' => [
         'host' => 'localhost',
@@ -18,7 +19,9 @@ return [
         'client_id' => '',
         'client_secret' => '',
         // Leave blank to detect the current site automatically.
-        // Live: https://academyroleplay.com/partner/samc/oauth.php
+        // Add both live callbacks in the Google Cloud client:
+        // https://academyroleplay.com/partner/samc/oauth.php
+        // https://academyroleplay.com/partner/roxwood/oauth.php
         'redirect_uri' => '',
     ],
 ];

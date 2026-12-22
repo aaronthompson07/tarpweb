@@ -1,0 +1,14 @@
+DirectoryIndex index.php
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(config\.php|config\.example\.php)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ public/index.php [QSA,L]
+  RewriteCond %{REQUEST_URI} !/partner/roxwood/public/ [NC]
+  RewriteRule ^(?!public/)(.*)$ public/$1 [QSA,L]
+</IfModule>

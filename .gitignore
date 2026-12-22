@@ -1,6 +1,7 @@
 # Local secrets and generated data
 config.php
 partner/samc/config.php
+partner/roxwood/config.php
 uploads/*
 !uploads/.htaccess
 storage/*.json
@@ -17,5 +18,17 @@ partner/samc/storage/carousel/*
 partner/samc/storage/uniforms/*
 !partner/samc/storage/uniforms/.htaccess
 partner/samc/public/_local-session.php
+partner/roxwood/storage/ai.json
+partner/roxwood/storage/employees.json
+partner/roxwood/storage/timeclock.json
+partner/roxwood/storage/psych.json
+partner/roxwood/storage/fto.json
+partner/roxwood/storage/calendar.json
+partner/roxwood/storage/sops.json
+partner/roxwood/storage/carousel/*
+!partner/roxwood/storage/carousel/.htaccess
+partner/roxwood/storage/uniforms/*
+!partner/roxwood/storage/uniforms/.htaccess
+partner/roxwood/public/_local-session.php
 .DS_Store
 Thumbs.db

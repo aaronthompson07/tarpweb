@@ -1,0 +1,58 @@
+{
+    "fto": {
+        "radio": "Demonstrate radio procedure and callsign use",
+        "command": "Explain chain of command on a live watch",
+        "teach": "Teach one skill to a trainee under observation",
+        "evaluate": "Complete a trainee evaluation with an FTO",
+        "lead": "Lead a bay or scene handoff",
+        "document": "Write a training note for the FTO file"
+    },
+    "surgeon": {
+        "sterile": "Set and maintain a sterile field",
+        "preop": "Complete the pre-op checklist",
+        "instruments": "Identify and pass required instruments",
+        "assist": "Assist a supervised procedure",
+        "handoff": "Give a post-op handoff to recovery staff",
+        "document": "Document the case in the surgical record"
+    },
+    "mountain_rescue": {
+        "terrain": "Assess terrain and route hazards",
+        "package": "Package a patient for mountain movement",
+        "anchors": "Demonstrate approved anchor and rope awareness",
+        "radio": "Maintain radio contact from remote terrain",
+        "move": "Move a patient across uneven ground",
+        "handoff": "Hand off to the receiving unit"
+    },
+    "dive": {
+        "gear": "Complete a dive equipment check",
+        "plan": "Brief the dive plan and abort signals",
+        "dive": "Complete a supervised certification dive",
+        "emergency": "Demonstrate emergency ascent procedure",
+        "post": "Complete the post-dive check",
+        "log": "Write the dive log"
+    },
+    "flight": {
+        "brief": "Complete the aircraft safety briefing",
+        "load": "Load and secure a patient for flight",
+        "monitor": "Monitor a patient during flight",
+        "radio": "Communicate with the flight crew",
+        "handoff": "Complete the landing handoff",
+        "record": "Write the flight medical record"
+    },
+    "psych": {
+        "intake": "Complete a psychiatric intake",
+        "assess": "Document a mental status assessment",
+        "conditions": "Record current conditions on the patient chart",
+        "session": "Conduct a supervised psych session",
+        "notes": "Write a provider note the chart can keep",
+        "privacy": "Demonstrate psych confidentiality standards"
+    },
+    "lemon": {
+        "vitals": "Record a full set of patient vitals",
+        "assist": "Assist a provider during patient care",
+        "transport": "Prepare a patient for transport",
+        "infection": "Demonstrate infection control",
+        "radio": "Use radio procedure on a live watch",
+        "document": "Complete the Lemon care notes"
+    }
+}
