@@ -20,7 +20,7 @@ render_header('Meeting notes', 'meetings', $user);
     <?php if ($months): ?>
       <form class="search-bar" method="get">
         <label class="sr-only" for="meeting-month">Meeting month</label>
-        <select id="meeting-month" name="month" onchange="this.form.submit()">
+        <select id="meeting-month" name="month" data-autosubmit>
           <option value="">All months</option>
           <?php foreach ($months as $month): ?>
             <option value="<?= h($month) ?>" <?= $month === $monthKey ? 'selected' : '' ?>><?= h(format_month_label($month)) ?></option>

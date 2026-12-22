@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/app-config.php';
+require_once __DIR__ . '/tarp-request.php';
 
 function tarp_speedtest_ensure(): void
 {
@@ -40,18 +41,7 @@ function tarp_speedtest_ensure(): void
 
 function tarp_client_ip(): string
 {
-    $candidates = [
-        (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''),
-        (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''),
-        (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
-    ];
-    foreach ($candidates as $value) {
-        $ip = trim(explode(',', $value)[0]);
-        if (filter_var($ip, FILTER_VALIDATE_IP)) {
-            return $ip;
-        }
-    }
-    return '';
+    return tarp_request_ip();
 }
 
 function tarp_speedtest_id(): string

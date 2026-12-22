@@ -196,13 +196,13 @@ Local:
 2. Point `db` at a local MariaDB / MySQL database.
 3. Add Google client ID and secret if you need portal sign-in.
 
-Config lookup order:
+Config lookup:
 
-1. `config.php` in the folder above the document root
-2. `config.php` in the document root
-3. `partner/samc/config.php` as a legacy fallback
+1. Live requests load `config.php` only from the folder above the document root.
+2. Local loopback requests may also load `config.php` from the repo root, because the PHP built-in server uses the site folder as the document root.
+3. A `config.php` inside `public_html` or `partner/samc/` is ignored on the live site.
 
-`config.example.php` and any `config.php` are denied by `.htaccess`.
+`config.example.php` and any `config.php` are denied by `.htaccess`. If that file is requested directly as PHP, it exits with 404.
 
 ## Local development
 

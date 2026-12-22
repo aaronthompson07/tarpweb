@@ -1089,6 +1089,14 @@ h1 span {
   margin-bottom: 2rem;
 }
 
+.qa-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .qa-file {
   display: grid;
   gap: 0.55rem;

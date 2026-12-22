@@ -5,9 +5,10 @@ require dirname(__DIR__) . '/includes/layout.php';
 require dirname(__DIR__) . '/includes/tarp-uploads.php';
 
 $error = '';
+$uploadToken = tarp_upload_token();
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     try {
-        $saved = tarp_upload_save_all($_FILES['photos'] ?? []);
+        $saved = tarp_upload_save_all($_FILES['photos'] ?? [], $_POST);
         $query = implode('&', array_map(
             static fn(array $item): string => 'f[]=' . rawurlencode((string) $item['filename']),
             $saved
@@ -55,10 +56,15 @@ tarp_header(
       <?php endif; ?>
 
       <form class="qa-upload-form" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="upload_token" value="<?= tarp_h($uploadToken) ?>">
+        <label class="qa-hp" aria-hidden="true">
+          Company
+          <input type="text" name="company" value="" tabindex="-1" autocomplete="off">
+        </label>
         <label class="qa-file">
           <span class="eyebrow">Photos</span>
           <input type="file" name="photos[]" accept="image/jpeg,image/png,image/gif,image/webp" multiple required>
-          <span>PNG, JPG, GIF, or WEBP. Up to <?= TARP_UPLOAD_MAX_FILES ?> files.</span>
+          <span>PNG, JPG, GIF, or WEBP. Up to <?= TARP_UPLOAD_MAX_FILES ?> files, 8 MB each, 4096 pixels max.</span>
         </label>
         <button class="btn btn-red" type="submit">Upload</button>
       </form>

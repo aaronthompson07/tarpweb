@@ -8,6 +8,8 @@ function tarp_h(string $value): string
 
 function tarp_header(string $title, string $description, string $active = 'home'): void
 {
+    require_once __DIR__ . '/security-headers.php';
+    tarp_security_headers();
     $home = $active === 'home';
     ?>
 <!DOCTYPE html>

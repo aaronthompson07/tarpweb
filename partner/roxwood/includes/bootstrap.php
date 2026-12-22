@@ -48,6 +48,9 @@ require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/changelog.php';
 require_once __DIR__ . '/google.php';
 require_once __DIR__ . '/ai.php';
+require_once dirname(__DIR__, 3) . '/includes/security-headers.php';
+tarp_security_headers();
+
 require_once __DIR__ . '/layout.php';
 
 try {

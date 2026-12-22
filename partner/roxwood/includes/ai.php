@@ -21,15 +21,6 @@ function ai_configured(): bool
     return trim((string) (ai_config()['api_key'] ?? '')) !== '';
 }
 
-function ai_key_hint(): string
-{
-    $key = trim((string) (ai_config()['api_key'] ?? ''));
-    if ($key === '') {
-        return '';
-    }
-    return 'Saved key ending in ' . substr($key, -4);
-}
-
 function ai_save_key(string $apiKey): void
 {
     $apiKey = trim($apiKey);

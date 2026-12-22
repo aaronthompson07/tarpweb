@@ -298,6 +298,7 @@ a.duty-pill:focus-visible {
   align-items: end;
   margin-bottom: 20px;
 }
+.section-head-gap { margin-top: 28px; }
 .section-head p { color: var(--muted); margin: 0; }
 .roster-range { color: var(--cyan); font-weight: 700; margin: 4px 0 0; }
 

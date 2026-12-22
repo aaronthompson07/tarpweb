@@ -629,7 +629,23 @@ function initCarousel(startIndex = 0) {
   start();
 }
 
+function initAutosubmit() {
+  document.querySelectorAll("[data-autosubmit]").forEach((control) => {
+    if (!(control instanceof HTMLElement) || control.dataset.autosubmitBound === "1") return;
+    control.dataset.autosubmitBound = "1";
+    control.addEventListener("change", () => {
+      const form = control instanceof HTMLSelectElement || control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement
+        ? control.form
+        : control.closest("form");
+      if (!form) return;
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else form.submit();
+    });
+  });
+}
+
 function initPortalPage(state = {}) {
+  initAutosubmit();
   initUniformToggles();
   initLiveClock();
   initCopyReport();
@@ -648,6 +664,11 @@ function bindPortalLive() {
   document.addEventListener("submit", (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || event.defaultPrevented) return;
+    const confirmMessage = form.getAttribute("data-confirm");
+    if (confirmMessage && !window.confirm(confirmMessage)) {
+      event.preventDefault();
+      return;
+    }
     if (form.dataset.fullNav === "true" || form.target === "_blank") return;
     const action = form.getAttribute("action") || window.location.href;
     if (!portalSameOrigin(action) || portalIsFullNav(action)) return;

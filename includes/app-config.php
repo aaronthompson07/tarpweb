@@ -11,6 +11,26 @@ function app_web_root(): string
     return dirname(__DIR__);
 }
 
+function app_config_is_local(): bool
+{
+    if (PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg') {
+        return true;
+    }
+
+    $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    $host = strtolower(trim((string) ($_SERVER['HTTP_HOST'] ?? '')));
+    if (str_starts_with($host, '[')) {
+        $end = strpos($host, ']');
+        $host = $end === false ? $host : substr($host, 1, $end - 1);
+    } else {
+        $host = explode(':', $host, 2)[0];
+    }
+    $loopback = in_array($remote, ['127.0.0.1', '::1'], true);
+    $localHost = in_array($host, ['localhost', '127.0.0.1', '::1'], true);
+
+    return $loopback && $localHost;
+}
+
 function app_config_path(): string
 {
     static $found = null;
@@ -19,15 +39,22 @@ function app_config_path(): string
     }
 
     $web = app_web_root();
-    $candidates = [
-        dirname($web) . DIRECTORY_SEPARATOR . 'config.php',
-        $web . DIRECTORY_SEPARATOR . 'config.php',
-        $web . DIRECTORY_SEPARATOR . 'partner' . DIRECTORY_SEPARATOR . 'samc' . DIRECTORY_SEPARATOR . 'config.php',
-    ];
-    foreach ($candidates as $path) {
-        if (is_file($path)) {
-            $found = $path;
-            return $found;
+    $above = dirname($web) . DIRECTORY_SEPARATOR . 'config.php';
+    if (is_file($above)) {
+        $found = $above;
+        return $found;
+    }
+
+    if (app_config_is_local()) {
+        $localCandidates = [
+            $web . DIRECTORY_SEPARATOR . 'config.php',
+            dirname(__DIR__) . DIRECTORY_SEPARATOR . 'config.php',
+        ];
+        foreach ($localCandidates as $path) {
+            if (is_file($path)) {
+                $found = $path;
+                return $found;
+            }
         }
     }
 

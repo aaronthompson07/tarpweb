@@ -320,7 +320,7 @@ render_header('Timeclock', 'timeclock', $user);
       </div>
     <?php endif; ?>
 
-    <div class="section-head" style="margin-top: 28px;">
+    <div class="section-head section-head-gap">
       <div>
         <p class="eyebrow">Prime time hours</p>
         <h2>PT hours</h2>
