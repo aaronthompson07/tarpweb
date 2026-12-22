@@ -13,7 +13,7 @@
 
 <IfModule mod_authz_core.c>
   Require all denied
-  <FilesMatch "\.(?i:jpe?g|png|gif|webp|txt)$">
+  <FilesMatch "\.(?i:jpe?g|png|gif|webp)$">
     Require all granted
   </FilesMatch>
 </IfModule>

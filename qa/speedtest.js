@@ -2,6 +2,7 @@ const PING_URL = "/qa/api/ping.php";
 const DOWNLOAD_URL = "/qa/api/download.php";
 const UPLOAD_URL = "/qa/api/upload.php";
 const SAVE_URL = "/qa/api/save.php";
+const ATTACH_URL = "/qa/api/attach.php";
 const PING_COUNT = 8;
 const TEST_MS = 8000;
 const DOWNLOAD_STREAMS = 3;
@@ -16,13 +17,17 @@ const shareEl = document.getElementById("qa-share");
 const linkEl = document.getElementById("qa-link");
 const copyBtn = document.getElementById("qa-copy");
 const ring = document.querySelector(".qa-go-ring");
-const deviceCollectBtn = document.getElementById("qa-device-collect");
 const deviceCopyBtn = document.getElementById("qa-device-copy");
 const deviceText = document.getElementById("qa-device-text");
-const deviceAttach = document.getElementById("qa-device-attach");
-const deviceAttachWrap = document.getElementById("qa-device-attach-wrap");
+const attachEl = document.getElementById("qa-attach");
+const attachBtn = document.getElementById("qa-attach-save");
+const dxdiagFile = document.getElementById("qa-dxdiag-file");
+const helperLink = document.getElementById("qa-dxdiag-helper");
 
+const urlId = String(new URLSearchParams(window.location.search).get("id") || "").toLowerCase();
+let currentResultId = /^[a-f0-9]{12}$/.test(urlId) ? urlId : "";
 let running = false;
+let attaching = false;
 let progressTimer = 0;
 let collectedDeviceInfo = "";
 
@@ -260,8 +265,6 @@ async function runTest() {
   running = true;
   goBtn.disabled = true;
   goBtn.classList.add("is-running");
-  shareEl.hidden = true;
-  shareEl.classList.remove("is-ready");
   setMetric("ping", "—");
   setMetric("jitter", "—");
   setMetric("download", "—");
@@ -286,6 +289,7 @@ async function runTest() {
     setProgress(100);
 
     const result = {
+      id: currentResultId,
       pingMs: idle.pingMs,
       jitterMs: idle.jitterMs,
       downloadMbps: down.mbps,
@@ -293,18 +297,24 @@ async function runTest() {
       downloadLatencyMs: down.latencyMs,
       uploadLatencyMs: up.latencyMs,
     };
-    if (deviceAttach?.checked && collectedDeviceInfo) {
+    if (collectedDeviceInfo) {
       result.deviceInfo = collectedDeviceInfo;
     }
 
     try {
       const saved = await saveResult(result);
       const url = saved.url || `${window.location.origin}/qa/?id=${saved.id}`;
-      linkEl.value = url;
-      shareEl.hidden = false;
-      shareEl.classList.add("is-ready");
+      currentResultId = saved.id;
+      if (linkEl) linkEl.value = url;
+      if (shareEl) {
+        shareEl.hidden = false;
+        shareEl.classList.add("is-ready");
+      }
+      if (attachEl) attachEl.hidden = false;
+      if (attachBtn) attachBtn.disabled = false;
+      if (helperLink) helperLink.href = `/qa/tarp-dxdiag-cmd.php?id=${saved.id}`;
       history.replaceState({}, "", `/qa/?id=${saved.id}`);
-      setStatus(`Done. Copy the link below into your ticket.`);
+      setStatus("Done. Copy the ticket link. The DXDiag helper uploads onto this same result.");
     } catch (error) {
       setStatus("Test finished, but the ticket link could not be saved. Screenshot these numbers.", true);
     }
@@ -455,43 +465,85 @@ function formatDeviceReport(ua) {
 }
 
 async function collectDeviceInfo() {
-  deviceCollectBtn.disabled = true;
-  deviceCollectBtn.textContent = "Collecting…";
-  try {
-    const ua = await uaDetails();
-    collectedDeviceInfo = formatDeviceReport(ua);
-    deviceText.value = collectedDeviceInfo;
-    deviceCopyBtn.disabled = false;
-    if (deviceAttachWrap) deviceAttachWrap.hidden = false;
-    if (deviceAttach) deviceAttach.checked = true;
-  } catch (error) {
-    deviceText.value = "PC info could not be collected in this browser.";
-  } finally {
-    deviceCollectBtn.disabled = false;
-    deviceCollectBtn.textContent = "Collect PC info";
-  }
+  const ua = await uaDetails();
+  collectedDeviceInfo = formatDeviceReport(ua);
+  if (deviceText) deviceText.value = collectedDeviceInfo;
+  if (deviceCopyBtn) deviceCopyBtn.disabled = false;
+  return collectedDeviceInfo;
 }
 
-deviceCollectBtn?.addEventListener("click", collectDeviceInfo);
-
 deviceCopyBtn?.addEventListener("click", async () => {
-  const value = deviceText.value.trim();
+  const value = deviceText?.value.trim() || "";
   if (!value) return;
   try {
-    await navigator.clipboard.writeText(value);
+    await copyText(value);
     deviceCopyBtn.textContent = "Copied";
     setTimeout(() => {
       deviceCopyBtn.textContent = "Copy PC info";
     }, 1400);
   } catch (error) {
-    deviceText.focus();
-    deviceText.select();
-    document.execCommand("copy");
-    deviceCopyBtn.textContent = "Copied";
+    deviceCopyBtn.textContent = "Copy failed";
   }
 });
+
+async function attachToResult() {
+  if (attaching) return;
+  if (!currentResultId) {
+    setStatus("Run the speedtest first, then save PC info and DXDiag onto that result.", true);
+    return;
+  }
+
+  attaching = true;
+  if (attachBtn) {
+    attachBtn.disabled = true;
+    attachBtn.textContent = "Saving…";
+  }
+
+  try {
+    let deviceInfo = "";
+    try {
+      deviceInfo = await collectDeviceInfo();
+    } catch (error) {
+      deviceInfo = collectedDeviceInfo || deviceText?.value.trim() || "";
+    }
+
+    const file = dxdiagFile?.files?.[0] || null;
+    if (!deviceInfo && !file) {
+      throw new Error("PC info could not be collected. Choose a DXDiag .txt file and try again.");
+    }
+
+    const body = new FormData();
+    body.append("id", currentResultId);
+    if (deviceInfo) body.append("deviceInfo", deviceInfo);
+    if (file) body.append("dxdiag", file);
+
+    const response = await fetch(ATTACH_URL, {
+      method: "POST",
+      body,
+      cache: "no-store",
+    });
+    const payload = await response.json().catch(() => ({}));
+    const id = String(payload.id || "").toLowerCase();
+    if (!response.ok || !/^[a-f0-9]{12}$/.test(id)) {
+      throw new Error(payload.error || "The extra details could not be saved onto this result.");
+    }
+
+    window.location.href = payload.url || `/qa/?id=${id}`;
+  } catch (error) {
+    setStatus(error.message || "The extra details could not be saved onto this result.", true);
+    if (attachBtn) {
+      attachBtn.disabled = false;
+      attachBtn.textContent = "Save PC info to this result";
+    }
+    attaching = false;
+  }
+}
+
+attachBtn?.addEventListener("click", attachToResult);
 
 if (deviceText?.value.trim()) {
   collectedDeviceInfo = deviceText.value.trim();
   if (deviceCopyBtn) deviceCopyBtn.disabled = false;
 }
+
+if (attachBtn) attachBtn.disabled = !currentResultId;

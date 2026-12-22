@@ -17,11 +17,7 @@ function tarp_dxdiag_path(string $id): string
 
 function tarp_dxdiag_public_url(string $id): string
 {
-    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443'
-        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
-    $host = (string) ($_SERVER['HTTP_HOST'] ?? 'academyroleplay.com');
-    return ($https ? 'https' : 'http') . '://' . $host . '/qa/dxdiag.php?id=' . rawurlencode($id);
+    return tarp_speedtest_public_url($id);
 }
 
 function tarp_dxdiag_ensure(): void
@@ -82,7 +78,7 @@ function tarp_dxdiag_get(string $id, bool $withText = true): ?array
     ];
 }
 
-function tarp_dxdiag_save(array $file): array
+function tarp_dxdiag_save(array $file, string $forcedId = ''): array
 {
     tarp_dxdiag_ensure();
     $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
@@ -112,22 +108,25 @@ function tarp_dxdiag_save(array $file): array
         throw new RuntimeException('That file does not look like a DXDiag report. In dxdiag, use Save All Information.');
     }
 
+    $forcedId = strtolower(preg_replace('/[^a-f0-9]/', '', $forcedId) ?? '');
     $ip = tarp_client_ip();
-    try {
-        $recent = app_db()->prepare(
-            'SELECT COUNT(*) FROM tarp_dxdiags WHERE ip = ? AND created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE)'
-        );
-        $recent->execute([$ip]);
-        if ((int) $recent->fetchColumn() >= 6) {
-            throw new RuntimeException('Please wait a few minutes before uploading another DXDiag.');
+    if (strlen($forcedId) !== 12) {
+        try {
+            $recent = app_db()->prepare(
+                'SELECT COUNT(*) FROM tarp_dxdiags WHERE ip = ? AND created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE)'
+            );
+            $recent->execute([$ip]);
+            if ((int) $recent->fetchColumn() >= 6) {
+                throw new RuntimeException('Please wait a few minutes before uploading another DXDiag.');
+            }
+        } catch (RuntimeException $exception) {
+            throw $exception;
+        } catch (Throwable $exception) {
+            // Continue if the rate-limit table is not available.
         }
-    } catch (RuntimeException $exception) {
-        throw $exception;
-    } catch (Throwable $exception) {
-        // Continue if the rate-limit table is not available.
     }
 
-    $id = bin2hex(random_bytes(6));
+    $id = strlen($forcedId) === 12 ? $forcedId : bin2hex(random_bytes(6));
     $dest = tarp_dxdiag_path($id);
     if (file_put_contents($dest, $text) === false) {
         throw new RuntimeException('The DXDiag report could not be saved.');
@@ -136,7 +135,8 @@ function tarp_dxdiag_save(array $file): array
 
     try {
         $stmt = app_db()->prepare(
-            'INSERT INTO tarp_dxdiags (id, original_name, bytes, ip, created_at) VALUES (?, ?, ?, ?, ?)'
+            'INSERT INTO tarp_dxdiags (id, original_name, bytes, ip, created_at) VALUES (?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE original_name = VALUES(original_name), bytes = VALUES(bytes), created_at = VALUES(created_at)'
         );
         $stmt->execute([$id, substr(basename((string) $file['name']), 0, 190), $size, $ip, gmdate('Y-m-d H:i:s')]);
     } catch (Throwable $exception) {
@@ -148,4 +148,79 @@ function tarp_dxdiag_save(array $file): array
         throw new RuntimeException('The DXDiag report could not be saved.');
     }
     return $saved;
+}
+
+function tarp_dxdiag_helper_script(string $id, string $origin): string
+{
+    $id = tarp_speedtest_normalize_id($id);
+    $origin = rtrim($origin, '/');
+    $attach = $origin . '/qa/api/attach.php';
+    $result = $origin . '/qa/?id=' . $id;
+    $lines = [
+        '@echo off',
+        'setlocal EnableExtensions',
+        'title TARP QA - DXDiag upload',
+        'echo.',
+        'echo Collecting a DXDiag report and uploading it to your TARP QA ticket.',
+        'echo Leave this window open. This can take a minute.',
+        'echo.',
+        'set "OUT=%TEMP%\\tarp-dxdiag-' . $id . '.txt"',
+        'del /q "%OUT%" >nul 2>&1',
+        'where curl.exe >nul 2>&1',
+        'if errorlevel 1 (',
+        '  echo Windows curl.exe was not found. Run dxdiag yourself and upload the .txt on the QA page.',
+        '  start "" "' . $result . '"',
+        '  pause',
+        '  exit /b 1',
+        ')',
+        'echo Running dxdiag...',
+        'dxdiag /t "%OUT%"',
+        'set /a WAIT=0',
+        ':waitfile',
+        'if exist "%OUT%" goto gotfile',
+        'timeout /t 2 /nobreak >nul',
+        'set /a WAIT+=1',
+        'if %WAIT% LSS 45 goto waitfile',
+        'echo dxdiag did not create a report. Press Win+R, type dxdiag, then Save All Information.',
+        'start "" "' . $result . '"',
+        'pause',
+        'exit /b 1',
+        ':gotfile',
+        'timeout /t 2 /nobreak >nul',
+        'echo Uploading to your QA result...',
+        'curl.exe -sS -f -X POST -F "id=' . $id . '" -F "dxdiag=@%OUT%;filename=dxdiag.txt;type=text/plain" "' . $attach . '" >nul',
+        'if errorlevel 1 (',
+        '  echo Upload failed. You can still attach this file on the QA page:',
+        '  echo %OUT%',
+        '  start "" "' . $result . '"',
+        '  pause',
+        '  exit /b 1',
+        ')',
+        'echo Done. Opening your result...',
+        'start "" "' . $result . '"',
+        'echo.',
+        'echo You can close this window.',
+        'timeout /t 4 /nobreak >nul',
+        'exit /b 0',
+        '',
+    ];
+    return implode("\r\n", $lines);
+}
+
+function tarp_dxdiag_send_helper(string $id): void
+{
+    $id = tarp_speedtest_normalize_id($id);
+    if (strlen($id) !== 12) {
+        http_response_code(400);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo 'Open /qa/ first so this helper knows your ticket id.';
+        exit;
+    }
+
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename="tarp-dxdiag.cmd"');
+    header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    echo tarp_dxdiag_helper_script($id, tarp_speedtest_origin());
+    exit;
 }

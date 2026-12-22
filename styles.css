@@ -1010,6 +1010,14 @@ h1 span {
   margin-top: 0.4rem;
 }
 
+.qa-device .qa-file {
+  margin: 0.4rem 0 0;
+}
+
+.qa-device .hero-actions {
+  margin: 0;
+}
+
 .qa-check {
   display: flex;
   align-items: flex-start;

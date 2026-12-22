@@ -32,12 +32,7 @@ function tarp_upload_public_url(string $filename): string
 
 function tarp_upload_filename_ok(string $name): bool
 {
-    return (bool) preg_match('/^[a-f0-9]{16}\.(jpg|png|gif|webp|txt)$/', $name);
-}
-
-function tarp_upload_is_dxdiag_text(string $text): bool
-{
-    return $text !== '' && (bool) preg_match('/DxDiag|DirectX Diagnostic|Operating System:/i', $text);
+    return (bool) preg_match('/^[a-f0-9]{16}\.(jpg|png|gif|webp)$/', $name);
 }
 
 function tarp_upload_ensure_dir(): string
@@ -140,7 +135,7 @@ function tarp_upload_save_one(array $file, string $ip): array
         throw new RuntimeException('That file is larger than the 8 MB limit.');
     }
     if ($error === UPLOAD_ERR_NO_FILE) {
-        throw new RuntimeException('Choose a photo or DXDiag .txt file to upload.');
+        throw new RuntimeException('Choose a photo to upload.');
     }
     if ($error !== UPLOAD_ERR_OK) {
         throw new RuntimeException('The file could not be uploaded.');
@@ -148,46 +143,35 @@ function tarp_upload_save_one(array $file, string $ip): array
 
     $tmp = (string) ($file['tmp_name'] ?? '');
     $size = (int) ($file['size'] ?? 0);
-    $original = strtolower((string) ($file['name'] ?? ''));
     if ($tmp === '' || !is_uploaded_file($tmp)) {
         throw new RuntimeException('The file could not be uploaded.');
     }
     if ($size <= 0 || $size > TARP_UPLOAD_MAX_BYTES) {
-        throw new RuntimeException('Upload photos under 8 MB, or a DXDiag .txt under 1.5 MB.');
+        throw new RuntimeException('Upload photos under 8 MB.');
     }
 
     $info = @getimagesize($tmp);
-    if (is_array($info)) {
-        $mime = (string) ($info['mime'] ?? '');
-        $extensions = tarp_upload_extensions();
-        if (!isset($extensions[$mime])) {
-            throw new RuntimeException('Upload a PNG, JPG, GIF, WEBP, or DXDiag .txt file.');
-        }
-        if (function_exists('finfo_open')) {
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            if ($finfo) {
-                $detected = (string) finfo_file($finfo, $tmp);
-                finfo_close($finfo);
-                if ($detected !== '' && $detected !== $mime) {
-                    throw new RuntimeException('Upload a PNG, JPG, GIF, WEBP, or DXDiag .txt file.');
-                }
+    if (!is_array($info)) {
+        throw new RuntimeException('Upload a PNG, JPG, GIF, or WEBP photo.');
+    }
+    $mime = (string) ($info['mime'] ?? '');
+    $extensions = tarp_upload_extensions();
+    if (!isset($extensions[$mime])) {
+        throw new RuntimeException('Upload a PNG, JPG, GIF, or WEBP photo.');
+    }
+    if (function_exists('finfo_open')) {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        if ($finfo) {
+            $detected = (string) finfo_file($finfo, $tmp);
+            finfo_close($finfo);
+            if ($detected !== '' && $detected !== $mime) {
+                throw new RuntimeException('Upload a PNG, JPG, GIF, or WEBP photo.');
             }
         }
-        $ext = $extensions[$mime];
-        $kind = 'image';
-        $storedMime = $mime;
-    } else {
-        if ($size > 1572864 || !str_ends_with($original, '.txt')) {
-            throw new RuntimeException('Upload a PNG, JPG, GIF, WEBP, or DXDiag .txt file.');
-        }
-        $text = str_replace("\0", '', (string) file_get_contents($tmp));
-        if (!tarp_upload_is_dxdiag_text($text)) {
-            throw new RuntimeException('That text file does not look like a DXDiag report. In dxdiag, use Save All Information.');
-        }
-        $ext = 'txt';
-        $kind = 'dxdiag';
-        $storedMime = 'text/plain';
     }
+    $ext = $extensions[$mime];
+    $kind = 'image';
+    $storedMime = $mime;
 
     $filename = bin2hex(random_bytes(8)) . '.' . $ext;
     $dest = tarp_upload_ensure_dir() . DIRECTORY_SEPARATOR . $filename;
@@ -213,7 +197,7 @@ function tarp_upload_save_all(array $files): array
             || (string) ($file['tmp_name'] ?? '') !== '';
     });
     if ($present === []) {
-        throw new RuntimeException('Choose a photo or DXDiag .txt file to upload.');
+        throw new RuntimeException('Choose a photo to upload.');
     }
     if (count($present) > TARP_UPLOAD_MAX_FILES) {
         throw new RuntimeException('Upload up to ' . TARP_UPLOAD_MAX_FILES . ' files at a time.');
@@ -244,13 +228,11 @@ function tarp_upload_from_query($names): array
         if (!is_file($path)) {
             continue;
         }
-        $kind = str_ends_with($filename, '.txt') ? 'dxdiag' : 'image';
         $found[] = [
             'filename' => $filename,
             'url' => tarp_upload_public_url($filename),
             'bytes' => (int) filesize($path),
-            'kind' => $kind,
-            'text' => $kind === 'dxdiag' ? (string) file_get_contents($path) : '',
+            'kind' => 'image',
         ];
     }
     return $found;

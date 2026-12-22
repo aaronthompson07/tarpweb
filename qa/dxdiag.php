@@ -5,6 +5,14 @@ require dirname(__DIR__) . '/includes/layout.php';
 require dirname(__DIR__) . '/includes/tarp-dxdiag.php';
 
 $id = strtolower(preg_replace('/[^a-f0-9]/', '', (string) ($_GET['id'] ?? '')) ?? '');
+if ($id !== '') {
+    $speed = tarp_speedtest_get($id);
+    if ($speed !== null) {
+        header('Location: ' . tarp_speedtest_public_url($id), true, 302);
+        exit;
+    }
+}
+
 $report = $id !== '' ? tarp_dxdiag_get($id) : null;
 
 tarp_header(
@@ -19,9 +27,9 @@ tarp_header(
       <h1>DXDiag</h1>
       <p class="hero-copy">
         <?php if ($report): ?>
-          Uploaded <?= tarp_h((string) $report['createdLabel']) ?>. Staff can read this report from the ticket link.
+          Uploaded <?= tarp_h((string) $report['createdLabel']) ?>. Newer reports are stored on the speedtest result at /qa/.
         <?php else: ?>
-          That DXDiag link was not found. Ask them to export a new report and upload it on the QA page.
+          That DXDiag link was not found. Run a speedtest on the QA page, then save the DXDiag onto that result.
         <?php endif; ?>
       </p>
       <p class="qa-tools">
@@ -43,4 +51,4 @@ tarp_header(
     <?php endif; ?>
   </main>
 <?php
-tarp_footer(false, ['/qa/speedtest.js?v=5']);
+tarp_footer(false, ['/qa/speedtest.js?v=6']);

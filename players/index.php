@@ -35,7 +35,7 @@ if ($uploads !== []) {
 
 tarp_header(
     'Player uploads | The Academy Roleplay',
-    'Upload photos or a DXDiag report and copy one link for QA to review.',
+    'Upload in-city screenshots and copy image URLs.',
     'players'
 );
 ?>
@@ -44,8 +44,8 @@ tarp_header(
       <p class="eyebrow">Players</p>
       <h1>Uploads</h1>
       <p class="hero-copy">
-        Upload screenshots and a DXDiag .txt in one go. Files get random names so nothing overwrites.
-        Copy the page link below so QA can see every file on one screen.
+        Upload screenshots for in-city use. Files get random names so nothing overwrites.
+        Copy a file URL or the page link if you uploaded more than one photo.
       </p>
     </section>
 
@@ -56,23 +56,19 @@ tarp_header(
 
       <form class="qa-upload-form" method="post" enctype="multipart/form-data">
         <label class="qa-file">
-          <span class="eyebrow">Photos and DXDiag</span>
-          <input type="file" name="photos[]" accept="image/jpeg,image/png,image/gif,image/webp,.txt,text/plain" multiple required>
-          <span>PNG, JPG, GIF, WEBP, or a DXDiag .txt. Up to <?= TARP_UPLOAD_MAX_FILES ?> files.</span>
+          <span class="eyebrow">Photos</span>
+          <input type="file" name="photos[]" accept="image/jpeg,image/png,image/gif,image/webp" multiple required>
+          <span>PNG, JPG, GIF, or WEBP. Up to <?= TARP_UPLOAD_MAX_FILES ?> files.</span>
         </label>
-        <p class="qa-meta">
-          For a full DXDiag: Win+R, type <code>dxdiag</code>, then Save All Information.
-          Or <a href="/qa/tarp-dxdiag.cmd">download the helper</a> and upload the Desktop .txt with your screenshots.
-        </p>
         <button class="btn btn-red" type="submit">Upload</button>
       </form>
 
       <?php if ($uploads !== [] && $pageUrl !== ''): ?>
         <div class="qa-share">
           <div class="section-head">
-            <p class="eyebrow">QA link</p>
-            <h2>Copy this into your ticket</h2>
-            <p>This one link shows every file you just uploaded, including the full DXDiag text.</p>
+            <p class="eyebrow">Page link</p>
+            <h2>All photos on this page</h2>
+            <p>Use this if you uploaded more than one screenshot.</p>
           </div>
           <label class="qa-share-label" for="qa-page-link">Page link</label>
           <div class="qa-share-row">
@@ -84,13 +80,7 @@ tarp_header(
         <div class="qa-upload-list">
           <?php foreach ($uploads as $upload): ?>
             <article class="qa-share qa-upload-card">
-              <?php if (($upload['kind'] ?? '') === 'dxdiag'): ?>
-                <p class="eyebrow">DXDiag</p>
-                <h2>DirectX report</h2>
-                <textarea rows="22" readonly><?= tarp_h((string) ($upload['text'] ?? '')) ?></textarea>
-              <?php else: ?>
-                <img src="<?= tarp_h((string) $upload['url']) ?>" alt="Uploaded photo">
-              <?php endif; ?>
+              <img src="<?= tarp_h((string) $upload['url']) ?>" alt="Uploaded photo">
               <label class="qa-share-label" for="url-<?= tarp_h((string) $upload['filename']) ?>">File URL</label>
               <div class="qa-share-row">
                 <input id="url-<?= tarp_h((string) $upload['filename']) ?>" type="text" readonly value="<?= tarp_h((string) $upload['url']) ?>">
@@ -103,4 +93,4 @@ tarp_header(
     </section>
   </main>
 <?php
-tarp_footer(false, ['/players/images.js?v=2']);
+tarp_footer(false, ['/players/images.js?v=3']);
