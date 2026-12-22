@@ -4,6 +4,7 @@ partner/samc/config.php
 uploads/*
 !uploads/.htaccess
 storage/*.json
+storage/dxdiag/*.txt
 partner/samc/storage/ai.json
 partner/samc/storage/employees.json
 partner/samc/storage/timeclock.json

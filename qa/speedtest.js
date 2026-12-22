@@ -246,9 +246,13 @@ async function copyText(value) {
     await navigator.clipboard.writeText(value);
     return;
   }
-  linkEl.focus();
-  linkEl.select();
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "readonly");
+  document.body.appendChild(field);
+  field.select();
   document.execCommand("copy");
+  field.remove();
 }
 
 async function runTest() {
@@ -316,6 +320,23 @@ async function runTest() {
 }
 
 goBtn?.addEventListener("click", runTest);
+
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const value = button.getAttribute("data-copy") || "";
+    if (!value) return;
+    try {
+      await copyText(value);
+      const original = button.textContent;
+      button.textContent = "Copied";
+      setTimeout(() => {
+        button.textContent = original;
+      }, 1400);
+    } catch (error) {
+      button.textContent = "Copy failed";
+    }
+  });
+});
 
 copyBtn?.addEventListener("click", async () => {
   const value = linkEl.value.trim();

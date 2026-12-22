@@ -3,6 +3,21 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/includes/layout.php';
 require dirname(__DIR__) . '/includes/tarp-speedtest.php';
+require dirname(__DIR__) . '/includes/tarp-dxdiag.php';
+
+$dxdiagError = '';
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_FILES['dxdiag'])) {
+    try {
+        $savedDx = tarp_dxdiag_save($_FILES['dxdiag']);
+        header('Location: /qa/?dx=' . rawurlencode((string) $savedDx['id']));
+        exit;
+    } catch (Throwable $exception) {
+        $dxdiagError = $exception->getMessage();
+    }
+}
+
+$dxdiagId = strtolower(preg_replace('/[^a-f0-9]/', '', (string) ($_GET['dx'] ?? '')) ?? '');
+$dxdiag = $dxdiagId !== '' ? tarp_dxdiag_get($dxdiagId, false) : null;
 
 $result = null;
 $resultError = '';
@@ -113,7 +128,50 @@ tarp_header(
           <button class="btn btn-red" id="qa-device-copy" type="button"<?= $result && (string) ($result['deviceInfo'] ?? '') !== '' ? '' : ' disabled' ?>>Copy PC info</button>
         </div>
       </div>
+
+      <div class="qa-share qa-device" id="qa-dxdiag">
+        <div class="section-head">
+          <p class="eyebrow">Full DXDiag</p>
+          <h2>Windows DirectX report</h2>
+          <p>
+            The website cannot run DXDiag itself. That is a Windows tool on your PC. If you export it and upload
+            the .txt file here, staff get the full hardware, driver, and DirectX report.
+          </p>
+        </div>
+        <ol class="join-steps">
+          <li>
+            <strong>Export the report</strong>
+            <p>Press Win+R, type <code>dxdiag</code>, press Enter, then click <strong>Save All Information</strong> and save the .txt file. Or download the helper below, run it, and use the file it puts on your Desktop.</p>
+          </li>
+          <li>
+            <strong>Upload it</strong>
+            <p>Choose that .txt file here. You will get a ticket link, same idea as the speedtest.</p>
+          </li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="/qa/tarp-dxdiag.cmd">Download DXDiag helper</a>
+        </div>
+        <?php if ($dxdiagError !== ''): ?>
+          <p class="qa-status is-error"><?= tarp_h($dxdiagError) ?></p>
+        <?php endif; ?>
+        <form class="qa-upload-form" method="post" enctype="multipart/form-data">
+          <label class="qa-file">
+            <span class="eyebrow">DXDiag .txt file</span>
+            <input type="file" name="dxdiag" accept=".txt,text/plain" required>
+            <span>Must be the Save All Information text file, under 1.5 MB.</span>
+          </label>
+          <button class="btn btn-red" type="submit">Upload DXDiag</button>
+        </form>
+        <?php if ($dxdiag): ?>
+          <label class="qa-share-label" for="qa-dxdiag-link">Ticket link</label>
+          <div class="qa-share-row">
+            <input id="qa-dxdiag-link" type="text" readonly value="<?= tarp_h((string) $dxdiag['url']) ?>">
+            <button class="btn btn-red" type="button" data-copy="<?= tarp_h((string) $dxdiag['url']) ?>">Copy link</button>
+          </div>
+          <p class="qa-meta">Staff can open the full report from that link. Uploaded <?= tarp_h((string) $dxdiag['createdLabel']) ?>.</p>
+        <?php endif; ?>
+      </div>
     </section>
   </main>
 <?php
-tarp_footer(false, ['/qa/speedtest.js?v=4']);
+tarp_footer(false, ['/qa/speedtest.js?v=5']);

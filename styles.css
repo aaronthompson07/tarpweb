@@ -1022,7 +1022,8 @@ h1 span {
   margin-top: 0.2rem;
 }
 
-#qa-device-text {
+#qa-device-text,
+#qa-dxdiag-body {
   width: 100%;
   min-height: 14rem;
   padding: 0.9rem 1rem;
