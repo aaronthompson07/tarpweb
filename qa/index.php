@@ -94,4 +94,4 @@ tarp_header(
     </section>
   </main>
 <?php
-tarp_footer(false, ['/qa/speedtest.js?v=2']);
+tarp_footer(false, ['/qa/speedtest.js?v=3']);

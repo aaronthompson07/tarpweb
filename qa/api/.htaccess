@@ -1,10 +1,11 @@
-SetEnv no-gzip 1
-
 <IfModule LiteSpeed>
   CacheDisable public /
 </IfModule>
 
+<FilesMatch "^(download|ping)\.php$">
+  SetEnv no-gzip 1
+</FilesMatch>
+
 <IfModule mod_headers.c>
   Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-  Header unset Content-Encoding
 </IfModule>

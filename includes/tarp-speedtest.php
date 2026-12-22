@@ -78,12 +78,12 @@ function tarp_speedtest_from_row(array $row): array
 
     return [
         'id' => (string) $row['id'],
-        'pingMs' => (float) $row['ping_ms'],
-        'jitterMs' => (float) $row['jitter_ms'],
-        'downloadMbps' => (float) $row['download_mbps'],
-        'uploadMbps' => (float) $row['upload_mbps'],
-        'downloadLatencyMs' => (float) $row['download_latency_ms'],
-        'uploadLatencyMs' => (float) $row['upload_latency_ms'],
+        'pingMs' => round((float) $row['ping_ms'], 2),
+        'jitterMs' => round((float) $row['jitter_ms'], 2),
+        'downloadMbps' => round((float) $row['download_mbps'], 2),
+        'uploadMbps' => round((float) $row['upload_mbps'], 2),
+        'downloadLatencyMs' => round((float) $row['download_latency_ms'], 2),
+        'uploadLatencyMs' => round((float) $row['upload_latency_ms'], 2),
         'ip' => (string) $row['ip'],
         'userAgent' => (string) $row['user_agent'],
         'createdAt' => $created->format('c'),

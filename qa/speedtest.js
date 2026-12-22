@@ -221,14 +221,17 @@ async function measureTransfer(kind) {
 async function saveResult(result) {
   const response = await fetch(SAVE_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
     cache: "no-store",
     body: JSON.stringify(result),
   });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) {
+  const id = String(payload.id || "").toLowerCase();
+  if (!response.ok || !/^[a-f0-9]{12}$/.test(id)) {
     throw new Error(payload.error || "The result could not be saved.");
   }
+  payload.id = id;
+  payload.url = payload.url || `${window.location.origin}/qa/?id=${id}`;
   return payload;
 }
 
