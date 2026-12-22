@@ -91,7 +91,29 @@ tarp_header(
           </p>
         <?php endif; ?>
       </div>
+
+      <div class="qa-share qa-device" id="qa-device">
+        <div class="section-head">
+          <p class="eyebrow">PC info</p>
+          <h2>Copy computer details for a ticket</h2>
+          <p>
+            A website cannot read full PC specs like DXDiag. If you click the button below, this page will only
+            collect what your browser is allowed to share: operating system, browser, screen, CPU core count,
+            approximate RAM, graphics, timezone, and a network estimate.
+          </p>
+        </div>
+        <button class="btn btn-blue" id="qa-device-collect" type="button">Collect PC info</button>
+        <label class="qa-check" id="qa-device-attach-wrap" hidden>
+          <input type="checkbox" id="qa-device-attach" checked>
+          Include this PC info on my next speedtest ticket link
+        </label>
+        <label class="qa-share-label" for="qa-device-text">Ticket text</label>
+        <textarea id="qa-device-text" rows="12" readonly placeholder="PC info appears here after you click Collect PC info."><?= $result && (string) ($result['deviceInfo'] ?? '') !== '' ? tarp_h((string) $result['deviceInfo']) : '' ?></textarea>
+        <div class="qa-share-row">
+          <button class="btn btn-red" id="qa-device-copy" type="button"<?= $result && (string) ($result['deviceInfo'] ?? '') !== '' ? '' : ' disabled' ?>>Copy PC info</button>
+        </div>
+      </div>
     </section>
   </main>
 <?php
-tarp_footer(false, ['/qa/speedtest.js?v=3']);
+tarp_footer(false, ['/qa/speedtest.js?v=4']);

@@ -21,11 +21,20 @@ function tarp_speedtest_ensure(): void
             upload_latency_ms DECIMAL(8,2) NOT NULL DEFAULT 0,
             ip VARCHAR(45) NOT NULL DEFAULT "",
             user_agent VARCHAR(255) NOT NULL DEFAULT "",
+            device_info TEXT NULL,
             created_at DATETIME NOT NULL,
             INDEX created_at (created_at),
             INDEX ip_created (ip, created_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4'
     );
+    try {
+        $existing = app_db()->query("SHOW COLUMNS FROM tarp_speedtests LIKE 'device_info'");
+        if ($existing === false || !is_array($existing->fetch())) {
+            app_db()->exec('ALTER TABLE tarp_speedtests ADD device_info TEXT NULL');
+        }
+    } catch (Throwable $exception) {
+        // Older databases keep working if the extra column cannot be added yet.
+    }
     $ready = true;
 }
 
@@ -64,6 +73,31 @@ function tarp_speedtest_clamp(float $value, float $min, float $max): float
     return max($min, min($max, $value));
 }
 
+function tarp_speedtest_has_device_info(): bool
+{
+    static $has = null;
+    if (is_bool($has)) {
+        return $has;
+    }
+    try {
+        $existing = app_db()->query("SHOW COLUMNS FROM tarp_speedtests LIKE 'device_info'");
+        $has = $existing !== false && is_array($existing->fetch());
+    } catch (Throwable $exception) {
+        $has = false;
+    }
+    return $has;
+}
+
+function tarp_speedtest_device_info(string $raw): string
+{
+    $text = trim(str_replace("\0", '', strip_tags($raw)));
+    $text = preg_replace('/[^\P{C}\n\t]/u', '', $text) ?? $text;
+    if (strlen($text) > 4000) {
+        $text = substr($text, 0, 4000);
+    }
+    return $text;
+}
+
 function tarp_speedtest_from_row(array $row): array
 {
     $created = DateTimeImmutable::createFromFormat(
@@ -86,6 +120,7 @@ function tarp_speedtest_from_row(array $row): array
         'uploadLatencyMs' => round((float) $row['upload_latency_ms'], 2),
         'ip' => (string) $row['ip'],
         'userAgent' => (string) $row['user_agent'],
+        'deviceInfo' => trim((string) ($row['device_info'] ?? '')),
         'createdAt' => $created->format('c'),
         'createdLabel' => $local->format('M j, Y g:i A T'),
         'url' => tarp_speedtest_public_url((string) $row['id']),
@@ -122,15 +157,9 @@ function tarp_speedtest_save(array $input): array
 
     $id = tarp_speedtest_id();
     $agent = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255);
+    $device = tarp_speedtest_device_info((string) ($input['deviceInfo'] ?? ''));
     $created = gmdate('Y-m-d H:i:s');
-
-    $stmt = $pdo->prepare(
-        'INSERT INTO tarp_speedtests (
-            id, ping_ms, jitter_ms, download_mbps, upload_mbps,
-            download_latency_ms, upload_latency_ms, ip, user_agent, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-    $stmt->execute([
+    $metrics = [
         $id,
         tarp_speedtest_clamp((float) ($input['pingMs'] ?? 0), 0, 5000),
         tarp_speedtest_clamp((float) ($input['jitterMs'] ?? 0), 0, 5000),
@@ -140,8 +169,25 @@ function tarp_speedtest_save(array $input): array
         tarp_speedtest_clamp((float) ($input['uploadLatencyMs'] ?? 0), 0, 10000),
         $ip,
         $agent,
-        $created,
-    ]);
+    ];
+
+    if (tarp_speedtest_has_device_info()) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO tarp_speedtests (
+                id, ping_ms, jitter_ms, download_mbps, upload_mbps,
+                download_latency_ms, upload_latency_ms, ip, user_agent, device_info, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([...$metrics, $device !== '' ? $device : null, $created]);
+    } else {
+        $stmt = $pdo->prepare(
+            'INSERT INTO tarp_speedtests (
+                id, ping_ms, jitter_ms, download_mbps, upload_mbps,
+                download_latency_ms, upload_latency_ms, ip, user_agent, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([...$metrics, $created]);
+    }
 
     $saved = tarp_speedtest_get($id);
     if ($saved === null) {

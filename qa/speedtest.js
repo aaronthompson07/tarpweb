@@ -16,9 +16,15 @@ const shareEl = document.getElementById("qa-share");
 const linkEl = document.getElementById("qa-link");
 const copyBtn = document.getElementById("qa-copy");
 const ring = document.querySelector(".qa-go-ring");
+const deviceCollectBtn = document.getElementById("qa-device-collect");
+const deviceCopyBtn = document.getElementById("qa-device-copy");
+const deviceText = document.getElementById("qa-device-text");
+const deviceAttach = document.getElementById("qa-device-attach");
+const deviceAttachWrap = document.getElementById("qa-device-attach-wrap");
 
 let running = false;
 let progressTimer = 0;
+let collectedDeviceInfo = "";
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -283,6 +289,9 @@ async function runTest() {
       downloadLatencyMs: down.latencyMs,
       uploadLatencyMs: up.latencyMs,
     };
+    if (deviceAttach?.checked && collectedDeviceInfo) {
+      result.deviceInfo = collectedDeviceInfo;
+    }
 
     try {
       const saved = await saveResult(result);
@@ -321,3 +330,147 @@ copyBtn?.addEventListener("click", async () => {
     copyBtn.textContent = "Copy failed";
   }
 });
+
+function gpuInfo() {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    if (!gl) return "Not available";
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    if (!info) {
+      return gl.getParameter(gl.RENDERER) || "Not available";
+    }
+    return gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || "Not available";
+  } catch (error) {
+    return "Not available";
+  }
+}
+
+async function uaDetails() {
+  const data = navigator.userAgentData;
+  if (!data?.getHighEntropyValues) {
+    return {
+      platform: navigator.platform || "Unknown",
+      platformVersion: "",
+      architecture: "",
+      bitness: "",
+      brands: "",
+      mobile: data?.mobile ? "yes" : "no",
+    };
+  }
+  try {
+    const high = await data.getHighEntropyValues([
+      "architecture",
+      "bitness",
+      "model",
+      "platformVersion",
+      "fullVersionList",
+      "wow64",
+    ]);
+    const brands = (high.fullVersionList || data.brands || [])
+      .filter((item) => item.brand && !String(item.brand).startsWith("Not"))
+      .map((item) => `${item.brand} ${item.version}`)
+      .join(", ");
+    return {
+      platform: high.platform || data.platform || navigator.platform || "Unknown",
+      platformVersion: high.platformVersion || "",
+      architecture: high.architecture || "",
+      bitness: high.bitness || "",
+      model: high.model || "",
+      brands,
+      mobile: data.mobile ? "yes" : "no",
+      wow64: high.wow64 ? "yes" : "no",
+    };
+  } catch (error) {
+    return {
+      platform: data.platform || navigator.platform || "Unknown",
+      platformVersion: "",
+      architecture: "",
+      bitness: "",
+      brands: "",
+      mobile: data.mobile ? "yes" : "no",
+    };
+  }
+}
+
+function connectionInfo() {
+  const net = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!net) return "Not available";
+  const parts = [];
+  if (net.effectiveType) parts.push(net.effectiveType);
+  if (Number.isFinite(net.downlink)) parts.push(`~${net.downlink} Mbps estimate`);
+  if (Number.isFinite(net.rtt)) parts.push(`${net.rtt} ms RTT estimate`);
+  if (net.saveData) parts.push("data saver on");
+  return parts.join(", ") || "Not available";
+}
+
+function formatDeviceReport(ua) {
+  const ram = navigator.deviceMemory ? `${navigator.deviceMemory} GB approximate` : "Not available";
+  const cores = navigator.hardwareConcurrency || "Not available";
+  const screenText = `${screen.width}x${screen.height} (available ${screen.availWidth}x${screen.availHeight}), ${screen.colorDepth}-bit, ${window.devicePixelRatio || 1}x scale`;
+  const os = [ua.platform, ua.platformVersion && `version ${ua.platformVersion}`, ua.architecture, ua.bitness && `${ua.bitness}-bit`, ua.model]
+    .filter(Boolean)
+    .join(", ");
+  const now = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
+  return [
+    "TARP QA PC info",
+    `Collected: ${now} ET`,
+    `OS: ${os || "Unknown"}`,
+    `Browser: ${ua.brands || "See user agent"}`,
+    `Mobile: ${ua.mobile || "unknown"}`,
+    `CPU cores: ${cores}`,
+    `RAM: ${ram}`,
+    `Screen: ${screenText}`,
+    `Viewport: ${window.innerWidth}x${window.innerHeight}`,
+    `GPU: ${gpuInfo()}`,
+    `Network: ${connectionInfo()}`,
+    `Language: ${navigator.language || "Unknown"}`,
+    `Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown"}`,
+    `Touch points: ${navigator.maxTouchPoints || 0}`,
+    `User agent: ${navigator.userAgent}`,
+    "",
+    "This is only what the browser can share. It is not a full DXDiag.",
+  ].join("\n");
+}
+
+async function collectDeviceInfo() {
+  deviceCollectBtn.disabled = true;
+  deviceCollectBtn.textContent = "Collecting…";
+  try {
+    const ua = await uaDetails();
+    collectedDeviceInfo = formatDeviceReport(ua);
+    deviceText.value = collectedDeviceInfo;
+    deviceCopyBtn.disabled = false;
+    if (deviceAttachWrap) deviceAttachWrap.hidden = false;
+    if (deviceAttach) deviceAttach.checked = true;
+  } catch (error) {
+    deviceText.value = "PC info could not be collected in this browser.";
+  } finally {
+    deviceCollectBtn.disabled = false;
+    deviceCollectBtn.textContent = "Collect PC info";
+  }
+}
+
+deviceCollectBtn?.addEventListener("click", collectDeviceInfo);
+
+deviceCopyBtn?.addEventListener("click", async () => {
+  const value = deviceText.value.trim();
+  if (!value) return;
+  try {
+    await navigator.clipboard.writeText(value);
+    deviceCopyBtn.textContent = "Copied";
+    setTimeout(() => {
+      deviceCopyBtn.textContent = "Copy PC info";
+    }, 1400);
+  } catch (error) {
+    deviceText.focus();
+    deviceText.select();
+    document.execCommand("copy");
+    deviceCopyBtn.textContent = "Copied";
+  }
+});
+
+if (deviceText?.value.trim()) {
+  collectedDeviceInfo = deviceText.value.trim();
+  if (deviceCopyBtn) deviceCopyBtn.disabled = false;
+}
