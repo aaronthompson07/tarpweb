@@ -63,6 +63,7 @@ function changelog_history(): array
         ['1.0.56', '2026-12-22', 'Roster claim approval', 'Required High Command approval for every roster claim, and left Staff Roster and SOPs open to view without a staff login.'],
         ['1.0.57', '2026-12-23', 'Last promotion date', 'Added a last promotion date for each staff member, shown on the roster and editable in Admin.'],
         ['1.0.58', '2026-12-23', 'Roster rank labels', 'Labeled ER-1 through ER-4 as Department Heads and ER-5 through ER-8 as High Command on the roster.'],
+        ['1.0.59', '2026-12-23', 'Department Head titles', 'Kept the Department Heads roster section for ER-1 through ER-4 and restored Chief Medical Officer, Chief Executive Officer, Chief Administrative Officer, and Chief Clinical Officer as those callsign titles.'],
     ];
 }
 

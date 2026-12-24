@@ -2519,7 +2519,7 @@ render_header('Admin', 'admin', $user, $section);
         </div>
         <p><?= count($employees) ?> people</p>
       </div>
-      <p class="muted"><?= $canEdit ? 'Save a callsign to set it by hand. Moving someone to another group gives them the next open callsign for that group and marks today as their last promotion. Save a last promotion date to set it by hand. Removing someone frees their callsign so it can be used again. ER-1 through ER-4 are labeled Department Heads, and ER-5 through ER-8 are labeled High Command.' : 'Medical Board can view the roster, Google links, last promotion dates, and termination reasons. Changes stay with Department Heads.' ?></p>
+      <p class="muted"><?= $canEdit ? 'Save a callsign to set it by hand. Moving someone to another group gives them the next open callsign for that group and marks today as their last promotion. Save a last promotion date to set it by hand. Removing someone frees their callsign so it can be used again. The ER-1 through ER-4 section is Department Heads, and those callsigns keep their chief titles. The ER-5 through ER-8 section is High Command.' : 'Medical Board can view the roster, Google links, last promotion dates, and termination reasons. Changes stay with Department Heads.' ?></p>
       <div class="chip-row">
         <?php foreach ($groups as $key => $label): ?>
           <a class="chip" href="#admin-roster-<?= h($key) ?>"><?= h($label) ?></a>

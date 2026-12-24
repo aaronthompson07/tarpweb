@@ -81,30 +81,26 @@ function roster_callsign_ranges(): array
 
 function roster_group_has_title(string $group): bool
 {
-    return $group === 'high_command' || $group === 'attending_mds';
+    return $group === 'high_command';
 }
 
 function high_command_title_for_callsign(string $callsign): string
 {
-    $callsign = normalize_roster_callsign($callsign);
-    if (preg_match('/^HC-\d+$/', $callsign) || in_array($callsign, ['ER-1', 'ER-2', 'ER-3', 'ER-4'], true)) {
-        return 'Department Heads';
-    }
-    if (in_array($callsign, ['ER-5', 'ER-6', 'ER-7', 'ER-8'], true)) {
-        return 'High Command';
-    }
-    return '';
+    return match (normalize_roster_callsign($callsign)) {
+        'ER-1' => 'Chief Medical Officer',
+        'ER-2' => 'Chief Executive Officer',
+        'ER-3' => 'Chief Administrative Officer',
+        'ER-4' => 'Chief Clinical Officer',
+        default => '',
+    };
 }
 
 function roster_title_for_assignment(string $group, string $callsign): string
 {
-    if ($group === 'high_command') {
-        return 'Department Heads';
+    if (!roster_group_has_title($group)) {
+        return '';
     }
-    if ($group === 'attending_mds') {
-        return 'High Command';
-    }
-    return '';
+    return high_command_title_for_callsign($callsign);
 }
 
 function employee_roster_title(array $employee): string
@@ -311,7 +307,7 @@ function migrate_roster_assignments(array $employees): array
 
 function store_boot_key(): string
 {
-    return 'portal_boot_rank_labels';
+    return 'portal_boot_rank_titles';
 }
 
 function store_ensure(): void
@@ -538,14 +534,14 @@ function seed_employees(): array
     $rows = [
         ['HC-1', 'Avery Cole', 'high_command', ''],
         ['HC-2', 'Morgan Hale', 'high_command', ''],
-        ['ER-1', 'Riley Quinn', 'high_command', 'Department Heads'],
-        ['ER-2', 'Casey Nguyen', 'high_command', 'Department Heads'],
-        ['ER-3', 'Jordan Blake', 'high_command', 'Department Heads'],
-        ['ER-4', 'Samira Patel', 'high_command', 'Department Heads'],
-        ['ER-5', 'Drew Ellis', 'attending_mds', 'High Command'],
-        ['ER-6', 'Harper Singh', 'attending_mds', 'High Command'],
-        ['ER-7', 'Logan Price', 'attending_mds', 'High Command'],
-        ['ER-8', 'Quinn Adler', 'attending_mds', 'High Command'],
+        ['ER-1', 'Riley Quinn', 'high_command', 'Chief Medical Officer'],
+        ['ER-2', 'Casey Nguyen', 'high_command', 'Chief Executive Officer'],
+        ['ER-3', 'Jordan Blake', 'high_command', 'Chief Administrative Officer'],
+        ['ER-4', 'Samira Patel', 'high_command', 'Chief Clinical Officer'],
+        ['ER-5', 'Drew Ellis', 'attending_mds', ''],
+        ['ER-6', 'Harper Singh', 'attending_mds', ''],
+        ['ER-7', 'Logan Price', 'attending_mds', ''],
+        ['ER-8', 'Quinn Adler', 'attending_mds', ''],
         ['ER-122', 'Reese Dalton', 'cna_cadet', ''],
         ['ER-123', 'Cameron West', 'cna_cadet', ''],
         ['ER-9', 'Taylor Brooks', 'fellow_mds', 'Fellow MD'],
