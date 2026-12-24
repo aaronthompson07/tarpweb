@@ -2091,6 +2091,37 @@ function delete_sop_section(string $id): void
     }
 }
 
+function timeclock_punch_end(string|null $clockOut): string
+{
+    $clockOut = trim((string) $clockOut);
+    return $clockOut === '' ? '9999-12-31T23:59:59' : $clockOut;
+}
+
+function timeclock_punches_overlap(string $inA, string|null $outA, string $inB, string|null $outB): bool
+{
+    return $inA < timeclock_punch_end($outB) && $inB < timeclock_punch_end($outA);
+}
+
+function timeclock_assert_no_overlap(array $entries, int $employeeId, string $clockIn, string|null $clockOut, string $ignoreEntryId = ''): void
+{
+    foreach ($entries as $entry) {
+        if (!is_array($entry) || (int) ($entry['employee_id'] ?? 0) !== $employeeId) {
+            continue;
+        }
+        if ($ignoreEntryId !== '' && (string) ($entry['id'] ?? '') === $ignoreEntryId) {
+            continue;
+        }
+        $otherIn = trim((string) ($entry['clock_in'] ?? ''));
+        if ($otherIn === '') {
+            continue;
+        }
+        $otherOut = $entry['clock_out'] ?? null;
+        if (timeclock_punches_overlap($clockIn, $clockOut, $otherIn, is_string($otherOut) ? $otherOut : null)) {
+            throw new RuntimeException('That punch overlaps another timeclock entry for this person.');
+        }
+    }
+}
+
 function timeclock_all(): array
 {
     return store_read('timeclock.json');
@@ -2153,6 +2184,7 @@ function correct_timeclock_entry(string $entryId, int $employeeId, string $clock
     $outStamp = $clockOut?->format('Y-m-d\TH:i:s');
     $updated = false;
     store_update('timeclock.json', static function (array $entries) use ($employeeId, $entryId, $inStamp, $outStamp, $reason, &$updated): array {
+        timeclock_assert_no_overlap($entries, $employeeId, $inStamp, $outStamp, $entryId);
         foreach ($entries as &$entry) {
             if ((string) ($entry['id'] ?? '') !== $entryId || (int) ($entry['employee_id'] ?? 0) !== $employeeId) {
                 continue;

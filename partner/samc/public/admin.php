@@ -987,7 +987,7 @@ render_header('Admin', 'admin', $user, $section);
           <div class="stat"><strong><?= h(number_format($hoursPunchHours, 2)) ?></strong><span>Hours</span></div>
           <div class="stat"><strong><?= h(number_format($hoursPunchPtHours, 2)) ?></strong><span>PT hours</span></div>
         </div>
-        <p class="muted">Correct a punch only with a written reason. The note is saved with the correction.</p>
+        <p class="muted">Correct a punch only with a written reason. The note is saved with the correction. A punch cannot overlap another punch for the same person.</p>
         <?php if (!$hoursPunches): ?>
           <p class="empty-note">No punches recorded for this month.</p>
         <?php else: ?>

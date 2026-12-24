@@ -156,7 +156,7 @@ if ($isPatient) {
           <article class="panel" id="timeclock">
             <h2>Timeclock</h2>
             <ul>
-              <li>Clock in when you take duty and clock out before you leave. You can only have one open punch at a time.</li>
+              <li>Clock in when you take duty and clock out before you leave. You can only have one open punch at a time, and a punch cannot overlap another punch for the same person.</li>
               <li>The monthly sheet lists your punches, total hours, and prime time hours for the current prime time window.</li>
               <li>If you missed a punch or need a correction, add or edit it and write a reason of at least 8 characters.</li>
               <li>If a punch stays open for 12 hours, the timeclock reminds you to clock out or add the missing clock-out.</li>

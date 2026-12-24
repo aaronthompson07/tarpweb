@@ -23,14 +23,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         reject_view_only_write($user);
         reject_active_loa($user);
         if ($action === 'clock_in') {
-            if (open_punch($employeeId)) {
-                throw new RuntimeException('You are already clocked in.');
-            }
             store_update('timeclock.json', static function (array $entries) use ($employeeId): array {
+                foreach ($entries as $entry) {
+                    if ((int) ($entry['employee_id'] ?? 0) === $employeeId && empty($entry['clock_out'])) {
+                        throw new RuntimeException('You are already clocked in.');
+                    }
+                }
+                $now = (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s');
+                timeclock_assert_no_overlap($entries, $employeeId, $now, null);
                 $entries[] = [
                     'id' => 'tc_' . bin2hex(random_bytes(6)),
                     'employee_id' => $employeeId,
-                    'clock_in' => (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s'),
+                    'clock_in' => $now,
                     'clock_out' => null,
                     'edits' => [],
                 ];
@@ -43,10 +47,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$open) {
                 throw new RuntimeException('You are not clocked in.');
             }
-            store_update('timeclock.json', static function (array $entries) use ($open): array {
+            store_update('timeclock.json', static function (array $entries) use ($open, $employeeId): array {
+                $now = (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s');
+                timeclock_assert_no_overlap($entries, $employeeId, (string) ($open['clock_in'] ?? ''), $now, (string) ($open['id'] ?? ''));
                 foreach ($entries as &$entry) {
                     if ($entry['id'] === $open['id']) {
-                        $entry['clock_out'] = (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s');
+                        $entry['clock_out'] = $now;
                     }
                 }
                 unset($entry);
@@ -78,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($action === 'add') {
                 store_update('timeclock.json', static function (array $entries) use ($employeeId, $inStamp, $outStamp, $reason): array {
+                    timeclock_assert_no_overlap($entries, $employeeId, $inStamp, $outStamp);
                     $entries[] = [
                         'id' => 'tc_' . bin2hex(random_bytes(6)),
                         'employee_id' => $employeeId,
@@ -101,6 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $entryId = (string) ($_POST['entry_id'] ?? '');
                 $updated = false;
                 store_update('timeclock.json', static function (array $entries) use ($employeeId, $entryId, $inStamp, $outStamp, $reason, &$updated): array {
+                    timeclock_assert_no_overlap($entries, $employeeId, $inStamp, $outStamp, $entryId);
                     foreach ($entries as &$entry) {
                         if ($entry['id'] === $entryId && (int) $entry['employee_id'] === $employeeId) {
                             $entry['edits'][] = [
@@ -205,7 +213,7 @@ render_header('Timeclock', 'timeclock', $user);
       <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
       <input type="hidden" name="action" value="add">
       <h2>Add a missed punch</h2>
-      <p class="muted">Use this if you forgot to clock in or out. Enter times in Eastern. A reason is required.</p>
+      <p class="muted">Use this if you forgot to clock in or out. Enter times in Eastern. A reason is required. A punch cannot overlap another punch for the same person.</p>
       <label>Clock in (Eastern)
         <input type="datetime-local" name="clock_in" required>
       </label>
