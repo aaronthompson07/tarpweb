@@ -330,7 +330,7 @@ if ($isPatient) {
                 <li>Admin is for Department Heads and Medical Board. The Admin menu number is unpaid bonuses, unpaid commissions, and pending LOA requests.</li>
                 <li>Track tasks holds the FTO and certification checklists, including Lemon.</li>
                 <li>Hours report shows monthly hours and prime time hours by group. Open a name to review punches. Department Heads can edit a punch with a reason. The report also lists punches left open for 12 hours.</li>
-                <li>Monthly bonuses lists staff who earned a bonus. Department Heads mark each bonus paid or unpaid.</li>
+                <li>Monthly bonuses lists staff who earned a bonus. Click a name to see the hours, PT, Employee of the Month, and punch details behind that bonus. Department Heads mark each bonus paid or unpaid.</li>
                 <li>Bonus scales sets hours and PT payouts, the Employee of the Month amount, the minimum hours required for any bonus, and the prime time window used for PT hours.</li>
                 <li>Commission setup sets the commission percent and catalog items. Commissions lists submitted batches. Department Heads mark them paid or unpaid.</li>
                 <li>Lottery lists the open ticket receipts. Department Heads run the draw, posts the winner on Home, and clears the entries for the next month.</li>

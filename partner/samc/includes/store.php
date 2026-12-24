@@ -4187,14 +4187,20 @@ function format_bonus_amount(int $amount): string
 
 function bonus_for_hours(float $hours, ?array $scales = null): int
 {
+    $scale = bonus_scale_for_hours($hours, $scales);
+    return $scale ? (int) $scale['amount'] : 0;
+}
+
+function bonus_scale_for_hours(float $hours, ?array $scales = null): ?array
+{
     $scales ??= bonus_scales_all('hours');
-    $amount = 0;
+    $matched = null;
     foreach ($scales as $scale) {
         if ($hours + 0.00001 >= (float) $scale['min_hours']) {
-            $amount = (int) $scale['amount'];
+            $matched = $scale;
         }
     }
-    return $amount;
+    return $matched;
 }
 
 function bonus_scale_by_id(int $id): ?array
@@ -4415,6 +4421,85 @@ function employee_bonus_summary(int $employeeId, string $monthKey): array
         'bonus' => $bonus,
         'paid' => !empty($payout['paid']),
         'paid_at' => $payout['paid_at'] ?? null,
+    ];
+}
+
+function employee_bonus_breakdown(int $employeeId, string $monthKey): ?array
+{
+    $employee = employee_by_id($employeeId);
+    if ($employee === null) {
+        return null;
+    }
+
+    $summary = employee_bonus_summary($employeeId, $monthKey);
+    $hourScales = bonus_scales_all('hours');
+    $ptScales = bonus_scales_all('pt');
+    $hours = (float) $summary['hours'];
+    $ptHours = (float) $summary['pt_hours'];
+    $minHours = (float) $summary['min_hours'];
+    $meetsMinimum = !empty($summary['meets_minimum']);
+    $hoursScale = $meetsMinimum ? bonus_scale_for_hours($hours, $hourScales) : null;
+    $ptScale = ($meetsMinimum && $ptScales) ? bonus_scale_for_hours($ptHours, $ptScales) : null;
+    $isEomWinner = isset(eom_winner_ids_for_month($monthKey)[$employeeId]);
+    $eomAmount = eom_bonus_amount();
+    $hoursLabel = number_format($hours, 2);
+    $ptLabel = number_format($ptHours, 2);
+    $minLabel = format_bonus_hours($minHours);
+
+    if (!$meetsMinimum) {
+        $hoursReason = 'Hours bonus is $0 because this person worked ' . $hoursLabel . ' hours, under the ' . $minLabel . ' hour minimum.';
+        $ptReason = 'PT bonus is $0 because this person is under the ' . $minLabel . ' hour minimum.';
+        $eomReason = 'Employee of the Month bonus is $0 because this person is under the ' . $minLabel . ' hour minimum.';
+    } else {
+        if ($hoursScale) {
+            $hoursReason = 'Hours bonus is ' . format_bonus_amount((int) $summary['hours_bonus']) . ' because ' . $hoursLabel . ' hours reached the ' . bonus_scale_label($hoursScale) . ' scale.';
+        } elseif ($hourScales) {
+            $hoursReason = 'Hours bonus is $0 because ' . $hoursLabel . ' hours did not reach the first hours scale.';
+        } else {
+            $hoursReason = 'Hours bonus is $0 because no hours scales are set.';
+        }
+
+        if (!$ptScales) {
+            $ptReason = 'PT bonus is $0 because no PT hours scales are set.';
+        } elseif ($ptScale) {
+            $ptReason = 'PT bonus is ' . format_bonus_amount((int) $summary['pt_bonus']) . ' because ' . $ptLabel . ' PT hours reached the ' . bonus_scale_label($ptScale) . ' scale.';
+        } else {
+            $ptReason = 'PT bonus is $0 because ' . $ptLabel . ' PT hours did not reach the first PT scale.';
+        }
+
+        if ($isEomWinner && $eomAmount > 0) {
+            $eomReason = 'Employee of the Month bonus is ' . format_bonus_amount($eomAmount) . ' because this person won Employee of the Month for this month.';
+        } elseif ($isEomWinner) {
+            $eomReason = 'This person won Employee of the Month, but the Employee of the Month bonus is set to $0.';
+        } else {
+            $eomReason = 'Employee of the Month bonus is $0 because this person did not win Employee of the Month.';
+        }
+    }
+
+    $punches = month_punches_for_employee($employeeId, $monthKey);
+
+    return [
+        'employee' => $employee,
+        'name' => (string) ($employee['name'] ?? ''),
+        'callsign' => employee_identifier($employee),
+        'hours' => $hours,
+        'pt_hours' => $ptHours,
+        'min_hours' => $minHours,
+        'meets_minimum' => $meetsMinimum,
+        'hours_bonus' => (int) $summary['hours_bonus'],
+        'pt_bonus' => (int) $summary['pt_bonus'],
+        'eom_bonus' => (int) $summary['eom_bonus'],
+        'bonus' => (int) $summary['bonus'],
+        'paid' => !empty($summary['paid']),
+        'paid_at' => $summary['paid_at'] ?? null,
+        'hours_scale' => $hoursScale,
+        'pt_scale' => $ptScale,
+        'eom_winner' => $isEomWinner,
+        'eom_amount' => $eomAmount,
+        'hours_reason' => $hoursReason,
+        'pt_reason' => $ptReason,
+        'eom_reason' => $eomReason,
+        'punches' => $punches,
     ];
 }
 

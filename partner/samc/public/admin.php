@@ -224,7 +224,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ($paid ? 'Marked ' : 'Unmarked ') . $monthKey . ' bonus for ' . audit_staff_label($row) . ' (' . format_bonus_amount((int) $row['bonus']) . ').'
             );
             $_SESSION['admin_flash'] = ($paid ? 'Marked bonus paid for ' : 'Marked bonus unpaid for ') . $row['name'] . '.';
-            header('Location: admin.php?section=bonuses&month=' . $month . '&year=' . $year);
+            $bonusRedirect = 'admin.php?section=bonuses&month=' . $month . '&year=' . $year;
+            if ((string) ($_POST['view'] ?? '') === 'detail') {
+                $bonusRedirect .= '&employee_id=' . $employeeId;
+            }
+            header('Location: ' . $bonusRedirect);
             exit;
         } elseif ($action === 'mark_commission_paid' || $action === 'mark_commission_unpaid') {
             $section = 'commissions';
@@ -755,6 +759,8 @@ foreach ($bonusReport as $bonusRow) {
 }
 $bonusReportHours = array_sum(array_column($bonusReport, 'hours'));
 $bonusReportPtHours = array_sum(array_column($bonusReport, 'pt_hours'));
+$bonusEmployeeId = (int) ($_GET['employee_id'] ?? 0);
+$bonusBreakdown = ($section === 'bonuses' && $bonusEmployeeId > 0) ? employee_bonus_breakdown($bonusEmployeeId, $monthKey) : null;
 $eomBonusAmount = eom_bonus_amount();
 $bonusMinHours = bonus_min_hours();
 $primeTimeWindow = prime_time_window();
@@ -1196,6 +1202,142 @@ render_header('Admin', 'admin', $user, $section);
       <?php endif; ?>
 
     <?php elseif ($section === 'bonuses'): ?>
+      <?php if ($bonusBreakdown): ?>
+        <?php
+          $bonusBackUrl = 'admin.php?section=bonuses&month=' . $month . '&year=' . $year;
+          $bonusPunchHours = 0.0;
+          $bonusPunchPtHours = 0.0;
+          foreach ($bonusBreakdown['punches'] as $bonusPunch) {
+              $bonusPunchHours += hours_between($bonusPunch['clock_in'] ?? null, $bonusPunch['clock_out'] ?? null);
+              $bonusPunchPtHours += prime_time_hours($bonusPunch['clock_in'] ?? null, $bonusPunch['clock_out'] ?? null);
+          }
+        ?>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Monthly bonuses</p>
+            <h2><?= h((string) $bonusBreakdown['name']) ?><?= $bonusBreakdown['callsign'] !== '' ? ' · ' . h((string) $bonusBreakdown['callsign']) : '' ?></h2>
+            <p class="muted"><?= h($monthNames[$month] . ' ' . $year) ?> bonus breakdown.</p>
+          </div>
+          <form method="get" class="search-bar report-filters">
+            <input type="hidden" name="section" value="bonuses">
+            <input type="hidden" name="employee_id" value="<?= h((string) $bonusEmployeeId) ?>">
+            <label>Month
+              <select name="month">
+                <?php foreach ($monthNames as $i => $name): ?>
+                  <option value="<?= $i ?>" <?= $i === $month ? 'selected' : '' ?>><?= h($name) ?></option>
+                <?php endforeach; ?>
+              </select>
+            </label>
+            <label>Year
+              <select name="year">
+                <?php foreach ($years as $optionYear): ?>
+                  <option value="<?= $optionYear ?>" <?= $optionYear === $year ? 'selected' : '' ?>><?= $optionYear ?></option>
+                <?php endforeach; ?>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">Run report</button>
+          </form>
+        </div>
+        <p class="muted"><a href="<?= h($bonusBackUrl) ?>">Back to monthly bonuses</a></p>
+        <div class="stat-row compact four">
+          <div class="stat"><strong><?= h(number_format((float) $bonusBreakdown['hours'], 2)) ?></strong><span>Hours</span></div>
+          <div class="stat"><strong><?= h(number_format((float) $bonusBreakdown['pt_hours'], 2)) ?></strong><span>PT hours</span></div>
+          <div class="stat"><strong><?= h(format_bonus_amount((int) $bonusBreakdown['bonus'])) ?></strong><span>Bonus due</span></div>
+          <div class="stat"><strong><?= !empty($bonusBreakdown['paid']) ? 'Paid' : ((int) $bonusBreakdown['bonus'] > 0 ? 'Unpaid' : 'None due') ?></strong><span>Status</span></div>
+        </div>
+        <p class="muted">A bonus needs at least <?= h(format_bonus_hours((float) $bonusBreakdown['min_hours'])) ?> hours this month. Hours and PT bonuses use the highest scale whose starting hours were reached.</p>
+        <div class="table-wrap">
+          <table class="punch-table">
+            <thead>
+              <tr>
+                <th>Part</th>
+                <th>Amount</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hours bonus</td>
+                <td class="hours-cell"><?= h(format_bonus_amount((int) $bonusBreakdown['hours_bonus'])) ?></td>
+                <td><?= h((string) $bonusBreakdown['hours_reason']) ?></td>
+              </tr>
+              <tr>
+                <td>PT bonus</td>
+                <td class="hours-cell"><?= h(format_bonus_amount((int) $bonusBreakdown['pt_bonus'])) ?></td>
+                <td><?= h((string) $bonusBreakdown['pt_reason']) ?></td>
+              </tr>
+              <tr>
+                <td>Employee of the Month</td>
+                <td class="hours-cell"><?= h(format_bonus_amount((int) $bonusBreakdown['eom_bonus'])) ?></td>
+                <td><?= h((string) $bonusBreakdown['eom_reason']) ?></td>
+              </tr>
+              <tr>
+                <td>Bonus due</td>
+                <td class="hours-cell"><?= h(format_bonus_amount((int) $bonusBreakdown['bonus'])) ?></td>
+                <td>Hours bonus, PT bonus, and Employee of the Month bonus added together.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <?php if ((int) $bonusBreakdown['bonus'] > 0): ?>
+          <p>
+            <span class="pay-status <?= !empty($bonusBreakdown['paid']) ? 'paid' : 'unpaid' ?>"><?= !empty($bonusBreakdown['paid']) ? 'Paid' : 'Unpaid' ?></span>
+            <?php if (!empty($bonusBreakdown['paid']) && !empty($bonusBreakdown['paid_at'])): ?>
+              <span class="muted"> · <?= h(format_stamp((string) $bonusBreakdown['paid_at'])) ?></span>
+            <?php endif; ?>
+          </p>
+          <?php if ($canEdit): ?>
+            <form method="post" class="pay-form">
+              <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
+              <input type="hidden" name="action" value="<?= !empty($bonusBreakdown['paid']) ? 'mark_bonus_unpaid' : 'mark_bonus_paid' ?>">
+              <input type="hidden" name="employee_id" value="<?= h((string) $bonusEmployeeId) ?>">
+              <input type="hidden" name="month" value="<?= h((string) $month) ?>">
+              <input type="hidden" name="year" value="<?= h((string) $year) ?>">
+              <input type="hidden" name="view" value="detail">
+              <button class="btn <?= !empty($bonusBreakdown['paid']) ? 'btn-secondary' : 'btn-primary' ?>" type="submit"><?= !empty($bonusBreakdown['paid']) ? 'Mark unpaid' : 'Mark paid' ?></button>
+            </form>
+          <?php endif; ?>
+        <?php endif; ?>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Timeclock</p>
+            <h2>Punches this month</h2>
+          </div>
+        </div>
+        <p class="muted">These punches make up the hours and PT hours above. <a href="admin.php?section=hours&amp;month=<?= h((string) $month) ?>&amp;year=<?= h((string) $year) ?>&amp;employee_id=<?= h((string) $bonusEmployeeId) ?>">Open the hours report</a> to correct a punch.</p>
+        <?php if (!$bonusBreakdown['punches']): ?>
+          <p class="empty-note">No punches recorded for this month.</p>
+        <?php else: ?>
+          <div class="table-wrap">
+            <table class="punch-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Clock in</th>
+                  <th>Clock out</th>
+                  <th>Hours</th>
+                  <th>PT hours</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($bonusBreakdown['punches'] as $bonusPunch): ?>
+                  <?php $bonusPunchOpen = empty($bonusPunch['clock_out']); ?>
+                  <tr>
+                    <td><?= h(format_day($bonusPunch['clock_in'] ?? null)) ?></td>
+                    <td><?= h(format_clock($bonusPunch['clock_in'] ?? null)) ?></td>
+                    <td><?= h(format_clock($bonusPunch['clock_out'] ?? null)) ?></td>
+                    <td class="hours-cell"><?= h(number_format(hours_between($bonusPunch['clock_in'] ?? null, $bonusPunch['clock_out'] ?? null), 2)) ?></td>
+                    <td class="hours-cell"><?= h(number_format(prime_time_hours($bonusPunch['clock_in'] ?? null, $bonusPunch['clock_out'] ?? null), 2)) ?></td>
+                    <td><span class="duty-pill <?= $bonusPunchOpen ? 'on' : 'off' ?>"><?= $bonusPunchOpen ? 'Open' : 'Closed' ?></span></td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted"><?= count($bonusBreakdown['punches']) ?> punches · <?= h(number_format($bonusPunchHours, 2)) ?> hours · <?= h(number_format($bonusPunchPtHours, 2)) ?> PT hours</p>
+        <?php endif; ?>
+      <?php else: ?>
       <div class="section-head">
         <div>
           <p class="eyebrow">Monthly bonuses</p>
@@ -1220,7 +1362,7 @@ render_header('Admin', 'admin', $user, $section);
           <button class="btn btn-primary" type="submit">Run report</button>
         </form>
       </div>
-      <p class="muted">Bonus due is the hours bonus, PT hours bonus, and Employee of the Month bonus from the current <a href="admin.php?section=bonus-scales">bonus scales</a>. Staff need at least <?= h(format_bonus_hours($bonusMinHours)) ?> hours this month to receive any bonus.</p>
+      <p class="muted">Bonus due is the hours bonus, PT hours bonus, and Employee of the Month bonus from the current <a href="admin.php?section=bonus-scales">bonus scales</a>. Staff need at least <?= h(format_bonus_hours($bonusMinHours)) ?> hours this month to receive any bonus. Click a name to see the full bonus breakdown.</p>
       <?php if ($eomWinners): ?>
         <p class="muted">Employee of the Month:
           <?php foreach ($eomWinners as $index => $winner): ?>
@@ -1259,7 +1401,7 @@ render_header('Admin', 'admin', $user, $section);
             <?php foreach ($bonusReport as $row): ?>
               <tr>
                 <td><?= h($row['callsign']) ?></td>
-                <td><?= h($row['name']) ?></td>
+                <td><a href="admin.php?section=bonuses&amp;month=<?= h((string) $month) ?>&amp;year=<?= h((string) $year) ?>&amp;employee_id=<?= h((string) $row['id']) ?>"><?= h($row['name']) ?></a></td>
                 <td class="hours-cell"><?= h(number_format((float) $row['hours'], 2)) ?></td>
                 <td class="hours-cell"><?= h(number_format((float) ($row['pt_hours'] ?? 0), 2)) ?></td>
                 <td class="hours-cell"><?= h(format_bonus_amount((int) ($row['hours_bonus'] ?? 0))) ?></td>
@@ -1289,6 +1431,7 @@ render_header('Admin', 'admin', $user, $section);
           </tbody>
         </table>
       </div>
+      <?php endif; ?>
       <?php endif; ?>
 
     <?php elseif ($section === 'bonus-scales'): ?>
