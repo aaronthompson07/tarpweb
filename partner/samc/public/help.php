@@ -95,7 +95,7 @@ if ($isPatient) {
           <h2>Getting started</h2>
           <ul>
             <li>Open the login page and choose staff sign-in with Google.</li>
-            <li>If your Google account is not linked yet, request your roster spot. High Command has to approve every claim.</li>
+            <li>If your Google account is not linked yet, request your roster spot. Department Heads have to approve every claim.</li>
             <li>Use Sign out in the header when you are done. The live clock in the header is Eastern time.</li>
           </ul>
         </article>
@@ -115,7 +115,7 @@ if ($isPatient) {
             <h2>Claim roster</h2>
             <ul>
               <li>Pick your name from the unclaimed roster and request that person.</li>
-              <li>Wait for High Command to approve the claim. You can cancel a pending claim from the same page.</li>
+              <li>Wait for Department Heads to approve the claim. You can cancel a pending claim from the same page.</li>
               <li>Until the claim is finished you can still open Staff Roster, SOPs, Change log, and Help.</li>
             </ul>
           </article>
@@ -123,24 +123,25 @@ if ($isPatient) {
           <article class="panel" id="home">
             <h2>Home</h2>
             <ul>
-              <li>Home shows pink notices from High Command, last month’s Employee of the Month and the current lottery winner side by side, the photo carousel, your duty status, and your hours for this month.</li>
+              <li>Home shows pink notices from Department Heads, last month’s Employee of the Month and the current lottery winner side by side, the photo carousel, your duty status, and your hours for this month.</li>
               <li>The On duty box on the right side of Home lists each person who is clocked in, when they started, and how long the punch has been open. A punch left open for 12 hours is marked on the board.</li>
               <li>If your own punch has been open for 12 hours, Home and the timeclock remind you to clock out.</li>
-              <li>High Command also sees a Forgotten clock outs box on the right side of Home.</li>
-              <li>The lottery winner shows the player name and in-city phone number after High Command runs the draw.</li>
-              <li>Hours include regular hours and prime time hours. High Command sets the prime time window in Admin. The default is 7:00 PM to 10:00 PM Eastern.</li>
+              <li>Department Heads also see a Forgotten clock outs box on the right side of Home.</li>
+              <li>The lottery winner shows the player name and in-city phone number after Department Heads run the draw.</li>
+              <li>Hours include regular hours and prime time hours. Department Heads set the prime time window in Admin. The default is 7:00 PM to 10:00 PM Eastern.</li>
             </ul>
           </article>
 
           <article class="panel" id="roster">
             <h2>Staff Roster</h2>
             <ul>
-              <li>The roster is grouped by rank, from High Command through Volunteer, plus Spec Ops and Medical Board.</li>
+              <li>The roster is grouped by rank, from Department Heads through Volunteer, plus Spec Ops and Medical Board.</li>
               <li>Each person shows their callsign, name, and certifications. Callsign and hours stay at the bottom of the card. Use the group chips to jump down the page.</li>
               <li>FTO, Psych, and Surgeon sit on the first certification line. Mountain, Dive, Flight, and Lemon sit on the next line.</li>
               <li>If someone is on an approved LOA, the roster hides their callsign and hours and shows LOA in the top right of the card.</li>
               <li>A CNA roster box turns yellow if Lemon is still incomplete 30 days after they joined CNA.</li>
               <li>Fourteen days after a CNA earns Lemon, they are promoted to Registered Nurse automatically.</li>
+              <li>Each roster card shows the last promotion date when Department Heads have marked one.</li>
             </ul>
           </article>
 
@@ -148,7 +149,7 @@ if ($isPatient) {
             <h2>SOPs</h2>
             <ul>
               <li>Open the SOP book to read hospital procedures. Use the contents list to jump to a chapter.</li>
-              <li>High Command edits the SOP book from Admin.</li>
+              <li>Department Heads edit the SOP book from Admin.</li>
             </ul>
           </article>
 
@@ -167,7 +168,7 @@ if ($isPatient) {
             <h2>LOA</h2>
             <ul>
               <li>Submit a leave of absence with a start date, end date, and a reason of at least 8 characters.</li>
-              <li>You can withdraw a pending request. High Command reviews LOA requests in Admin.</li>
+              <li>You can withdraw a pending request. Department Heads review LOA requests in Admin.</li>
               <li>If the LOA is approved, clock in, clock out, punch edits, commissions, voting, and psych stay paused from the start date through the end date.</li>
             </ul>
           </article>
@@ -176,7 +177,7 @@ if ($isPatient) {
             <h2>Calendar</h2>
             <ul>
               <li>The hospital calendar shows events and meetings for the selected month. Click a day to read that day’s items.</li>
-              <li>High Command can add or remove calendar items. Other staff can view them.</li>
+              <li>Department Heads can add or remove calendar items. Other staff can view them.</li>
             </ul>
           </article>
 
@@ -184,7 +185,7 @@ if ($isPatient) {
             <h2>Meetings</h2>
             <ul>
               <li>Meetings holds the posted monthly meeting notes. Filter by month if you need an older set.</li>
-              <li>High Command posts and edits meeting notes from Admin.</li>
+              <li>Department Heads post and edit meeting notes from Admin.</li>
             </ul>
           </article>
 
@@ -220,10 +221,10 @@ if ($isPatient) {
               <h2>FTO</h2>
               <ul>
                 <li>FTO lists submitted certification requests and their progress. The menu number is the count of open requests.</li>
-                <li>A current FTO can claim an open record so everyone can see who is training that person. The claiming FTO or High Command can release the claim.</li>
+                <li>A current FTO can claim an open record so everyone can see who is training that person. The claiming FTO or Department Heads can release the claim.</li>
                 <li>Open a trainee to review the checklist. Current FTOs can sign off demonstrated items. You cannot sign off your own request.</li>
-                <li>FTOs and High Command can add training notes without signing off a checklist item. Those notes stay on the request.</li>
-                <li>FTOs and High Command can remove a submission from the FTO board or checklist. Confirm the removal first. Removing a completed request also removes that certification.</li>
+                <li>FTOs and Department Heads can add training notes without signing off a checklist item. Those notes stay on the request.</li>
+                <li>FTOs and Department Heads can remove a submission from the FTO board or checklist. Confirm the removal first. Removing a completed request also removes that certification.</li>
                 <?php if ($isMedicalBoard): ?>
                   <li>Medical Board can review requests and checklists. Sign-offs stay with current FTOs.</li>
                 <?php endif; ?>
@@ -235,7 +236,7 @@ if ($isPatient) {
             <h2>Reports</h2>
             <ul>
               <li>Paste a staff report and run it through Gemini to clean spelling and formatting.</li>
-              <li>Names, callsigns, times, and facts stay as written. High Command saves the Gemini key in Admin.</li>
+              <li>Names, callsigns, times, and facts stay as written. Department Heads save the Gemini key in Admin.</li>
             </ul>
           </article>
 
@@ -245,7 +246,7 @@ if ($isPatient) {
               <li>Add each receipt with an ID like LSA 496 909 120 79, a discount percent, and item quantities.</li>
               <li>Keep building the batch, then submit the receipts together. Duplicate receipt IDs are blocked.</li>
               <li>Commission is a percent of commissionable sales after the discount. Medical Misuse does not earn commission.</li>
-              <li>Past submissions show whether High Command has marked them paid.</li>
+              <li>Past submissions show whether Department Heads have marked them paid.</li>
               <li>You cannot add or submit commission receipts while an approved LOA is active.</li>
             </ul>
           </article>
@@ -264,7 +265,7 @@ if ($isPatient) {
             <ul>
               <li>Enter the receipt ID like LSA 496 909 120 79, the player name, the in-city phone number, and how many tickets they bought.</li>
               <li>Each ticket is $5,000. If a player buys 5 tickets, that receipt gets 5 chances in the draw.</li>
-              <li>Duplicate receipt IDs are blocked until High Command runs the lottery.</li>
+              <li>Duplicate receipt IDs are blocked until Department Heads run the lottery.</li>
               <li>After the draw, the winner’s name and in-city phone number appear on Home, and the ticket entries are cleared for the next month.</li>
               <?php if ($isMedicalBoard): ?>
                 <li>Medical Board can view the lottery. Ticket entry stays with SAMC staff.</li>
@@ -275,10 +276,10 @@ if ($isPatient) {
           <article class="panel" id="feedback">
             <h2>Feedback</h2>
             <ul>
-              <li>The feedback survey asks how you feel about High Command and Low Command. Each rating uses radio buttons from 1 to 5, and 5 is the best.</li>
-              <li>High Command is ER-1 through ER-4. Low Command is ER-5 through ER-8.</li>
+              <li>The feedback survey asks how you feel about Department Heads and High Command. Each rating uses radio buttons from 1 to 5, and 5 is the best.</li>
+              <li>Department Heads are ER-1 through ER-4. High Command is ER-5 through ER-8.</li>
               <li>The written questions ask what could be improved, what you like, what you dislike, and what should change.</li>
-              <li>You can submit the survey once. High Command can read the answers. The site does not show who submitted a survey.</li>
+              <li>You can submit the survey once. Department Heads can read the answers. The site does not show who submitted a survey.</li>
               <?php if ($isMedicalBoard): ?>
                 <li>Medical Board can view the survey page. Survey answers stay with SAMC staff.</li>
               <?php endif; ?>
@@ -289,7 +290,7 @@ if ($isPatient) {
             <h2>Ideas</h2>
             <ul>
               <li>Ideas is a separate place to send ideas for the department.</li>
-              <li>You can see the ideas you submitted. High Command can see every idea and who submitted it.</li>
+              <li>You can see the ideas you submitted. Department Heads can see every idea and who submitted it.</li>
               <?php if ($isMedicalBoard): ?>
                 <li>Medical Board can view the ideas page. Idea submission stays with SAMC staff.</li>
               <?php endif; ?>
@@ -302,7 +303,7 @@ if ($isPatient) {
               <li>Uniform shows the male vertical photos and clothing options for your rank and each certification you hold, except Lemon. Use the slider at the top of the page to switch every uniform to the female version.</li>
               <li>Each clothing row lists the body part, then the category, the number, and the variant. The body parts are tops, undershirts, arms, pants, shoes, masks, bags, vests, neck, hats, and glasses.</li>
               <li>You can also open the uniforms for every other rank and certification.</li>
-              <li>High Command sets these uniforms in Admin.</li>
+              <li>Department Heads set these uniforms in Admin.</li>
             </ul>
           </article>
 
@@ -326,23 +327,23 @@ if ($isPatient) {
             <article class="panel" id="admin">
               <h2>Admin</h2>
               <ul>
-                <li>Admin is for High Command and Medical Board. The Admin menu number is unpaid bonuses, unpaid commissions, and pending LOA requests.</li>
+                <li>Admin is for Department Heads and Medical Board. The Admin menu number is unpaid bonuses, unpaid commissions, and pending LOA requests.</li>
                 <li>Track tasks holds the FTO and certification checklists, including Lemon.</li>
-                <li>Hours report shows monthly hours and prime time hours by group. Open a name to review punches. High Command can edit a punch with a reason. The report also lists punches left open for 12 hours.</li>
-                <li>Monthly bonuses lists staff who earned a bonus. High Command marks each bonus paid or unpaid.</li>
+                <li>Hours report shows monthly hours and prime time hours by group. Open a name to review punches. Department Heads can edit a punch with a reason. The report also lists punches left open for 12 hours.</li>
+                <li>Monthly bonuses lists staff who earned a bonus. Department Heads mark each bonus paid or unpaid.</li>
                 <li>Bonus scales sets hours and PT payouts, the Employee of the Month amount, the minimum hours required for any bonus, and the prime time window used for PT hours.</li>
-                <li>Commission setup sets the commission percent and catalog items. Commissions lists submitted batches. High Command marks them paid or unpaid.</li>
-                <li>Lottery lists the open ticket receipts. High Command runs the draw, posts the winner on Home, and clears the entries for the next month.</li>
-                <li>Notices lets High Command post a pink notice on Home and remove it later. Medical Board can read posted notices.</li>
+                <li>Commission setup sets the commission percent and catalog items. Commissions lists submitted batches. Department Heads mark them paid or unpaid.</li>
+                <li>Lottery lists the open ticket receipts. Department Heads run the draw, posts the winner on Home, and clears the entries for the next month.</li>
+                <li>Notices lets Department Heads post a pink notice on Home and remove it later. Medical Board can read posted notices.</li>
                 <?php if ($isHighCommand): ?>
                   <li>Feedback shows confidential survey answers and averages. The page does not show who submitted a survey.</li>
                   <li>Ideas lists every department idea with the staff member who submitted it.</li>
                 <?php endif; ?>
-                <li>Logs records who did what and when. Certifications lets High Command add or remove certs. Roster is where staff are added, moved, or removed.</li>
-                <li>Pending approvals holds claims that need High Command. LOA holds leave requests for High Command to approve, deny, or end. Employee notes stores disciplinary notes and points.</li>
+                <li>Logs records who did what and when. Certifications lets Department Heads add or remove certs. Roster is where staff are added, moved, or removed, and where Department Heads mark each person’s last promotion date.</li>
+                <li>Pending approvals holds claims that need Department Heads. LOA holds leave requests for Department Heads to approve, deny, or end. Employee notes stores disciplinary notes and points.</li>
                 <?php if ($isHighCommand || $isMedicalBoard): ?>
-                  <li>High Command also manages meeting notes, carousel photos, uniforms, SOPs, the Gemini key, and new change log versions. Medical Board can view those pages.</li>
-                  <li>Uniforms lets High Command upload male and female vertical photos and set the category, number, and variant for tops, undershirts, arms, pants, shoes, masks, bags, vests, neck, hats, and glasses, separately for every rank and certification.</li>
+                  <li>Department Heads also manage meeting notes, carousel photos, uniforms, SOPs, the Gemini key, and new change log versions. Medical Board can view those pages.</li>
+                  <li>Uniforms lets Department Heads upload male and female vertical photos and set the category, number, and variant for tops, undershirts, arms, pants, shoes, masks, bags, vests, neck, hats, and glasses, separately for every rank and certification.</li>
                 <?php endif; ?>
                 <?php if ($isMedicalBoard): ?>
                   <li>Medical Board can view Admin. Those pages cannot be changed from a Medical Board account.</li>

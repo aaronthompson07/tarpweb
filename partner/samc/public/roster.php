@@ -105,6 +105,9 @@ render_header('Staff Roster', 'roster', $user);
                 <?php if ($lemonOverdue): ?>
                   <p class="lemon-overdue-note">Lemon overdue</p>
                 <?php endif; ?>
+                <?php if (trim((string) ($member['last_promoted_at'] ?? '')) !== ''): ?>
+                  <p class="muted">Last promotion <?= h(format_promotion_date((string) $member['last_promoted_at'])) ?></p>
+                <?php endif; ?>
                 <?php $certRows = roster_certification_rows(employee_certification_map($member)); ?>
                 <?php if ($certRows[0] || $certRows[1]): ?>
                   <div class="cert-stack">

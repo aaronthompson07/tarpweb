@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         reject_view_only_write($user);
         save_feedback_survey($user, $_POST);
-        $flash = 'Your confidential survey was received. High Command can read the answers, and the site does not show who submitted them.';
+        $flash = 'Your confidential survey was received. Department Heads can read the answers, and the site does not show who submitted them.';
         $existing = feedback_survey_for_employee((int) $user['id']);
     } catch (RuntimeException $exception) {
         $error = $exception->getMessage();
@@ -30,7 +30,7 @@ render_header('Feedback', 'feedback', $user);
   <div class="wrap">
     <p class="eyebrow">Staff survey</p>
     <h1>Feedback survey</h1>
-    <p class="lead">Rate High Command and Low Command from 1 to 5, with 5 as the best. Then answer the written questions. High Command can read the survey. The site does not show who submitted it.</p>
+    <p class="lead">Rate Department Heads and High Command from 1 to 5, with 5 as the best. Then answer the written questions. Department Heads can read the survey. The site does not show who submitted it.</p>
   </div>
 </section>
 
@@ -43,7 +43,7 @@ render_header('Feedback', 'feedback', $user);
       <div class="panel">
         <p class="eyebrow">Received</p>
         <h2>Your survey is on file</h2>
-        <p class="muted">Submitted <?= h(format_stamp((string) $existing['submitted_at'])) ?>. High Command can read the answers without seeing your name.</p>
+        <p class="muted">Submitted <?= h(format_stamp((string) $existing['submitted_at'])) ?>. Department Heads can read the answers without seeing your name.</p>
       </div>
     <?php elseif (!$canSubmit): ?>
       <p class="muted">Medical Board can view this page. Survey answers stay with SAMC staff.</p>

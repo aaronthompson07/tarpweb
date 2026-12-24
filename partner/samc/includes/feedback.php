@@ -5,25 +5,25 @@ function feedback_rating_questions(): array
 {
     return [
         'high_command' => [
-            'label' => 'High Command',
-            'note' => 'High Command is ER-1 through ER-4.',
+            'label' => 'Department Heads',
+            'note' => 'Department Heads are ER-1 through ER-4.',
             'questions' => [
-                'hc_overall' => 'Overall, how do you feel about High Command?',
-                'hc_communication' => 'How well does High Command communicate with staff?',
-                'hc_fairness' => 'How fair is High Command with staff?',
-                'hc_availability' => 'How available is High Command when staff need help?',
-                'hc_support' => 'How well does High Command support the department?',
+                'hc_overall' => 'Overall, how do you feel about Department Heads?',
+                'hc_communication' => 'How well do Department Heads communicate with staff?',
+                'hc_fairness' => 'How fair are Department Heads with staff?',
+                'hc_availability' => 'How available are Department Heads when staff need help?',
+                'hc_support' => 'How well do Department Heads support the department?',
             ],
         ],
         'low_command' => [
-            'label' => 'Low Command',
-            'note' => 'Low Command is ER-5 through ER-8.',
+            'label' => 'High Command',
+            'note' => 'High Command is ER-5 through ER-8.',
             'questions' => [
-                'lc_overall' => 'Overall, how do you feel about Low Command?',
-                'lc_communication' => 'How well does Low Command communicate with staff?',
-                'lc_fairness' => 'How fair is Low Command with staff?',
-                'lc_availability' => 'How available is Low Command when staff need help?',
-                'lc_watch' => 'How well does Low Command run the current watch?',
+                'lc_overall' => 'Overall, how do you feel about High Command?',
+                'lc_communication' => 'How well does High Command communicate with staff?',
+                'lc_fairness' => 'How fair is High Command with staff?',
+                'lc_availability' => 'How available is High Command when staff need help?',
+                'lc_watch' => 'How well does High Command run the current watch?',
             ],
         ],
     ];

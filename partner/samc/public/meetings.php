@@ -16,7 +16,7 @@ render_header('Meeting notes', 'meetings', $user);
   <div class="wrap">
     <p class="eyebrow">Monthly meetings</p>
     <h1>Meeting notes</h1>
-    <p class="lead">Read the notes from SAMC monthly meetings. High Command posts these from Admin.</p>
+    <p class="lead">Read the notes from SAMC monthly meetings. Department Heads post these from Admin.</p>
     <?php if ($months): ?>
       <form class="search-bar" method="get">
         <label class="sr-only" for="meeting-month">Meeting month</label>

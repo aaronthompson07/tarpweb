@@ -61,6 +61,8 @@ function changelog_history(): array
         ['1.0.54', '2026-12-22', 'Lottery form layout', 'Kept the lottery receipt form full width after a ticket is added so the fields stay readable.'],
         ['1.0.55', '2026-12-22', 'Live home and roster', 'Refreshed Home and Staff Roster on their own so clock-ins, clock-outs, and new certs show without leaving the page.'],
         ['1.0.56', '2026-12-22', 'Roster claim approval', 'Required High Command approval for every roster claim, and left Staff Roster and SOPs open to view without a staff login.'],
+        ['1.0.57', '2026-12-23', 'Last promotion date', 'Added a last promotion date for each staff member, shown on the roster and editable in Admin.'],
+        ['1.0.58', '2026-12-23', 'Roster rank labels', 'Labeled ER-1 through ER-4 as Department Heads and ER-5 through ER-8 as High Command on the roster.'],
     ];
 }
 

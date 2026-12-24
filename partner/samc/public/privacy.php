@@ -36,7 +36,7 @@ declare(strict_types=1);
     <h2>Information you provide on the site</h2>
     <p>Staff accounts may store roster details such as name, callsign, rank group, certifications, training records, timeclock punches, punch-edit reasons, calendar activity, and reports submitted for cleanup.</p>
     <p>Patient accounts may store a roleplay psych profile, including character first name, last name, in-game phone number, intake thoughts, selected provider, notes, conditions, and appointment requests.</p>
-    <p>High Command may also store a reason when a roster person is removed.</p>
+    <p>Department Heads may also store a reason when a roster person is removed.</p>
 
     <h2>How we use information</h2>
     <ul>
@@ -59,10 +59,10 @@ declare(strict_types=1);
     <p>Portal records are stored in the site database on the hosting server. Google sign-in credentials used by the site stay in a private server config file and are not published with the website code.</p>
 
     <h2>How long we keep information</h2>
-    <p>We keep account, roster, training, timeclock, and psych records for as long as they are needed to operate the portal. Removed staff records may be kept so High Command can see why someone left the roster.</p>
+    <p>We keep account, roster, training, timeclock, and psych records for as long as they are needed to operate the portal. Removed staff records may be kept so Department Heads can see why someone left the roster.</p>
 
     <h2>Your choices</h2>
-    <p>You can stop using Google sign-in at any time by signing out and revoking this site’s access in your Google Account permissions. Staff who need a Google account unlinked from a roster person can ask High Command. Patients and staff who want a portal record corrected or removed can ask High Command.</p>
+    <p>You can stop using Google sign-in at any time by signing out and revoking this site’s access in your Google Account permissions. Staff who need a Google account unlinked from a roster person can ask Department Heads. Patients and staff who want a portal record corrected or removed can ask Department Heads.</p>
 
     <h2>Children</h2>
     <p>This portal is for community roleplay participants and is not directed at children under 13.</p>
@@ -71,7 +71,7 @@ declare(strict_types=1);
     <p>If this policy changes, the updated version will be posted on this page with a new date.</p>
 
     <h2>Contact</h2>
-    <p>Questions about this policy or a portal record can be sent to SAMC High Command through the internal portal.</p>
+    <p>Questions about this policy or a portal record can be sent to SAMC Department Heads through the internal portal.</p>
 
     <p class="legal-links">
       <a href="terms.php">Terms of Service</a>

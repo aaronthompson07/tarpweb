@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (string) ($_POST['title'] ?? ''),
             (string) ($_POST['body'] ?? '')
         );
-        $flash = 'Idea submitted. High Command can read it, and it stays listed with your name.';
+        $flash = 'Idea submitted. Department Heads can read it, and it stays listed with your name.';
         audit_log('Submitted idea', 'Submitted idea: ' . $saved['title'] . '.');
     } catch (RuntimeException $exception) {
         $error = $exception->getMessage();
@@ -34,7 +34,7 @@ render_header('Ideas', 'ideas', $user);
   <div class="wrap">
     <p class="eyebrow">Department ideas</p>
     <h1>Share an idea</h1>
-    <p class="lead">Send ideas for the department. You can see the ideas you submitted. High Command can see every idea and who submitted it.</p>
+    <p class="lead">Send ideas for the department. You can see the ideas you submitted. Department Heads can see every idea and who submitted it.</p>
   </div>
 </section>
 
@@ -85,7 +85,7 @@ render_header('Ideas', 'ideas', $user);
     <?php if ($isHighCommand): ?>
       <div class="section-head">
         <div>
-          <p class="eyebrow">High Command</p>
+          <p class="eyebrow">Department Heads</p>
           <h2>All department ideas</h2>
         </div>
         <p><?= count($allIdeas) ?> submitted</p>

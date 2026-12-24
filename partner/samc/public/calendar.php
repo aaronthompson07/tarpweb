@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         reject_view_only_write($user);
         if (!$isCommand) {
-            throw new RuntimeException('Only High Command can change the calendar.');
+            throw new RuntimeException('Only Department Heads can change the calendar.');
         }
 
         if ($action === 'add') {
@@ -132,7 +132,7 @@ render_header('Calendar', 'calendar', $user);
   <div class="wrap wrap-wide">
     <p class="eyebrow">Hospital calendar</p>
     <h1>Events and meetings</h1>
-    <p class="lead">Staff can view the hospital calendar. All times are Eastern. High Command adds events and meetings.</p>
+    <p class="lead">Staff can view the hospital calendar. All times are Eastern. Department Heads adds events and meetings.</p>
   </div>
 </section>
 
@@ -227,7 +227,7 @@ render_header('Calendar', 'calendar', $user);
       <?php else: ?>
         <div class="panel">
           <h2>Calendar access</h2>
-          <p class="muted">High Command posts events and meetings. Everyone on staff can view them here.</p>
+          <p class="muted">Department Heads post events and meetings. Everyone on staff can view them here.</p>
         </div>
       <?php endif; ?>
 

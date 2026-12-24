@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 (string) ($_POST['end_date'] ?? ''),
                 (string) ($_POST['reason'] ?? '')
             );
-            $flash = 'LOA request submitted. High Command will review it in Admin.';
+            $flash = 'LOA request submitted. Department Heads will review it in Admin.';
             audit_log('Submitted LOA', 'Submitted an LOA request from ' . (string) ($_POST['start_date'] ?? '') . ' to ' . (string) ($_POST['end_date'] ?? '') . '.');
         } elseif ($action === 'withdraw') {
             withdraw_loa_request($user, (int) ($_POST['request_id'] ?? 0));
@@ -44,7 +44,7 @@ render_header('LOA', 'loa', $user);
   <div class="wrap">
     <p class="eyebrow">Leave of absence</p>
     <h1>Request an LOA</h1>
-    <p class="lead">Submit a start date, end date, and reason. High Command reviews the request in Admin. An approved LOA pauses clock in, clock out, punch edits, commissions, voting, and psych for those dates.</p>
+    <p class="lead">Submit a start date, end date, and reason. Department Heads review the request in Admin. An approved LOA pauses clock in, clock out, punch edits, commissions, voting, and psych for those dates.</p>
   </div>
 </section>
 

@@ -661,6 +661,10 @@ textarea { min-height: 110px; resize: vertical; }
   min-width: 168px;
   padding: 8px 10px;
 }
+.promotion-edit input[type="date"] {
+  min-width: 148px;
+  padding: 8px 10px;
+}
 .task-admin-list { display: grid; gap: 12px; }
 .task-admin-row {
   display: grid;

@@ -64,7 +64,7 @@ function gemini_fix_report(string $report): string
         throw new RuntimeException('Keep the report under 8,000 characters.');
     }
     if (!ai_configured()) {
-        throw new RuntimeException('Gemini is not set up yet. High Command can add the API key in Admin.');
+        throw new RuntimeException('Gemini is not set up yet. Department Heads can add the API key in Admin.');
     }
     if (!function_exists('curl_init')) {
         throw new RuntimeException('This server cannot reach Gemini because PHP cURL is missing.');
@@ -155,7 +155,7 @@ function gemini_generate_text(string $model, string $apiKey, string $prompt): st
         throw new RuntimeException('Gemini free limit reached. Try again later.');
     }
     if ($status === 400 || $status === 401 || $status === 403) {
-        throw new RuntimeException('Gemini rejected the API key or request. High Command can check the key in Admin.');
+        throw new RuntimeException('Gemini rejected the API key or request. Department Heads can check the key in Admin.');
     }
     if ($status < 200 || $status >= 300 || !is_array($data)) {
         $message = is_array($data) ? (string) ($data['error']['message'] ?? '') : '';

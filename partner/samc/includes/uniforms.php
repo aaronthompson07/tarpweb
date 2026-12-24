@@ -400,7 +400,7 @@ function uniform_ensure_set(string $kind, string $target, int $updatedBy): array
 function uniform_save_set(array $user, string $kind, string $target, string $notes, array $slotInput): array
 {
     if (!employee_is_high_command($user)) {
-        throw new RuntimeException('Only High Command can change uniforms.');
+        throw new RuntimeException('Only Department Heads can change uniforms.');
     }
     uniform_assert_target($kind, $target);
     $notes = trim($notes);

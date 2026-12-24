@@ -73,7 +73,7 @@ render_header('FTO', 'fto', $user);
         if ($isFto) {
             echo 'You can claim a trainee, open the record, add training notes, sign off demonstrated items, or remove a submission.';
         } elseif (employee_is_high_command($user)) {
-            echo 'High Command can review requests, add training notes, release a claimed trainer, and remove submissions. Sign-offs stay with current FTOs.';
+            echo 'Department Heads can review requests, add training notes, release a claimed trainer, and remove submissions. Sign-offs stay with current FTOs.';
         } else {
             echo 'Medical Board can review requests and checklists. Sign-offs stay with current FTOs.';
         }

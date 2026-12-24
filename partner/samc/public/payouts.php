@@ -28,7 +28,7 @@ render_header('Payouts', 'payouts', $user);
   <div class="wrap">
     <p class="eyebrow">Payouts</p>
     <h1>Your bonus and commission</h1>
-    <p class="lead">This page shows what you earned for the selected month and whether High Command has marked it paid.</p>
+    <p class="lead">This page shows what you earned for the selected month and whether Department Heads have marked it paid.</p>
   </div>
 </section>
 
@@ -132,7 +132,7 @@ render_header('Payouts', 'payouts', $user);
       </div>
     <?php endif; ?>
     <?php if ($bonusUnpaid || $unpaidCommission > 0): ?>
-      <p class="muted">Unpaid amounts stay listed here until High Command marks them paid.</p>
+      <p class="muted">Unpaid amounts stay listed here until Department Heads mark them paid.</p>
     <?php endif; ?>
   </div>
 </section>

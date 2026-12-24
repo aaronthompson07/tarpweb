@@ -51,7 +51,7 @@ render_header('Reports', 'reports', $user);
         <?php if ($isHighCommand): ?>
           <p class="notice">Gemini is not set up yet. Add the API key in <a href="admin.php?section=ai">Admin → Reports AI</a>.</p>
         <?php else: ?>
-          <p class="notice">Gemini is not set up yet. Ask High Command to add the API key.</p>
+          <p class="notice">Gemini is not set up yet. Ask Department Heads to add the API key.</p>
         <?php endif; ?>
       </div>
     <?php endif; ?>

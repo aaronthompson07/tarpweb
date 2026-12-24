@@ -16,10 +16,10 @@ function db_install(): void
     }
 
     // After the portal has finished setup, skip the schema checks on later requests.
-    // Rename portal_boot_uniform_mf if a later change needs db_install to run again.
+    // Rename portal_boot_last_promoted if a later change needs db_install to run again.
     try {
         $stmt = db()->prepare('SELECT value FROM store_meta WHERE name = ?');
-        $stmt->execute(['portal_boot_uniform_mf']);
+        $stmt->execute(['portal_boot_last_promoted']);
         if ((string) $stmt->fetchColumn() === '1') {
             $installed = true;
             return;
@@ -47,7 +47,8 @@ function db_install(): void
             email VARCHAR(190) NOT NULL DEFAULT "",
             google_sub VARCHAR(64) NOT NULL DEFAULT "",
             cna_started_at VARCHAR(32) NOT NULL DEFAULT "",
-            lemon_certified_at VARCHAR(32) NOT NULL DEFAULT ""
+            lemon_certified_at VARCHAR(32) NOT NULL DEFAULT "",
+            last_promoted_at VARCHAR(32) NOT NULL DEFAULT ""
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
     );
     $pdo->exec(
@@ -495,6 +496,7 @@ function db_install(): void
     db_add_column('employees', 'google_sub', 'VARCHAR(64) NOT NULL DEFAULT ""');
     db_add_column('employees', 'cna_started_at', 'VARCHAR(32) NOT NULL DEFAULT ""');
     db_add_column('employees', 'lemon_certified_at', 'VARCHAR(32) NOT NULL DEFAULT ""');
+    db_add_column('employees', 'last_promoted_at', 'VARCHAR(32) NOT NULL DEFAULT ""');
     db_add_column('psych_patients', 'email', 'VARCHAR(190) NOT NULL DEFAULT ""');
     db_add_column('psych_patients', 'google_sub', 'VARCHAR(64) NOT NULL DEFAULT ""');
     db_add_column('psych_patients', 'first_name', 'VARCHAR(80) NOT NULL DEFAULT ""');
@@ -619,6 +621,7 @@ function db_load_employees(): array
             'google_sub' => (string) ($row['google_sub'] ?? ''),
             'cna_started_at' => (string) ($row['cna_started_at'] ?? ''),
             'lemon_certified_at' => (string) ($row['lemon_certified_at'] ?? ''),
+            'last_promoted_at' => (string) ($row['last_promoted_at'] ?? ''),
             'certs' => [],
         ];
         if (trim((string) ($row['termination_reason'] ?? '')) !== '') {
@@ -651,8 +654,8 @@ function db_save_employees(array $employees): void
         'INSERT INTO employees (
             id, badge, callsign, name, roster_group, title, password_hash, active, is_fto,
             termination_reason, terminated_at, terminated_by, termination_history, email, google_sub,
-            cna_started_at, lemon_certified_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            cna_started_at, lemon_certified_at, last_promoted_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $cert = $pdo->prepare('INSERT INTO employee_certs (employee_id, track) VALUES (?, ?)');
 
@@ -676,6 +679,7 @@ function db_save_employees(array $employees): void
             (string) ($employee['google_sub'] ?? ''),
             (string) ($employee['cna_started_at'] ?? ''),
             (string) ($employee['lemon_certified_at'] ?? ''),
+            (string) ($employee['last_promoted_at'] ?? ''),
         ]);
         foreach ($employee['certs'] ?? [] as $track) {
             $track = trim((string) $track);

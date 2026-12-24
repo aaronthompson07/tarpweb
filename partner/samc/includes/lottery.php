@@ -173,7 +173,7 @@ function add_lottery_entry(array $employee, string $receiptId, string $playerNam
 function draw_lottery(array $actor): array
 {
     if (!employee_is_high_command($actor)) {
-        throw new RuntimeException('Only High Command can run the lottery.');
+        throw new RuntimeException('Only Department Heads can run the lottery.');
     }
 
     lottery_ensure();

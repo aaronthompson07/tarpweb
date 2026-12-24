@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Content-Type: application/json; charset=UTF-8');
         try {
             if (!$canEdit || !$isHighCommand) {
-                throw new RuntimeException('Only High Command can change the SOP book.');
+                throw new RuntimeException('Only Department Heads can change the SOP book.');
             }
             $saved = save_sop_image($_FILES['image'] ?? []);
             audit_log('Uploaded SOP image', 'Uploaded an image for the SOP book.');
@@ -342,6 +342,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             audit_log('Updated roster group', $flash);
             $section = 'roster';
             $rosterAnchor = $group;
+        } elseif ($action === 'edit_last_promotion') {
+            $employeeId = (int) ($_POST['employee_id'] ?? 0);
+            $target = employee_by_id($employeeId);
+            if (!$target) {
+                throw new RuntimeException('Choose a staff member.');
+            }
+            update_roster_last_promotion($employeeId, (string) ($_POST['last_promoted_at'] ?? ''));
+            $updated = employee_by_id($employeeId) ?? $target;
+            $flash = trim((string) ($updated['last_promoted_at'] ?? '')) === ''
+                ? $target['name'] . ' no longer has a last promotion date.'
+                : $target['name'] . ' last promotion is marked ' . format_promotion_date((string) $updated['last_promoted_at']) . '.';
+            audit_log('Updated last promotion', $flash);
+            $section = 'roster';
+            $rosterAnchor = (string) ($updated['group'] ?? '');
         } elseif ($action === 'unlink_gmail') {
             $employeeId = (int) ($_POST['employee_id'] ?? 0);
             $target = employee_by_id($employeeId);
@@ -433,7 +447,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_GET['notes_for'] = (string) $employeeId;
         } elseif ($action === 'save_ai_key' || $action === 'clear_ai_key') {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can change the Gemini API key.');
+                throw new RuntimeException('Only Department Heads can change the Gemini API key.');
             }
             if ($action === 'save_ai_key') {
                 ai_save_key((string) ($_POST['api_key'] ?? ''));
@@ -447,7 +461,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $section = 'ai';
         } elseif ($action === 'add_sop' || $action === 'edit_sop' || $action === 'delete_sop') {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can change the SOP book.');
+                throw new RuntimeException('Only Department Heads can change the SOP book.');
             }
             if ($action === 'add_sop') {
                 $editingSop = add_sop_section($_POST);
@@ -470,7 +484,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $section = 'sops';
         } elseif (in_array($action, ['save_uniform', 'upload_uniform_photos', 'delete_uniform_photo'], true)) {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can change uniforms.');
+                throw new RuntimeException('Only Department Heads can change uniforms.');
             }
             $uniformKind = (string) ($_POST['kind'] ?? '');
             $uniformTarget = (string) ($_POST['target'] ?? '');
@@ -498,7 +512,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_GET['target'] = $uniformTarget;
         } elseif ($action === 'upload_carousel' || $action === 'delete_carousel') {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can change carousel photos.');
+                throw new RuntimeException('Only Department Heads can change carousel photos.');
             }
             if ($action === 'upload_carousel') {
                 $saved = save_carousel_photos($_FILES['photos'] ?? [], (int) $user['id']);
@@ -512,7 +526,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $section = 'carousel';
         } elseif ($action === 'add_meeting_note' || $action === 'edit_meeting_note' || $action === 'delete_meeting_note') {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can change meeting notes.');
+                throw new RuntimeException('Only Department Heads can change meeting notes.');
             }
             if ($action === 'add_meeting_note') {
                 $editingMeeting = save_meeting_note($_POST, $user);
@@ -534,7 +548,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $section = 'meetings';
         } elseif ($action === 'add_notice' || $action === 'delete_notice') {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can change notices.');
+                throw new RuntimeException('Only Department Heads can change notices.');
             }
             if ($action === 'add_notice') {
                 $savedNotice = add_portal_notice($user, (string) ($_POST['body'] ?? ''));
@@ -564,7 +578,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         } elseif ($action === 'add_changelog_entry') {
             if (!$isHighCommand) {
-                throw new RuntimeException('Only High Command can add change log entries.');
+                throw new RuntimeException('Only Department Heads can add change log entries.');
             }
             $created = add_changelog_entry(
                 (string) ($_POST['version'] ?? ''),
@@ -1713,7 +1727,7 @@ render_header('Admin', 'admin', $user, $section);
           <button class="btn btn-primary" type="submit" <?= $lotteryTotals['tickets'] < 1 ? 'disabled' : '' ?>>Run lottery</button>
         </form>
       <?php else: ?>
-        <p class="muted">Medical Board can view the lottery. High Command runs the draw.</p>
+        <p class="muted">Medical Board can view the lottery. Department Heads run the draw.</p>
       <?php endif; ?>
       <section class="panel">
         <h2>Open lottery receipts</h2>
@@ -1834,14 +1848,14 @@ render_header('Admin', 'admin', $user, $section);
           <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
           <input type="hidden" name="action" value="add_notice">
           <h2>Post a notice</h2>
-          <p class="muted">Notices appear in pink at the top of Home until High Command removes them.</p>
+          <p class="muted">Notices appear in pink at the top of Home until Department Heads remove them.</p>
           <label>Notice
             <textarea name="body" required maxlength="500" rows="4" placeholder="Write the notice staff should see on Home."><?= h($noticeDraft) ?></textarea>
           </label>
           <button class="btn btn-primary" type="submit">Post notice</button>
         </form>
       <?php else: ?>
-        <p class="muted">Medical Board can read posted notices. High Command posts and removes them.</p>
+        <p class="muted">Medical Board can read posted notices. Department Heads post and removes them.</p>
       <?php endif; ?>
 
       <div class="meeting-stack">
@@ -1883,8 +1897,8 @@ render_header('Admin', 'admin', $user, $section);
       <?php else: ?>
         <div class="stat-row compact three">
           <div class="stat"><strong><?= (int) $feedbackSummary['count'] ?></strong><span>Surveys received</span></div>
-          <div class="stat"><strong><?= $feedbackSummary['averages']['hc_overall'] !== null ? h(number_format((float) $feedbackSummary['averages']['hc_overall'], 2)) : '—' ?></strong><span>High Command overall</span></div>
-          <div class="stat"><strong><?= $feedbackSummary['averages']['lc_overall'] !== null ? h(number_format((float) $feedbackSummary['averages']['lc_overall'], 2)) : '—' ?></strong><span>Low Command overall</span></div>
+          <div class="stat"><strong><?= $feedbackSummary['averages']['hc_overall'] !== null ? h(number_format((float) $feedbackSummary['averages']['hc_overall'], 2)) : '—' ?></strong><span>Department Heads overall</span></div>
+          <div class="stat"><strong><?= $feedbackSummary['averages']['lc_overall'] !== null ? h(number_format((float) $feedbackSummary['averages']['lc_overall'], 2)) : '—' ?></strong><span>High Command overall</span></div>
         </div>
         <?php foreach ($feedbackRatingGroups as $group): ?>
           <div class="panel">
@@ -1967,7 +1981,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'meetings'): ?>
       <div class="section-head">
         <div>
-          <p class="eyebrow">High Command</p>
+          <p class="eyebrow">Department Heads</p>
           <h2>Meeting notes</h2>
         </div>
         <p><?= count($meetingNotes) ?> posted</p>
@@ -1980,7 +1994,7 @@ render_header('Admin', 'admin', $user, $section);
             <input type="hidden" name="meeting_id" value="<?= h((string) $editingMeeting['id']) ?>">
           <?php endif; ?>
           <h2><?= $editingMeeting ? 'Edit meeting notes' : 'Post meeting notes' ?></h2>
-          <p class="muted">Staff can read these notes on the Meetings page. High Command posts and edits them here.</p>
+          <p class="muted">Staff can read these notes on the Meetings page. Department Heads post and edit them here.</p>
           <label>Meeting month
             <input type="month" name="month_key" required value="<?= h($meetingDraft['month_key']) ?>">
           </label>
@@ -1998,7 +2012,7 @@ render_header('Admin', 'admin', $user, $section);
           </div>
         </form>
       <?php else: ?>
-        <p class="muted">Medical Board can read posted meeting notes. High Command posts and edits them.</p>
+        <p class="muted">Medical Board can read posted meeting notes. Department Heads post and edit them.</p>
       <?php endif; ?>
 
       <div class="meeting-stack">
@@ -2034,7 +2048,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'carousel'): ?>
       <div class="section-head">
         <div>
-          <p class="eyebrow">High Command</p>
+          <p class="eyebrow">Department Heads</p>
           <h2>Dashboard carousel</h2>
         </div>
         <p><?= count($carouselPhotos) ?> photo<?= count($carouselPhotos) === 1 ? '' : 's' ?></p>
@@ -2051,7 +2065,7 @@ render_header('Admin', 'admin', $user, $section);
           <button class="btn btn-primary" type="submit">Upload photos</button>
         </form>
       <?php else: ?>
-        <p class="muted">Medical Board can view carousel photos. High Command uploads and deletes them.</p>
+        <p class="muted">Medical Board can view carousel photos. Department Heads upload and delete them.</p>
       <?php endif; ?>
 
       <div class="carousel-admin-grid">
@@ -2077,7 +2091,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'uniforms'): ?>
       <div class="section-head">
         <div>
-          <p class="eyebrow">High Command</p>
+          <p class="eyebrow">Department Heads</p>
           <h2>Uniforms</h2>
         </div>
         <p><?= h($uniformSet['label']) ?></p>
@@ -2153,7 +2167,7 @@ render_header('Admin', 'admin', $user, $section);
         </form>
       <?php else: ?>
         <?php require dirname(__DIR__) . '/includes/uniform-gender-switch.php'; ?>
-        <p class="muted">Medical Board can view uniforms. High Command edits the photos and clothing options.</p>
+        <p class="muted">Medical Board can view uniforms. Department Heads edit the photos and clothing options.</p>
         <?php $set = $uniformSet; ?>
         <?php require dirname(__DIR__) . '/includes/uniform-card.php'; ?>
       <?php endif; ?>
@@ -2187,7 +2201,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'sops'): ?>
       <div class="section-head">
         <div>
-          <p class="eyebrow">High Command</p>
+          <p class="eyebrow">Department Heads</p>
           <h2>SOP book</h2>
         </div>
         <p><?= count($sops) ?> sections</p>
@@ -2282,7 +2296,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'ai'): ?>
       <div class="section-head">
         <div>
-          <p class="eyebrow">High Command</p>
+          <p class="eyebrow">Department Heads</p>
           <h2>Reports AI</h2>
         </div>
         <p><?= ai_configured() ? 'Gemini ready' : 'Key needed' ?></p>
@@ -2318,7 +2332,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'approvals'): ?>
       <section class="panel" id="pending-claims">
         <h2>Pending roster claims</h2>
-        <p class="muted">High Command has to approve every claim before the Google account is linked.</p>
+        <p class="muted">Department Heads have to approve every claim before the Google account is linked.</p>
         <?php if (!$pendingClaims): ?>
           <p class="empty-note">No claims are waiting for approval.</p>
         <?php else: ?>
@@ -2359,7 +2373,7 @@ render_header('Admin', 'admin', $user, $section);
                           <button class="btn btn-secondary edit-toggle" type="submit">Deny</button>
                         </form>
                       <?php else: ?>
-                        <span class="muted">Waiting for High Command</span>
+                        <span class="muted">Waiting for Department Heads</span>
                       <?php endif; ?>
                     </td>
                   </tr>
@@ -2372,7 +2386,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'loa'): ?>
       <section class="panel" id="pending-loa">
         <h2>Pending LOA requests</h2>
-        <p class="muted">Staff submit a start date, end date, and reason. High Command approves or denies the request. An approved LOA pauses clock in, clock out, punch edits, commissions, voting, and psych for those dates.</p>
+        <p class="muted">Staff submit a start date, end date, and reason. Department Heads approves or denies the request. An approved LOA pauses clock in, clock out, punch edits, commissions, voting, and psych for those dates.</p>
         <?php if (!$pendingLoas): ?>
           <p class="empty-note">No LOA requests are waiting for approval.</p>
         <?php else: ?>
@@ -2413,7 +2427,7 @@ render_header('Admin', 'admin', $user, $section);
                           <button class="btn btn-secondary edit-toggle" type="submit">Deny</button>
                         </form>
                       <?php else: ?>
-                        <span class="muted">Waiting for High Command</span>
+                        <span class="muted">Waiting for Department Heads</span>
                       <?php endif; ?>
                     </td>
                   </tr>
@@ -2493,7 +2507,7 @@ render_header('Admin', 'admin', $user, $section);
             </select>
           </label>
         </div>
-        <p class="muted">Enter a name and group. Leave the callsign blank to give them the next open callsign for that group. New staff stay unclaimed until they sign in with Google and claim this roster person. Adding someone to CNA also opens a Lemon certification request. A CNA who earns Lemon is promoted to Registered Nurse after 14 days. Every claim waits for High Command approval.</p>
+        <p class="muted">Enter a name and group. Leave the callsign blank to give them the next open callsign for that group. New staff stay unclaimed until they sign in with Google and claim this roster person. Adding someone to CNA also opens a Lemon certification request. A CNA who earns Lemon is promoted to Registered Nurse after 14 days. Every claim waits for Department Heads approval.</p>
         <button class="btn btn-primary" type="submit">Add to roster</button>
       </form>
       <?php endif; ?>
@@ -2505,7 +2519,7 @@ render_header('Admin', 'admin', $user, $section);
         </div>
         <p><?= count($employees) ?> people</p>
       </div>
-      <p class="muted"><?= $canEdit ? 'Save a callsign to set it by hand. Moving someone to another group gives them the next open callsign for that group. Removing someone frees their callsign so it can be used again. ER-1 through ER-4 keep the High Command titles for those callsigns.' : 'Medical Board can view the roster, Google links, and termination reasons. Changes stay with High Command.' ?></p>
+      <p class="muted"><?= $canEdit ? 'Save a callsign to set it by hand. Moving someone to another group gives them the next open callsign for that group and marks today as their last promotion. Save a last promotion date to set it by hand. Removing someone frees their callsign so it can be used again. ER-1 through ER-4 are labeled Department Heads, and ER-5 through ER-8 are labeled High Command.' : 'Medical Board can view the roster, Google links, last promotion dates, and termination reasons. Changes stay with Department Heads.' ?></p>
       <div class="chip-row">
         <?php foreach ($groups as $key => $label): ?>
           <a class="chip" href="#admin-roster-<?= h($key) ?>"><?= h($label) ?></a>
@@ -2538,6 +2552,7 @@ render_header('Admin', 'admin', $user, $section);
                       <?php if (roster_group_has_title($key)): ?>
                         <th>Title</th>
                       <?php endif; ?>
+                      <th>Last promotion</th>
                       <th>Remove</th>
                     </tr>
                   </thead>
@@ -2602,6 +2617,19 @@ render_header('Admin', 'admin', $user, $section);
                         <?php if (roster_group_has_title($key)): ?>
                           <td><?= h(employee_roster_title($employee) !== '' ? employee_roster_title($employee) : '—') ?></td>
                         <?php endif; ?>
+                        <td>
+                          <?php if ($canEdit): ?>
+                            <form method="post" class="inline-edit promotion-edit">
+                              <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
+                              <input type="hidden" name="action" value="edit_last_promotion">
+                              <input type="hidden" name="employee_id" value="<?= h($employee['id']) ?>">
+                              <input type="date" name="last_promoted_at" value="<?= h((string) ($employee['last_promoted_at'] ?? '')) ?>" max="<?= h((new DateTimeImmutable('now'))->format('Y-m-d')) ?>" aria-label="Last promotion for <?= h($employee['name']) ?>">
+                              <button class="btn btn-secondary edit-toggle" type="submit">Save</button>
+                            </form>
+                          <?php else: ?>
+                            <?= h(format_promotion_date((string) ($employee['last_promoted_at'] ?? ''))) ?>
+                          <?php endif; ?>
+                        </td>
                         <td>
                           <?php if (!$canEdit): ?>
                             <span class="muted">View only</span>
@@ -2759,7 +2787,7 @@ render_header('Admin', 'admin', $user, $section);
         </div>
         <p>Current version v<?= h(portal_version()) ?></p>
       </div>
-      <p class="muted">Staff can read this history from Change log. High Command can add a new version when the next update goes out.</p>
+      <p class="muted">Staff can read this history from Change log. Department Heads can add a new version when the next update goes out.</p>
       <?php if ($canEdit && $isHighCommand): ?>
         <form class="panel form" method="post">
           <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">

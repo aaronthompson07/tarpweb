@@ -29,7 +29,7 @@ declare(strict_types=1);
 
     <h2>Accounts and Google sign-in</h2>
     <p>Staff and patients sign in with a Google account. You are responsible for the Google account you use and for activity that happens while you are signed in.</p>
-    <p>A staff Google account may view the roster and SOPs before it is linked to a roster person. After a roster person is claimed, that callsign stays linked to the Google account until High Command unlinks it.</p>
+    <p>A staff Google account may view the roster and SOPs before it is linked to a roster person. After a roster person is claimed, that callsign stays linked to the Google account until Department Heads unlinks it.</p>
     <p>A patient Google account is used to create and access a roleplay psych profile. The same Google account may be used for both staff and patient access.</p>
 
     <h2>Acceptable use</h2>
@@ -42,7 +42,7 @@ declare(strict_types=1);
     </ul>
 
     <h2>Staff responsibilities</h2>
-    <p>Staff must keep timeclock punches, training records, reports, and patient information accurate. Punch edits require a reason. Psych staff may view and update charts for patients they are authorized to treat. High Command may add, edit, or remove roster, SOP, certification, and calendar records.</p>
+    <p>Staff must keep timeclock punches, training records, reports, and patient information accurate. Punch edits require a reason. Psych staff may view and update charts for patients they are authorized to treat. Department Heads may add, edit, or remove roster, SOP, certification, and calendar records.</p>
 
     <h2>Patient responsibilities</h2>
     <p>Patients may create a roleplay psych profile, choose a provider, send notes, and request appointments. Patient information on this site is roleplay information. Do not submit real-world emergency or crisis information and expect a real emergency response. If you need real help, contact local emergency services.</p>
@@ -63,7 +63,7 @@ declare(strict_types=1);
     <p>If these terms change, the updated version will be posted on this page with a new date. Continued use of the portal after a change means you accept the updated terms.</p>
 
     <h2>Contact</h2>
-    <p>Questions about these terms can be sent to SAMC High Command through the internal portal.</p>
+    <p>Questions about these terms can be sent to SAMC Department Heads through the internal portal.</p>
 
     <p class="legal-links">
       <a href="privacy.php">Privacy Policy</a>

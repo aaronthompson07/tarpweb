@@ -52,8 +52,8 @@ function store_update(string $file, callable $mutator): array
 function roster_groups(): array
 {
     return [
-        'high_command' => 'High Command',
-        'attending_mds' => 'Attending MD',
+        'high_command' => 'Department Heads',
+        'attending_mds' => 'High Command',
         'fellow_mds' => 'Fellow MD',
         'resident_mds' => 'Resident MD',
         'physician_assistants' => 'Physician Assistant',
@@ -81,26 +81,30 @@ function roster_callsign_ranges(): array
 
 function roster_group_has_title(string $group): bool
 {
-    return $group === 'high_command';
+    return $group === 'high_command' || $group === 'attending_mds';
 }
 
 function high_command_title_for_callsign(string $callsign): string
 {
-    return match (normalize_roster_callsign($callsign)) {
-        'ER-1' => 'Chief Medical Officer',
-        'ER-2' => 'Chief Executive Officer',
-        'ER-3' => 'Chief Administrative Officer',
-        'ER-4' => 'Chief Clinical Officer',
-        default => '',
-    };
+    $callsign = normalize_roster_callsign($callsign);
+    if (preg_match('/^HC-\d+$/', $callsign) || in_array($callsign, ['ER-1', 'ER-2', 'ER-3', 'ER-4'], true)) {
+        return 'Department Heads';
+    }
+    if (in_array($callsign, ['ER-5', 'ER-6', 'ER-7', 'ER-8'], true)) {
+        return 'High Command';
+    }
+    return '';
 }
 
 function roster_title_for_assignment(string $group, string $callsign): string
 {
-    if (!roster_group_has_title($group)) {
-        return '';
+    if ($group === 'high_command') {
+        return 'Department Heads';
     }
-    return high_command_title_for_callsign($callsign);
+    if ($group === 'attending_mds') {
+        return 'High Command';
+    }
+    return '';
 }
 
 function employee_roster_title(array $employee): string
@@ -307,7 +311,7 @@ function migrate_roster_assignments(array $employees): array
 
 function store_boot_key(): string
 {
-    return 'portal_boot_uniform_mf';
+    return 'portal_boot_rank_labels';
 }
 
 function store_ensure(): void
@@ -447,8 +451,8 @@ function store_ensure(): void
                         if ($item === 'Use badge and callsign on every note') {
                             $item = 'Use your callsign on every note';
                         }
-                        if ($item === 'ER-5 through ER-8 hold Low Command') {
-                            $item = 'ER-5 through ER-8 are Attending MD';
+                        if ($item === 'ER-5 through ER-8 hold Low Command' || $item === 'ER-5 through ER-8 are Attending MD') {
+                            $item = 'ER-5 through ER-8 are High Command';
                         }
                         if ($item === 'Low Command runs the current watch') {
                             $item = 'High Command runs the current watch';
@@ -467,20 +471,40 @@ function store_ensure(): void
                 }
                 if (isset($sop['body']) && is_array($sop['body'])) {
                     foreach ($sop['body'] as &$paragraph) {
-                        if ($paragraph === 'High Command is ER-1 through ER-4. Low Command is ER-5 through ER-8. Spec Ops reports to High Command unless attached to an ER team.') {
-                            $paragraph = 'High Command is ER-1 through ER-4. Attending MD is ER-5 through ER-8. Fellow MD is ER-9 through ER-26. Resident MD is ER-27 through ER-40. Physician Assistant is ER-41 through ER-59. Registered Nurse is ER-60 through ER-99. CNA is ER-120 through ER-149. Volunteer is ER-150 through ER-165. Spec Ops reports to High Command unless attached to an ER team.';
+                        if ($paragraph === 'COMMAND / DEPARTMENT HEADS / HIGH COMMAND: For purposes of this SOP, SAMC Department Heads and Command Staff are the Chief Medical Officer (CMO), Chief Executive Officer (CEO), Chief Administrative Officer (CAO), and Chief Clinical Officer (CCO). Unless a section specifically states otherwise, the term High Command has the same meaning.') {
+                            $paragraph = 'COMMAND / DEPARTMENT HEADS / HIGH COMMAND: For purposes of this SOP, SAMC Department Heads are the Chief Medical Officer (CMO), Chief Executive Officer (CEO), Chief Administrative Officer (CAO), and Chief Clinical Officer (CCO), ER-1 through ER-4. High Command is ER-5 through ER-8.';
                         }
-                        if ($paragraph === 'The ER board assigns bays to High Command ER-1 through ER-4 and Low Command ER-5 through ER-8. The charge lead owns triage flow.') {
-                            $paragraph = 'The ER board assigns bays to High Command ER-1 through ER-4 and Attending MD ER-5 through ER-8. The charge lead owns triage flow.';
+                        if (
+                            $paragraph === 'High Command is ER-1 through ER-4. Low Command is ER-5 through ER-8. Spec Ops reports to High Command unless attached to an ER team.'
+                            || $paragraph === 'High Command is ER-1 through ER-4. Attending MD is ER-5 through ER-8. Fellow MD is ER-9 through ER-26. Resident MD is ER-27 through ER-40. Physician Assistant is ER-41 through ER-59. Registered Nurse is ER-60 through ER-99. CNA is ER-120 through ER-149. Volunteer is ER-150 through ER-165. Spec Ops reports to High Command unless attached to an ER team.'
+                        ) {
+                            $paragraph = 'Department Heads are ER-1 through ER-4. High Command is ER-5 through ER-8. Fellow MD is ER-9 through ER-26. Resident MD is ER-27 through ER-40. Physician Assistant is ER-41 through ER-59. Registered Nurse is ER-60 through ER-99. CNA is ER-120 through ER-149. Volunteer is ER-150 through ER-165. Spec Ops reports to Department Heads unless attached to an ER team.';
+                        }
+                        if (
+                            $paragraph === 'The ER board assigns bays to High Command ER-1 through ER-4 and Low Command ER-5 through ER-8. The charge lead owns triage flow.'
+                            || $paragraph === 'The ER board assigns bays to High Command ER-1 through ER-4 and Attending MD ER-5 through ER-8. The charge lead owns triage flow.'
+                        ) {
+                            $paragraph = 'The ER board assigns bays to Department Heads ER-1 through ER-4 and High Command ER-5 through ER-8. The charge lead owns triage flow.';
                         }
                         if ($paragraph === 'If a procedure is missing, notify Low Command and continue with the safest approved action.') {
                             $paragraph = 'If a procedure is missing, notify High Command and continue with the safest approved action.';
                         }
                         if ($paragraph === 'On-duty authority runs from High Command to Low Command, then to the treating clinician.') {
-                            $paragraph = 'On-duty authority runs from High Command to the treating clinician.';
+                            $paragraph = 'On-duty authority runs from Department Heads to High Command, then to the treating clinician.';
                         }
                     }
                     unset($paragraph);
+                }
+                if (isset($sop['blocks']) && is_array($sop['blocks'])) {
+                    foreach ($sop['blocks'] as &$block) {
+                        if (!is_array($block) || !isset($block['text']) || !is_string($block['text'])) {
+                            continue;
+                        }
+                        if ($block['text'] === 'COMMAND / DEPARTMENT HEADS / HIGH COMMAND: For purposes of this SOP, SAMC Department Heads and Command Staff are the Chief Medical Officer (CMO), Chief Executive Officer (CEO), Chief Administrative Officer (CAO), and Chief Clinical Officer (CCO). Unless a section specifically states otherwise, the term High Command has the same meaning.') {
+                            $block['text'] = 'COMMAND / DEPARTMENT HEADS / HIGH COMMAND: For purposes of this SOP, SAMC Department Heads are the Chief Medical Officer (CMO), Chief Executive Officer (CEO), Chief Administrative Officer (CAO), and Chief Clinical Officer (CCO), ER-1 through ER-4. High Command is ER-5 through ER-8.';
+                        }
+                    }
+                    unset($block);
                 }
             }
             unset($sop);
@@ -491,7 +515,7 @@ function store_ensure(): void
             foreach ($events as &$event) {
                 $details = (string) ($event['details'] ?? '');
                 if ($details === 'Confirm holiday watch coverage with High and Low Command.') {
-                    $event['details'] = 'Confirm holiday watch coverage with High Command.';
+                    $event['details'] = 'Confirm holiday watch coverage with Department Heads.';
                 }
                 if ($details === 'Low Command night watch assignments.') {
                     $event['details'] = 'Night watch assignments.';
@@ -514,14 +538,14 @@ function seed_employees(): array
     $rows = [
         ['HC-1', 'Avery Cole', 'high_command', ''],
         ['HC-2', 'Morgan Hale', 'high_command', ''],
-        ['ER-1', 'Riley Quinn', 'high_command', 'Chief Medical Officer'],
-        ['ER-2', 'Casey Nguyen', 'high_command', 'Chief Executive Officer'],
-        ['ER-3', 'Jordan Blake', 'high_command', 'Chief Administrative Officer'],
-        ['ER-4', 'Samira Patel', 'high_command', 'Chief Clinical Officer'],
-        ['ER-5', 'Drew Ellis', 'attending_mds', ''],
-        ['ER-6', 'Harper Singh', 'attending_mds', ''],
-        ['ER-7', 'Logan Price', 'attending_mds', ''],
-        ['ER-8', 'Quinn Adler', 'attending_mds', ''],
+        ['ER-1', 'Riley Quinn', 'high_command', 'Department Heads'],
+        ['ER-2', 'Casey Nguyen', 'high_command', 'Department Heads'],
+        ['ER-3', 'Jordan Blake', 'high_command', 'Department Heads'],
+        ['ER-4', 'Samira Patel', 'high_command', 'Department Heads'],
+        ['ER-5', 'Drew Ellis', 'attending_mds', 'High Command'],
+        ['ER-6', 'Harper Singh', 'attending_mds', 'High Command'],
+        ['ER-7', 'Logan Price', 'attending_mds', 'High Command'],
+        ['ER-8', 'Quinn Adler', 'attending_mds', 'High Command'],
         ['ER-122', 'Reese Dalton', 'cna_cadet', ''],
         ['ER-123', 'Cameron West', 'cna_cadet', ''],
         ['ER-9', 'Taylor Brooks', 'fellow_mds', 'Fellow MD'],
@@ -871,7 +895,7 @@ function claim_roster_employee(int $employeeId, array $identity): array
                     || normalize_gmail((string) $approval['email']) !== $email
                     || trim((string) $approval['google_sub']) !== $sub
                 ) {
-                    throw new RuntimeException('High Command has to approve this claim first.');
+                    throw new RuntimeException('Department Heads have to approve this claim first.');
                 }
             }
             $pending = roster_claim_request_for_employee($employeeId);
@@ -1001,6 +1025,7 @@ function add_roster_employee(array $fields): array
             'google_sub' => '',
             'cna_started_at' => $group === 'cna_cadet' ? (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s') : '',
             'lemon_certified_at' => '',
+            'last_promoted_at' => '',
         ];
         $employees[] = $created;
         return $employees;
@@ -1015,7 +1040,7 @@ function add_roster_employee(array $fields): array
 
 function update_roster_title(int $employeeId, string $title): void
 {
-    throw new RuntimeException('High Command titles are set by callsign and cannot be edited.');
+    throw new RuntimeException('Roster titles are set by callsign and cannot be edited.');
 }
 
 function update_roster_callsign(int $employeeId, string $callsign): void
@@ -1058,6 +1083,56 @@ function update_roster_callsign(int $employeeId, string $callsign): void
     }
 }
 
+function normalize_promotion_date(string $value): string
+{
+    $value = trim($value);
+    if ($value === '') {
+        return '';
+    }
+    $parsed = DateTimeImmutable::createFromFormat('Y-m-d', $value);
+    if (!$parsed || $parsed->format('Y-m-d') !== $value) {
+        throw new RuntimeException('Enter the last promotion date.');
+    }
+    if ($value > (new DateTimeImmutable('now'))->format('Y-m-d')) {
+        throw new RuntimeException('The last promotion date cannot be in the future.');
+    }
+    return $value;
+}
+
+function format_promotion_date(?string $value): string
+{
+    $value = trim((string) $value);
+    if ($value === '') {
+        return '—';
+    }
+    $parsed = DateTimeImmutable::createFromFormat('Y-m-d', substr($value, 0, 10));
+    if (!$parsed) {
+        return $value;
+    }
+    return $parsed->format('M j, Y');
+}
+
+function update_roster_last_promotion(int $employeeId, string $date): void
+{
+    $date = normalize_promotion_date($date);
+    $found = false;
+    store_update('employees.json', static function (array $employees) use ($employeeId, $date, &$found): array {
+        foreach ($employees as &$employee) {
+            if ((int) $employee['id'] !== $employeeId) {
+                continue;
+            }
+            $employee['last_promoted_at'] = $date;
+            $found = true;
+        }
+        unset($employee);
+        return $employees;
+    });
+
+    if (!$found) {
+        throw new RuntimeException('That staff member could not be found.');
+    }
+}
+
 function update_roster_group(int $employeeId, string $group): void
 {
     $groups = roster_groups();
@@ -1086,6 +1161,7 @@ function update_roster_group(int $employeeId, string $group): void
             if ($group === 'cna_cadet') {
                 $employee['cna_started_at'] = (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s');
             }
+            $employee['last_promoted_at'] = (new DateTimeImmutable('now'))->format('Y-m-d');
             $found = true;
         }
         unset($employee);
@@ -1353,7 +1429,7 @@ function add_staff_note(int $employeeId, array $author, string $body, int $point
     $stmt->execute([
         $employeeId,
         (int) ($author['id'] ?? 0),
-        trim((string) ($author['name'] ?? 'High Command')),
+        trim((string) ($author['name'] ?? 'Department Heads')),
         employee_identifier($author),
         $points,
         $body,
@@ -2201,7 +2277,7 @@ function portal_notices_all(): array
             'body' => (string) $row['body'],
             'created_at' => (string) $row['created_at'],
             'created_by' => !empty($row['created_by']) ? (int) $row['created_by'] : 0,
-            'author_name' => $author ? (string) $author['name'] : 'High Command',
+            'author_name' => $author ? (string) $author['name'] : 'Department Heads',
         ];
     }
     return $notices;
@@ -2210,7 +2286,7 @@ function portal_notices_all(): array
 function add_portal_notice(array $actor, string $body): array
 {
     if (!employee_is_high_command($actor)) {
-        throw new RuntimeException('Only High Command can post a notice.');
+        throw new RuntimeException('Only Department Heads can post a notice.');
     }
     $body = trim($body);
     if ($body === '') {
@@ -2235,7 +2311,7 @@ function add_portal_notice(array $actor, string $body): array
 function delete_portal_notice(array $actor, int $noticeId): void
 {
     if (!employee_is_high_command($actor)) {
-        throw new RuntimeException('Only High Command can remove a notice.');
+        throw new RuntimeException('Only Department Heads can remove a notice.');
     }
     db_install();
     $stmt = db()->prepare('DELETE FROM portal_notices WHERE id = ?');
@@ -3146,7 +3222,7 @@ function seed_calendar(): array
         [
             'id' => 'cal_seed_1',
             'type' => 'meeting',
-            'title' => 'High Command briefing',
+            'title' => 'Department Heads briefing',
             'date' => '2026-12-19',
             'start' => '07:30',
             'end' => '08:00',
@@ -3175,7 +3251,7 @@ function seed_calendar(): array
             'start' => '15:00',
             'end' => '15:30',
             'location' => 'ER board',
-            'details' => 'Confirm holiday watch coverage with High Command.',
+            'details' => 'Confirm holiday watch coverage with Department Heads.',
             'created_by' => 3,
             'created_at' => '2026-12-18T16:20:00',
         ],
@@ -4622,7 +4698,7 @@ function close_open_punch_for_loa(int $employeeId): void
 function review_loa_request(array $reviewer, int $requestId, string $decision): array
 {
     if (!employee_is_high_command($reviewer)) {
-        throw new RuntimeException('Only High Command can approve or deny an LOA.');
+        throw new RuntimeException('Only Department Heads can approve or deny an LOA.');
     }
     $request = loa_request_by_id($requestId);
     if ($request === null) {
@@ -4632,7 +4708,7 @@ function review_loa_request(array $reviewer, int $requestId, string $decision): 
         throw new RuntimeException('That LOA request has already been reviewed.');
     }
     if ((int) $request['employee_id'] === (int) $reviewer['id']) {
-        throw new RuntimeException('A different High Command member must review your own LOA.');
+        throw new RuntimeException('A different Department Head must review your own LOA.');
     }
     if (!in_array($decision, ['approved', 'denied'], true)) {
         throw new RuntimeException('Choose approve or deny.');
@@ -4659,7 +4735,7 @@ function review_loa_request(array $reviewer, int $requestId, string $decision): 
 function end_loa_request(array $reviewer, int $requestId): array
 {
     if (!employee_is_high_command($reviewer)) {
-        throw new RuntimeException('Only High Command can end an LOA.');
+        throw new RuntimeException('Only Department Heads can end an LOA.');
     }
     $request = loa_request_by_id($requestId);
     if ($request === null) {

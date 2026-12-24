@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (claim_needs_high_command_approval($employee)) {
             request_roster_claim($employeeId, $identity);
             audit_log('Requested roster claim', 'Requested to claim ' . audit_staff_label($employee) . '.');
-            $_SESSION['claim_flash'] = employee_identifier($employee) . ' needs High Command approval. Your request is waiting.';
+            $_SESSION['claim_flash'] = employee_identifier($employee) . ' needs Department Heads approval. Your request is waiting.';
             header('Location: claim.php');
             exit;
         }
@@ -82,7 +82,7 @@ render_header('Claim roster', 'claim', $user);
   <div class="wrap">
     <p class="eyebrow">Staff portal</p>
     <h1>Claim your roster spot</h1>
-    <p class="lead">You are signed in as <?= h($identity['email']) ?>. Choose the unclaimed roster person that belongs to you. High Command has to approve every claim before that Google account is linked. If no High Command account is linked yet, the first High Command claim can go through so approvals can start. Staff Roster and SOPs stay open to view while you wait.</p>
+    <p class="lead">You are signed in as <?= h($identity['email']) ?>. Choose the unclaimed roster person that belongs to you. Department Heads have to approve every claim before that Google account is linked. If no Department Head account is linked yet, the first Department Head claim can go through so approvals can start. Staff Roster and SOPs stay open to view while you wait.</p>
   </div>
 </section>
 
@@ -94,7 +94,7 @@ render_header('Claim roster', 'claim', $user);
     <?php if ($pending && $pendingEmployee): ?>
       <div class="panel">
         <h2>Waiting for approval</h2>
-        <p>You asked to claim <?= h($pendingEmployee['name']) ?> · <?= h(employee_identifier($pendingEmployee)) ?>. High Command has to approve this claim before that callsign is linked to this Google account.</p>
+        <p>You asked to claim <?= h($pendingEmployee['name']) ?> · <?= h(employee_identifier($pendingEmployee)) ?>. Department Heads have to approve this claim before that callsign is linked to this Google account.</p>
         <form method="post">
           <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
           <input type="hidden" name="action" value="cancel_claim">
@@ -103,7 +103,7 @@ render_header('Claim roster', 'claim', $user);
       </div>
     <?php elseif (!$unclaimed): ?>
       <div class="panel">
-        <p>There are no unclaimed roster spots right now. Ask High Command to add you to the roster, then come back and claim that person.</p>
+        <p>There are no unclaimed roster spots right now. Ask Department Heads to add you to the roster, then come back and claim that person.</p>
       </div>
     <?php else: ?>
       <div class="claim-stack">
@@ -132,7 +132,7 @@ render_header('Claim roster', 'claim', $user);
                     <span><?= h($title) ?></span>
                   <?php endif; ?>
                   <?php if ($needsApproval): ?>
-                    <span class="muted">High Command approval required</span>
+                    <span class="muted">Department Heads approval required</span>
                     <button class="btn btn-primary" type="submit">Request this person</button>
                   <?php else: ?>
                     <button class="btn btn-primary" type="submit">Claim this person</button>

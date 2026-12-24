@@ -41,7 +41,7 @@ $googleReady = google_configured();
       <img class="login-logo" src="assets/logo@2x.png" alt="SAMC Central Hospital logo">
       <p class="eyebrow">San Andreas Medical Center</p>
       <h1>Staff portal</h1>
-      <p class="lead">Sign in with your Google account. High Command has to approve every roster claim. Staff Roster and SOPs are open to view without signing in.</p>
+      <p class="lead">Sign in with your Google account. Department Heads have to approve every roster claim. Staff Roster and SOPs are open to view without signing in.</p>
       <p><a href="roster.php">View staff roster</a> · <a href="sops.php">View SOPs</a></p>
       <?php if ($googleReady): ?>
         <a class="btn btn-primary google-btn" href="oauth.php?role=staff">Sign in with Google</a>

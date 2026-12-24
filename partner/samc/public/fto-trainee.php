@@ -97,14 +97,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             audit_log('FTO sign-off', 'Signed off ' . (string) ($checklist[$item] ?? $item) . ' for ' . audit_staff_label($traineeLog) . '.');
         } elseif ($action === 'add_note') {
             if (!employee_can_write_fto_notes($user, $application)) {
-                throw new RuntimeException('Only an FTO or High Command can add a training note.');
+                throw new RuntimeException('Only an FTO or Department Heads can add a training note.');
             }
             add_fto_note($applicationId, $user, (string) ($_POST['body'] ?? ''));
             $flash = 'Training note saved. The checklist was not signed off.';
             audit_log('Added FTO note', 'Added a training note for ' . audit_staff_label($traineeLog) . '.');
         } elseif ($action === 'delete_note') {
             if (!employee_can_write_fto_notes($user, $application)) {
-                throw new RuntimeException('Only an FTO or High Command can delete a training note.');
+                throw new RuntimeException('Only an FTO or Department Heads can delete a training note.');
             }
             delete_fto_note($applicationId, (string) ($_POST['note_id'] ?? ''));
             $flash = 'Training note deleted.';
