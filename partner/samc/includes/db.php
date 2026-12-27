@@ -16,10 +16,10 @@ function db_install(): void
     }
 
     // After the portal has finished setup, skip the schema checks on later requests.
-    // Rename portal_boot_last_promoted if a later change needs db_install to run again.
+    // Rename portal_boot_psych_reference if a later change needs db_install to run again.
     try {
         $stmt = db()->prepare('SELECT value FROM store_meta WHERE name = ?');
-        $stmt->execute(['portal_boot_last_promoted']);
+        $stmt->execute(['portal_boot_psych_reference']);
         if ((string) $stmt->fetchColumn() === '1') {
             $installed = true;
             return;
@@ -175,9 +175,15 @@ function db_install(): void
         'CREATE TABLE IF NOT EXISTS psych_conditions (
             id VARCHAR(40) NOT NULL PRIMARY KEY,
             patient_id INT UNSIGNED NOT NULL,
-            name VARCHAR(80) NOT NULL,
+            name VARCHAR(160) NOT NULL,
             noted_by INT UNSIGNED NOT NULL,
             noted_at VARCHAR(32) NOT NULL,
+            diagnosis_id VARCHAR(40) NOT NULL DEFAULT "",
+            code VARCHAR(40) NOT NULL DEFAULT "",
+            category VARCHAR(80) NOT NULL DEFAULT "",
+            severity VARCHAR(40) NOT NULL DEFAULT "",
+            status VARCHAR(40) NOT NULL DEFAULT "active",
+            details TEXT NULL,
             INDEX (patient_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
     );
@@ -262,6 +268,36 @@ function db_install(): void
             uploaded_by INT UNSIGNED NOT NULL DEFAULT 0,
             created_at VARCHAR(32) NOT NULL,
             UNIQUE KEY filename (filename)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS psych_sops (
+            id VARCHAR(120) NOT NULL PRIMARY KEY,
+            sort_order INT NOT NULL,
+            chapter VARCHAR(190) NOT NULL DEFAULT "",
+            title VARCHAR(255) NOT NULL,
+            blocks_json LONGTEXT NOT NULL
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS psych_diagnoses (
+            id VARCHAR(40) NOT NULL PRIMARY KEY,
+            sort_order INT NOT NULL,
+            code VARCHAR(40) NOT NULL DEFAULT "",
+            name VARCHAR(160) NOT NULL,
+            category VARCHAR(80) NOT NULL DEFAULT "",
+            description TEXT NOT NULL,
+            symptoms TEXT NOT NULL,
+            criteria TEXT NOT NULL,
+            severity_guide TEXT NOT NULL,
+            treatment TEXT NOT NULL,
+            medications TEXT NOT NULL,
+            care_notes TEXT NOT NULL,
+            active TINYINT(1) NOT NULL DEFAULT 1,
+            updated_at VARCHAR(32) NOT NULL DEFAULT "",
+            updated_by INT UNSIGNED NOT NULL DEFAULT 0,
+            INDEX (category),
+            INDEX (active)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
     );
     $pdo->exec(
@@ -509,6 +545,13 @@ function db_install(): void
     db_add_column('commission_submissions', 'paid_at', 'VARCHAR(32) NULL');
     db_add_column('commission_submissions', 'paid_by', 'INT UNSIGNED NULL');
     db_add_column('psych_notes', 'seen_by_provider', 'TINYINT(1) NOT NULL DEFAULT 0');
+    db_add_column('psych_conditions', 'diagnosis_id', 'VARCHAR(40) NOT NULL DEFAULT ""');
+    db_add_column('psych_conditions', 'code', 'VARCHAR(40) NOT NULL DEFAULT ""');
+    db_add_column('psych_conditions', 'category', 'VARCHAR(80) NOT NULL DEFAULT ""');
+    db_add_column('psych_conditions', 'severity', 'VARCHAR(40) NOT NULL DEFAULT ""');
+    db_add_column('psych_conditions', 'status', 'VARCHAR(40) NOT NULL DEFAULT "active"');
+    db_add_column('psych_conditions', 'details', 'TEXT NULL');
+    db()->exec('ALTER TABLE psych_conditions MODIFY name VARCHAR(160) NOT NULL');
     db_add_column('fto_applications', 'trainer_id', 'INT UNSIGNED NULL');
     db_add_column('fto_applications', 'claimed_at', 'VARCHAR(32) NULL');
     db_add_column('uniform_photos', 'gender', 'VARCHAR(16) NOT NULL DEFAULT "male"');
@@ -517,7 +560,7 @@ function db_install(): void
 
 function db_add_column(string $table, string $column, string $definition): void
 {
-    $allowed = ['employees', 'psych_patients', 'bonus_scales', 'commission_submissions', 'psych_notes', 'fto_applications', 'uniform_photos'];
+    $allowed = ['employees', 'psych_patients', 'bonus_scales', 'commission_submissions', 'psych_notes', 'psych_conditions', 'fto_applications', 'uniform_photos'];
     if (!in_array($table, $allowed, true) || !preg_match('/^[a-z_]+$/', $column)) {
         throw new RuntimeException('Unknown schema change.');
     }
@@ -583,6 +626,8 @@ function db_load_collection(string $file): array
         'calendar.json' => db_load_calendar(),
         'ai.json' => db_load_ai(),
         'psych.json' => db_load_psych(),
+        'psych-sops.json' => db_load_psych_sops(),
+        'psych-diagnoses.json' => db_load_psych_diagnoses(),
         default => throw new RuntimeException('Unknown data collection: ' . $file),
     };
 }
@@ -598,6 +643,8 @@ function db_save_collection(string $file, array $data): void
         'calendar.json' => db_save_calendar($data),
         'ai.json' => db_save_ai($data),
         'psych.json' => db_save_psych($data),
+        'psych-sops.json' => db_save_psych_sops($data),
+        'psych-diagnoses.json' => db_save_psych_diagnoses($data),
         default => throw new RuntimeException('Unknown data collection: ' . $file),
     };
 }
@@ -1014,6 +1061,12 @@ function db_load_psych(): array
             'name' => (string) $row['name'],
             'noted_by' => (int) $row['noted_by'],
             'noted_at' => (string) $row['noted_at'],
+            'diagnosis_id' => (string) ($row['diagnosis_id'] ?? ''),
+            'code' => (string) ($row['code'] ?? ''),
+            'category' => (string) ($row['category'] ?? ''),
+            'severity' => (string) ($row['severity'] ?? ''),
+            'status' => (string) ($row['status'] ?? 'active'),
+            'details' => (string) ($row['details'] ?? ''),
         ];
     }
 
@@ -1069,7 +1122,7 @@ function db_save_psych(array $data): void
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $conditionInsert = $pdo->prepare(
-        'INSERT INTO psych_conditions (id, patient_id, name, noted_by, noted_at) VALUES (?, ?, ?, ?, ?)'
+        'INSERT INTO psych_conditions (id, patient_id, name, noted_by, noted_at, diagnosis_id, code, category, severity, status, details) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     foreach ($data['patients'] ?? [] as $patient) {
         $id = (int) ($patient['id'] ?? 0);
@@ -1096,6 +1149,12 @@ function db_save_psych(array $data): void
                 (string) ($condition['name'] ?? ''),
                 (int) ($condition['noted_by'] ?? 0),
                 (string) ($condition['noted_at'] ?? ''),
+                (string) ($condition['diagnosis_id'] ?? ''),
+                (string) ($condition['code'] ?? ''),
+                (string) ($condition['category'] ?? ''),
+                (string) ($condition['severity'] ?? ''),
+                (string) (($condition['status'] ?? '') !== '' ? $condition['status'] : 'active'),
+                (string) ($condition['details'] ?? ''),
             ]);
         }
     }
@@ -1138,6 +1197,93 @@ function db_save_psych(array $data): void
             (string) ($appointment['status'] ?? ''),
             (string) ($appointment['requested_by'] ?? ''),
             (string) ($appointment['created_at'] ?? ''),
+        ]);
+    }
+}
+
+function db_load_psych_sops(): array
+{
+    $sops = [];
+    foreach (db()->query('SELECT * FROM psych_sops ORDER BY sort_order ASC, id ASC') as $row) {
+        $blocks = json_decode((string) $row['blocks_json'], true);
+        $sops[] = [
+            'id' => (string) $row['id'],
+            'chapter' => (string) $row['chapter'],
+            'title' => (string) $row['title'],
+            'blocks' => is_array($blocks) ? $blocks : [],
+        ];
+    }
+    return $sops;
+}
+
+function db_save_psych_sops(array $sops): void
+{
+    $pdo = db();
+    $pdo->exec('DELETE FROM psych_sops');
+    $insert = $pdo->prepare('INSERT INTO psych_sops (id, sort_order, chapter, title, blocks_json) VALUES (?, ?, ?, ?, ?)');
+    foreach (array_values($sops) as $index => $sop) {
+        $blocks = $sop['blocks'] ?? [];
+        $insert->execute([
+            (string) ($sop['id'] ?? ''),
+            $index,
+            (string) ($sop['chapter'] ?? ''),
+            (string) ($sop['title'] ?? ''),
+            json_encode(is_array($blocks) ? $blocks : [], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+        ]);
+    }
+}
+
+function db_load_psych_diagnoses(): array
+{
+    $diagnoses = [];
+    foreach (db()->query('SELECT * FROM psych_diagnoses ORDER BY sort_order ASC, name ASC, id ASC') as $row) {
+        $diagnoses[] = [
+            'id' => (string) $row['id'],
+            'code' => (string) $row['code'],
+            'name' => (string) $row['name'],
+            'category' => (string) $row['category'],
+            'description' => (string) $row['description'],
+            'symptoms' => (string) $row['symptoms'],
+            'criteria' => (string) $row['criteria'],
+            'severity_guide' => (string) $row['severity_guide'],
+            'treatment' => (string) $row['treatment'],
+            'medications' => (string) $row['medications'],
+            'care_notes' => (string) $row['care_notes'],
+            'active' => (int) $row['active'] === 1,
+            'updated_at' => (string) $row['updated_at'],
+            'updated_by' => (int) $row['updated_by'],
+        ];
+    }
+    return $diagnoses;
+}
+
+function db_save_psych_diagnoses(array $diagnoses): void
+{
+    $pdo = db();
+    $pdo->exec('DELETE FROM psych_diagnoses');
+    $insert = $pdo->prepare(
+        'INSERT INTO psych_diagnoses (
+            id, sort_order, code, name, category, description, symptoms, criteria,
+            severity_guide, treatment, medications, care_notes, active, updated_at, updated_by
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    );
+    foreach (array_values($diagnoses) as $index => $diagnosis) {
+        $insert->execute([
+            (string) ($diagnosis['id'] ?? ''),
+            $index,
+            (string) ($diagnosis['code'] ?? ''),
+            (string) ($diagnosis['name'] ?? ''),
+            (string) ($diagnosis['category'] ?? ''),
+            (string) ($diagnosis['description'] ?? ''),
+            (string) ($diagnosis['symptoms'] ?? ''),
+            (string) ($diagnosis['criteria'] ?? ''),
+            (string) ($diagnosis['severity_guide'] ?? ''),
+            (string) ($diagnosis['treatment'] ?? ''),
+            (string) ($diagnosis['medications'] ?? ''),
+            (string) ($diagnosis['care_notes'] ?? ''),
+            !empty($diagnosis['active']) ? 1 : 0,
+            (string) ($diagnosis['updated_at'] ?? ''),
+            (int) ($diagnosis['updated_by'] ?? 0),
         ]);
     }
 }

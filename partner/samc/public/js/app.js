@@ -456,7 +456,7 @@ function initSopEditor() {
     payload.append("action", "upload_sop_image");
     payload.append("image", file);
     try {
-      const response = await fetch("admin.php?section=sops", {
+      const response = await fetch(sopEditor.dataset.sopUploadUrl || "admin.php?section=sops", {
         method: "POST",
         body: payload,
         credentials: "same-origin",

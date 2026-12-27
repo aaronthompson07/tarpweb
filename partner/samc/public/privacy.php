@@ -42,7 +42,7 @@ declare(strict_types=1);
     <ul>
       <li>Sign you in and keep your session active</li>
       <li>Link a Google account to a staff roster person or patient profile</li>
-      <li>Operate roster, SOP, timeclock, training, calendar, reports, and psych features</li>
+      <li>Operate roster, SOP, timeclock, training, calendar, reports, and psych features, including psych SOPs and the diagnosis list</li>
       <li>Show staff the information needed to run the department</li>
       <li>Protect the portal against unauthorized access</li>
     </ul>

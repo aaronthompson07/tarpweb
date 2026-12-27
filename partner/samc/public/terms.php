@@ -42,7 +42,7 @@ declare(strict_types=1);
     </ul>
 
     <h2>Staff responsibilities</h2>
-    <p>Staff must keep timeclock punches, training records, reports, and patient information accurate. Punch edits require a reason. Psych staff may view and update charts for patients they are authorized to treat. Department Heads may add, edit, or remove roster, SOP, certification, and calendar records.</p>
+    <p>Staff must keep timeclock punches, training records, reports, and patient information accurate. Punch edits require a reason. Psych staff may view and update charts for patients they are authorized to treat, and may edit the psych SOP book and diagnosis list. Department Heads may add, edit, or remove roster, SOP, certification, and calendar records.</p>
 
     <h2>Patient responsibilities</h2>
     <p>Patients may create a roleplay psych profile, choose a provider, send notes, and request appointments. Patient information on this site is roleplay information. Do not submit real-world emergency or crisis information and expect a real emergency response. If you need real help, contact local emergency services.</p>

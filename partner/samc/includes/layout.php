@@ -152,6 +152,10 @@ function render_header(string $title, string $active, array $user, string $admin
           <?php if (employee_can_view_psych($user)): ?>
             <a href="psych.php" <?= $active === 'psych' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('Psych', $unreadPsychCount)) ?></a>
           <?php endif; ?>
+          <?php if (employee_can_view_psych_reference($user)): ?>
+            <a href="psych-sops.php" <?= $active === 'psych-sops' ? 'aria-current="page"' : '' ?>>Psych SOPs</a>
+            <a href="psych-diagnoses.php" <?= $active === 'psych-diagnoses' ? 'aria-current="page"' : '' ?>>Diagnoses</a>
+          <?php endif; ?>
           <?php if (employee_can_view_admin($user)): ?>
             <a href="admin.php" <?= $active === 'admin' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('Admin', $unpaidBonusCount + $unpaidCommissionCount + $pendingLoaCount)) ?></a>
           <?php endif; ?>

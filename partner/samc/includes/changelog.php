@@ -66,6 +66,7 @@ function changelog_history(): array
         ['1.0.59', '2026-12-23', 'Department Head titles', 'Kept the Department Heads roster section for ER-1 through ER-4 and restored Chief Medical Officer, Chief Executive Officer, Chief Administrative Officer, and Chief Clinical Officer as those callsign titles.'],
         ['1.0.60', '2026-12-23', 'Timeclock overlap', 'Blocked clock-ins, missed punches, and punch edits that overlap another timeclock entry for the same person.'],
         ['1.0.61', '2026-12-24', 'Bonus breakdown', 'Made each name on Monthly bonuses open a full breakdown of the hours, PT, Employee of the Month, and punch details behind that bonus.'],
+        ['1.0.62', '2026-12-26', 'Psych SOPs and diagnoses', 'Added a psych SOP book and a diagnosis list that psych providers can edit, including symptoms, criteria, treatment, medications, and care notes.'],
     ];
 }
 

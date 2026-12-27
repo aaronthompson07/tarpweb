@@ -57,9 +57,11 @@ render_header('Psych', 'psych', $user);
   <div class="wrap">
     <p class="eyebrow">Psychiatric care</p>
     <h1><?= $boardView ? 'Psych charts' : 'Your psych patients' ?></h1>
-    <p class="lead"><?= $onLoa ? 'Psych work is paused while your approved LOA is active. You can still open charts and the psych calendar.' : ($viewOnly ? 'Medical Board can open every psych chart, note, condition, and appointment. Nothing on these pages can be changed from a Medical Board account.' : 'Open a chart to write notes, record conditions, and manage appointments. Use the psych calendar to see when those appointments fall. All times are Eastern.') ?></p>
+    <p class="lead"><?= $onLoa ? 'Psych work is paused while your approved LOA is active. You can still open charts, the psych calendar, psych SOPs, and the diagnosis list.' : ($viewOnly ? 'Medical Board can open every psych chart, note, diagnosis, and appointment. Nothing on these pages can be changed from a Medical Board account.' : 'Open a chart to write notes, record diagnoses, and manage appointments. Use the psych calendar, psych SOPs, and the diagnosis list as you work. All times are Eastern.') ?></p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="psych-calendar.php">Open psych calendar</a>
+      <a class="btn btn-secondary" href="psych-sops.php">Psych SOPs</a>
+      <a class="btn btn-secondary" href="psych-diagnoses.php">Diagnosis list</a>
     </div>
   </div>
 </section>
@@ -89,7 +91,7 @@ render_header('Psych', 'psych', $user);
                   <strong><?= h($patient['name']) ?></strong>
                   <span class="duty-pill on"><?= h($patient['username']) ?></span>
                 </div>
-                <p><?= count($patient['conditions'] ?? []) ?> conditions on file</p>
+                <p><?= count($patient['conditions'] ?? []) ?> diagnoses on file</p>
                 <?php $unreadNotes = count(psych_unread_patient_notes_for_patient((int) $patient['id'])); ?>
                 <?php if ($unreadNotes > 0): ?>
                   <p class="pay-status unpaid"><?= h(nav_item_label('Unread patient notes', $unreadNotes)) ?></p>

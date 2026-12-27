@@ -312,10 +312,12 @@ if ($isPatient) {
               <h2>Psych</h2>
               <ul>
                 <li>Psych providers see assigned patients and can claim an unassigned chart.</li>
-                <li>Open a chart to add conditions, write notes, share or hide provider notes, and schedule appointments.</li>
+                <li>Open a chart to add a diagnosis from the department list, write notes, share or hide provider notes, and schedule appointments.</li>
                 <li>Patient notes start as unread. Mark one note or all patient notes as seen. The Psych menu number is the unread count.</li>
                 <li>Use the psych calendar to see requested and scheduled appointments. All appointment times are Eastern.</li>
-                <li>Psych work is paused while an approved LOA is active. Charts and the calendar stay viewable.</li>
+                <li>Psych SOPs hold the department procedures. Diagnoses lists each psych diagnosis type with symptoms, criteria, severity, treatment, medications, and care notes.</li>
+                <li>Psych providers can edit the psych SOP book and the diagnosis list. Department Heads can edit those pages too. Medical Board can view them.</li>
+                <li>Psych work is paused while an approved LOA is active. Charts, the calendar, psych SOPs, and the diagnosis list stay viewable.</li>
                 <?php if ($isMedicalBoard): ?>
                   <li>Medical Board can open every psych chart. Those pages are view-only.</li>
                 <?php endif; ?>

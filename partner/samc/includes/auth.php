@@ -154,6 +154,16 @@ function require_psych_staff(): array
     return $user;
 }
 
+function require_psych_reference(): array
+{
+    $user = require_login();
+    if (!employee_can_view_psych_reference($user)) {
+        header('Location: dashboard.php');
+        exit;
+    }
+    return $user;
+}
+
 function require_command(): array
 {
     $user = require_login();

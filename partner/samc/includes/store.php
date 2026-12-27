@@ -307,7 +307,7 @@ function migrate_roster_assignments(array $employees): array
 
 function store_boot_key(): string
 {
-    return 'portal_boot_rank_titles';
+    return 'portal_boot_psych_reference';
 }
 
 function store_ensure(): void
@@ -335,6 +335,7 @@ function store_ensure(): void
     }
 
     db_install();
+    psych_reference_ensure();
     if (db_imported(store_boot_key())) {
         changelog_seed();
         if (cna_lemon_dates_need_sync()) {
@@ -1513,10 +1514,10 @@ function sop_media_path(string $file): ?string
     return is_file($path) ? $path : null;
 }
 
-function sop_media_url(string $file): string
+function sop_media_url(string $file, string $endpoint = 'sop-media.php'): string
 {
     $file = sop_media_filename($file);
-    return $file === '' ? '' : 'sop-media.php?f=' . rawurlencode($file);
+    return $file === '' ? '' : $endpoint . '?f=' . rawurlencode($file);
 }
 
 function sop_normalize_list_items(array $items): array
@@ -1787,7 +1788,7 @@ function sop_page_url(int $page, string $query = ''): string
     return 'sops.php?' . http_build_query($params);
 }
 
-function sop_render_blocks(array $blocks, string $query = ''): void
+function sop_render_blocks(array $blocks, string $query = '', string $mediaEndpoint = 'sop-media.php'): void
 {
     foreach ($blocks as $block) {
         $type = (string) ($block['type'] ?? '');
@@ -1832,7 +1833,7 @@ function sop_render_blocks(array $blocks, string $query = ''): void
         }
         if ($type === 'image') {
             $file = (string) ($block['file'] ?? '');
-            $url = sop_media_url($file);
+            $url = sop_media_url($file, $mediaEndpoint);
             if ($url === '') {
                 continue;
             }
@@ -1848,7 +1849,7 @@ function sop_render_blocks(array $blocks, string $query = ''): void
     }
 }
 
-function sop_render_editor_blocks(array $blocks): void
+function sop_render_editor_blocks(array $blocks, string $mediaEndpoint = 'sop-media.php'): void
 {
     foreach ($blocks as $block) {
         $type = (string) ($block['type'] ?? '');
@@ -1893,7 +1894,7 @@ function sop_render_editor_blocks(array $blocks): void
         }
         if ($type === 'image') {
             $file = (string) ($block['file'] ?? '');
-            $url = sop_media_url($file);
+            $url = sop_media_url($file, $mediaEndpoint);
             if ($url === '') {
                 continue;
             }

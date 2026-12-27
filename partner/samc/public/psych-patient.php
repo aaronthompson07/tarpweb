@@ -34,13 +34,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $flash = 'Patient added to your list.';
             audit_log('Claimed psych patient', 'Claimed a psych patient chart.');
         } elseif ($action === 'add_condition') {
-            add_psych_condition($patientId, (string) ($_POST['condition'] ?? ''), (int) $user['id']);
-            $flash = 'Condition added.';
-            audit_log('Added psych condition', 'Added a condition on a psych chart.');
+            add_psych_condition($patientId, $_POST, (int) $user['id']);
+            $flash = 'Diagnosis added to the chart.';
+            audit_log('Added psych diagnosis', 'Added a diagnosis on a psych chart.');
         } elseif ($action === 'remove_condition') {
             remove_psych_condition($patientId, (string) ($_POST['condition_id'] ?? ''));
-            $flash = 'Condition removed.';
-            audit_log('Removed psych condition', 'Removed a condition from a psych chart.');
+            $flash = 'Diagnosis removed from the chart.';
+            audit_log('Removed psych diagnosis', 'Removed a diagnosis from a psych chart.');
         } elseif ($action === 'add_note') {
             $visibleToPatient = !empty($_POST['visible_to_patient']);
             add_psych_note($patientId, (int) $user['id'], 'staff', (int) $user['id'], (string) ($_POST['note'] ?? ''), $visibleToPatient);
@@ -103,10 +103,11 @@ render_header('Psych chart', 'psych', $user);
   <div class="wrap">
     <p class="eyebrow">Patient chart</p>
     <h1><?= h($patient['name']) ?></h1>
-    <p class="lead">Login <?= h($patient['username']) ?>. <?= $onLoa ? 'Psych work is paused while your approved LOA is active.' : ($viewOnly ? 'Medical Board can view this chart. Notes, conditions, and appointments cannot be changed here.' : 'Write notes, record conditions, and keep appointments on this chart.') ?></p>
+    <p class="lead">Login <?= h($patient['username']) ?>. <?= $onLoa ? 'Psych work is paused while your approved LOA is active.' : ($viewOnly ? 'Medical Board can view this chart. Notes, diagnoses, and appointments cannot be changed here.' : 'Write notes, record diagnoses from the department list, and keep appointments on this chart.') ?></p>
     <div class="hero-actions">
       <a class="btn btn-secondary" href="psych.php">Back to patients</a>
       <a class="btn btn-secondary" href="psych-calendar.php">Psych calendar</a>
+      <a class="btn btn-secondary" href="psych-diagnoses.php">Diagnosis list</a>
     </div>
   </div>
 </section>
@@ -130,14 +131,35 @@ render_header('Psych chart', 'psych', $user);
     <?php else: ?>
       <div class="psych-chart">
         <div class="panel">
-          <h2>Conditions</h2>
+          <h2>Diagnoses</h2>
           <?php if (empty($patient['conditions'])): ?>
-            <p class="empty-note">No conditions recorded yet.</p>
+            <p class="empty-note">No diagnoses recorded yet.</p>
           <?php else: ?>
             <div class="psych-condition-list">
               <?php foreach ($patient['conditions'] as $condition): ?>
-                <div class="psych-condition">
-                  <strong><?= h($condition['name'] ?? '') ?></strong>
+                <?php
+                  $catalog = psych_diagnosis_by_id((string) ($condition['diagnosis_id'] ?? ''));
+                  $severity = (string) ($condition['severity'] ?? '');
+                  $status = (string) ($condition['status'] ?? '');
+                  $code = (string) (($condition['code'] ?? '') !== '' ? $condition['code'] : ($catalog['code'] ?? ''));
+                  $category = (string) (($condition['category'] ?? '') !== '' ? $condition['category'] : ($catalog['category'] ?? ''));
+                ?>
+                <div class="psych-condition psych-condition-detail">
+                  <div>
+                    <strong><?= h($condition['name'] ?? '') ?></strong>
+                    <p class="muted">
+                      <?= $code !== '' ? h($code) . ' · ' : '' ?>
+                      <?= $category !== '' ? h(psych_diagnosis_category_label($category)) . ' · ' : '' ?>
+                      <?= h(psych_condition_severity_label($severity)) ?>
+                      · <?= h(psych_condition_status_label($status !== '' ? $status : 'active')) ?>
+                    </p>
+                    <?php if (!empty($condition['details'])): ?>
+                      <p><?= nl2br(h((string) $condition['details'])) ?></p>
+                    <?php endif; ?>
+                    <?php if ($catalog): ?>
+                      <p><a href="psych-diagnoses.php?id=<?= h((string) $catalog['id']) ?>">Open diagnosis reference</a></p>
+                    <?php endif; ?>
+                  </div>
                   <?php if (!$viewOnly): ?>
                     <form method="post">
                       <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
@@ -151,13 +173,40 @@ render_header('Psych chart', 'psych', $user);
             </div>
           <?php endif; ?>
           <?php if (!$viewOnly): ?>
+          <?php $activeDiagnoses = psych_diagnoses_all(true); ?>
           <form class="form psych-inline-form" method="post">
             <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
             <input type="hidden" name="action" value="add_condition">
-            <label>Add a condition
-              <input type="text" name="condition" required maxlength="80" placeholder="Anxiety, PTSD, insomnia">
+            <label>Diagnosis
+              <select name="diagnosis_id" required>
+                <option value="">Choose a diagnosis</option>
+                <?php foreach ($activeDiagnoses as $diagnosis): ?>
+                  <option value="<?= h((string) ($diagnosis['id'] ?? '')) ?>">
+                    <?= h((string) ($diagnosis['name'] ?? '')) ?><?= !empty($diagnosis['code']) ? ' · ' . h((string) $diagnosis['code']) : '' ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
             </label>
-            <button class="btn btn-primary" type="submit">Save condition</button>
+            <div class="form-row">
+              <label>Severity
+                <select name="severity" required>
+                  <?php foreach (psych_condition_severities() as $key => $label): ?>
+                    <option value="<?= h($key) ?>" <?= $key === 'unspecified' ? 'selected' : '' ?>><?= h($label) ?></option>
+                  <?php endforeach; ?>
+                </select>
+              </label>
+              <label>Status
+                <select name="status" required>
+                  <?php foreach (psych_condition_statuses() as $key => $label): ?>
+                    <option value="<?= h($key) ?>" <?= $key === 'active' ? 'selected' : '' ?>><?= h($label) ?></option>
+                  <?php endforeach; ?>
+                </select>
+              </label>
+            </div>
+            <label>Chart notes
+              <textarea name="details" maxlength="2000" placeholder="Optional notes for this diagnosis"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Save diagnosis</button>
           </form>
           <?php endif; ?>
         </div>

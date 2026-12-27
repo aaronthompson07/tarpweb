@@ -436,6 +436,20 @@ textarea { min-height: 110px; resize: vertical; }
   border-radius: 14px;
   background: rgba(0, 24, 72, 0.45);
 }
+.psych-condition-detail { align-items: flex-start; }
+.psych-condition-detail p { margin: 6px 0 0; }
+.psych-diagnosis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.psych-diagnosis-fields {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+}
+.psych-diagnosis-fields h3 { margin: 0 0 6px; font-size: 1rem; }
+.psych-diagnosis-fields p { margin: 0; }
 .psych-note {
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -1801,7 +1815,8 @@ body:has(.home-wrap) .site-footer .wrap {
   .legal-links,
   .psych-layout,
   .psych-chart,
-  .psych-patient-grid {
+  .psych-patient-grid,
+  .psych-diagnosis-grid {
     grid-template-columns: 1fr;
   }
   .cert-board-row { grid-template-columns: 1fr; }
