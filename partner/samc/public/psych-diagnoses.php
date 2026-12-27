@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
-$user = require_psych_reference();
+$user = require_psych_staff();
 $canEdit = employee_can_edit_psych_reference($user);
 $flash = '';
 $error = '';

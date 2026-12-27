@@ -119,6 +119,9 @@ function render_header(string $title, string $active, array $user, string $admin
           <a href="dashboard.php" <?= $active === 'dashboard' ? 'aria-current="page"' : '' ?>>Home</a>
           <a href="roster.php" <?= $active === 'roster' ? 'aria-current="page"' : '' ?>>Staff Roster</a>
           <a href="sops.php" <?= $active === 'sops' ? 'aria-current="page"' : '' ?>>SOPs</a>
+          <?php if (employee_is_surgeon($user)): ?>
+            <a href="surgeon-sops.php" <?= $active === 'surgeon-sops' ? 'aria-current="page"' : '' ?>>Surgeon SOPs</a>
+          <?php endif; ?>
           <a href="timeclock.php" <?= $active === 'timeclock' ? 'aria-current="page"' : '' ?>>Timeclock</a>
           <a href="loa.php" <?= $active === 'loa' ? 'aria-current="page"' : '' ?>>LOA</a>
           <a href="calendar.php" <?= $active === 'calendar' ? 'aria-current="page"' : '' ?>>Calendar</a>
@@ -144,7 +147,7 @@ function render_header(string $title, string $active, array $user, string $admin
           <a href="feedback.php" <?= $active === 'feedback' ? 'aria-current="page"' : '' ?>>Feedback</a>
           <a href="ideas.php" <?= $active === 'ideas' ? 'aria-current="page"' : '' ?>>Ideas</a>
           <a href="uniform.php" <?= $active === 'uniform' ? 'aria-current="page"' : '' ?>>Uniform</a>
-          <?php if (employee_can_view_psych_reference($user)): ?>
+          <?php if (employee_is_psych_provider($user)): ?>
             <a href="psych.php" <?= $active === 'psych' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('Psych', $unreadPsychCount)) ?></a>
           <?php endif; ?>
           <?php if (employee_can_view_admin($user)): ?>

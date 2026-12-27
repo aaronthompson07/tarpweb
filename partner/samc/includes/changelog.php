@@ -68,6 +68,7 @@ function changelog_history(): array
         ['1.0.61', '2026-12-24', 'Bonus breakdown', 'Made each name on Monthly bonuses open a full breakdown of the hours, PT, Employee of the Month, and punch details behind that bonus.'],
         ['1.0.62', '2026-12-26', 'Psych SOPs and diagnoses', 'Added a psych SOP book and a diagnosis list that psych providers can edit, including symptoms, criteria, treatment, medications, and care notes.'],
         ['1.0.63', '2026-12-27', 'Menu, FTO, and surgeon SOPs', 'Moved Help to the footer, hid Change log from the menu, limited FTO to certified FTOs, added diagnosis delete, and added a surgeon SOP book.'],
+        ['1.0.64', '2026-12-27', 'Psych cert and surgeon menu', 'Hid Psych unless the staff member holds the Psych certification, and put Surgeon SOPs on the menu for surgeons.'],
     ];
 }
 

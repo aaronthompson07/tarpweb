@@ -117,7 +117,7 @@ if ($error !== '' && in_array((string) ($_POST['action'] ?? ''), ['add_sop', 'ed
 }
 $sopPageNumber = $editingSop ? (int) array_search($editingSop['id'], array_column($sops, 'id'), true) + 1 : count($sops) + 1;
 
-render_header('Surgeon SOPs', 'sops', $user);
+render_header('Surgeon SOPs', 'surgeon-sops', $user);
 ?>
 <section class="page-hero">
   <div class="wrap">
@@ -125,7 +125,7 @@ render_header('Surgeon SOPs', 'sops', $user);
     <h1>Surgeon SOPs</h1>
     <p class="lead"><?= $canEdit ? 'Read the surgeon book, or edit a section. Surgeons keep these procedures current.' : 'Read the surgeon procedures. Use the contents list to jump to a chapter.' ?></p>
     <div class="hero-actions">
-      <a class="btn btn-secondary" href="sops.php">Back to hospital SOPs</a>
+      <a class="btn btn-secondary" href="dashboard.php">Back to home</a>
       <?php if ($canEdit && !$editing): ?>
         <a class="btn btn-primary" href="surgeon-sops.php?edit=1">Edit surgeon SOPs</a>
       <?php elseif ($editing): ?>

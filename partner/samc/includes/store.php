@@ -2521,7 +2521,7 @@ function employee_can_view_admin(array $employee): bool
 
 function employee_can_view_psych(array $employee): bool
 {
-    return employee_is_psych_provider($employee) || employee_is_medical_board($employee);
+    return employee_is_psych_provider($employee);
 }
 
 function employee_is_fto(array $employee): bool

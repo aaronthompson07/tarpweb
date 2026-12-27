@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
-require_psych_reference();
+require_psych_staff();
 
 $file = sop_media_filename((string) ($_GET['f'] ?? ''));
 $path = $file !== '' ? sop_media_path($file) : null;

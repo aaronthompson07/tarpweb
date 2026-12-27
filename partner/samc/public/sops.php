@@ -40,11 +40,6 @@ render_header('SOPs', 'sops', $user);
     <p class="eyebrow">Operations book</p>
     <h1>Standard operating procedures</h1>
     <p class="lead">Search the book, or flip through it with the contents, page controls, or arrow keys.</p>
-    <?php if (empty($user['guest']) && empty($user['unclaimed']) && employee_is_surgeon($user)): ?>
-      <div class="hero-actions">
-        <a class="btn btn-secondary" href="surgeon-sops.php">Surgeon SOPs</a>
-      </div>
-    <?php endif; ?>
     <?php if ($total > 0): ?>
       <form class="search-bar book-search" method="get" action="sops.php">
         <label class="sr-only" for="sop-search">Search SOPs</label>

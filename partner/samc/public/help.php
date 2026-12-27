@@ -17,8 +17,8 @@ $unclaimed = $staff && !empty($staff['unclaimed']);
 $isHighCommand = $staff && employee_is_high_command($staff);
 $isMedicalBoard = $staff && employee_is_medical_board($staff);
 $canFto = $staff && employee_is_fto($staff);
-$canPsych = $staff && employee_can_view_psych_reference($staff);
-$canPsychCharts = $staff && employee_can_view_psych($staff);
+$canPsych = $staff && employee_is_psych_provider($staff);
+$canSurgeon = $staff && employee_is_surgeon($staff);
 $canAdmin = $staff && employee_can_view_admin($staff);
 $canVote = $staff && employee_can_vote_eom($staff);
 
@@ -151,7 +151,9 @@ if ($isPatient) {
             <ul>
               <li>Open the SOP book to read hospital procedures. Use the contents list to jump to a chapter.</li>
               <li>Department Heads edit the SOP book from Admin.</li>
-              <li>Surgeons can open Surgeon SOPs from the hospital SOP book. Only surgeons can see and edit that book.</li>
+              <?php if ($canSurgeon): ?>
+              <li>Surgeon SOPs is in the left menu. Only surgeons can see and edit that book.</li>
+              <?php endif; ?>
             </ul>
           </article>
 
@@ -310,17 +312,15 @@ if ($isPatient) {
             <article class="panel" id="psych">
               <h2>Psych</h2>
               <ul>
-                <?php if ($canPsychCharts): ?>
                 <li>Psych providers see assigned patients and can claim an unassigned chart.</li>
                 <li>Open a chart to add a diagnosis from the department list, write notes, share or hide provider notes, and schedule appointments.</li>
                 <li>Patient notes start as unread. Mark one note or all patient notes as seen. The Psych menu number is the unread count.</li>
                 <li>Use the psych calendar to see requested and scheduled appointments. All appointment times are Eastern.</li>
-                <?php endif; ?>
                 <li>Open Psych SOPs and Diagnoses from the Psych page.</li>
-                <li>Diagnoses lists each psych diagnosis type with symptoms, criteria, severity, treatment, medications, and care notes. Psych providers can add, edit, remove, or delete a diagnosis. Department Heads can edit that list too. Medical Board can view it.</li>
+                <li>Diagnoses lists each psych diagnosis type with symptoms, criteria, severity, treatment, medications, and care notes. Psych providers can add, edit, remove, or delete a diagnosis.</li>
                 <li>Psych work is paused while an approved LOA is active. Charts, the calendar, psych SOPs, and the diagnosis list stay viewable.</li>
                 <?php if ($isMedicalBoard): ?>
-                  <li>Medical Board can open every psych chart. Those pages are view-only.</li>
+                  <li>Medical Board can open every psych chart when that account also holds the Psych certification. Those pages are view-only.</li>
                 <?php endif; ?>
               </ul>
             </article>

@@ -716,15 +716,12 @@ function format_psych_datetime(?string $value): string
 
 function employee_can_view_psych_reference(array $employee): bool
 {
-    return employee_can_view_psych($employee) || employee_is_high_command($employee);
+    return employee_is_psych_provider($employee);
 }
 
 function employee_can_edit_psych_reference(array $employee): bool
 {
-    if (!employee_can_edit_portal($employee) || employee_on_loa($employee)) {
-        return false;
-    }
-    return employee_is_psych_provider($employee) || employee_is_high_command($employee);
+    return employee_is_psych_provider($employee) && employee_can_edit_portal($employee) && !employee_on_loa($employee);
 }
 
 function psych_reference_ensure(): void
@@ -738,6 +735,36 @@ function psych_reference_ensure(): void
         $existing = store_read('psych-diagnoses.json');
         store_write('psych-diagnoses.json', $existing !== [] ? $existing : seed_psych_diagnoses());
         db_mark_imported('psych_diagnoses');
+    }
+    psych_sops_sync_access_copy();
+}
+
+function psych_sops_sync_access_copy(): void
+{
+    $changed = false;
+    $sops = store_read('psych-sops.json');
+    foreach ($sops as &$sop) {
+        foreach ($sop['blocks'] ?? [] as &$block) {
+            if (($block['type'] ?? '') !== 'ul' || !isset($block['items']) || !is_array($block['items'])) {
+                continue;
+            }
+            foreach ($block['items'] as &$item) {
+                $text = (string) ($item['text'] ?? '');
+                if ($text === 'Medical Board may open every psych chart and the psych reference pages. Those pages stay view-only for Medical Board.') {
+                    $item['text'] = 'Psych charts, psych SOPs, and the diagnosis list stay with staff who hold the Psych certification.';
+                    $changed = true;
+                } elseif ($text === 'Department Heads may review and edit the psych SOP book and the diagnosis list.') {
+                    $item['text'] = 'Psych providers keep the psych SOP book and the diagnosis list current.';
+                    $changed = true;
+                }
+            }
+            unset($item);
+        }
+        unset($block);
+    }
+    unset($sop);
+    if ($changed) {
+        store_write('psych-sops.json', $sops);
     }
 }
 
@@ -1077,8 +1104,8 @@ function seed_psych_sops(): array
                 ['type' => 'p', 'text' => 'The psych department evaluates, treats, and follows patients who need psychiatric care. Psych providers keep a chart, record diagnoses from the department list, write notes, and schedule appointments.'],
                 ['type' => 'ul', 'items' => [
                     ['text' => 'Only staff with the Psych certification may take patients, write chart notes, record diagnoses, or change appointments.', 'level' => 0],
-                    ['text' => 'Medical Board may open every psych chart and the psych reference pages. Those pages stay view-only for Medical Board.', 'level' => 0],
-                    ['text' => 'Department Heads may review and edit the psych SOP book and the diagnosis list.', 'level' => 0],
+                    ['text' => 'Psych charts, psych SOPs, and the diagnosis list stay with staff who hold the Psych certification.', 'level' => 0],
+                    ['text' => 'Psych providers keep the psych SOP book and the diagnosis list current.', 'level' => 0],
                     ['text' => 'Psych work pauses while an approved LOA is active. Charts, SOPs, and the diagnosis list stay viewable.', 'level' => 0],
                 ]],
             ],
