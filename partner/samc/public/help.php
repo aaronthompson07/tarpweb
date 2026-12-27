@@ -16,8 +16,9 @@ $staff = $user ?? ($identity ? unclaimed_staff_user($identity) : null);
 $unclaimed = $staff && !empty($staff['unclaimed']);
 $isHighCommand = $staff && employee_is_high_command($staff);
 $isMedicalBoard = $staff && employee_is_medical_board($staff);
-$canFto = $staff && employee_can_view_fto_signoff($staff);
-$canPsych = $staff && employee_can_view_psych($staff);
+$canFto = $staff && employee_is_fto($staff);
+$canPsych = $staff && employee_can_view_psych_reference($staff);
+$canPsychCharts = $staff && employee_can_view_psych($staff);
 $canAdmin = $staff && employee_can_view_admin($staff);
 $canVote = $staff && employee_can_vote_eom($staff);
 
@@ -116,7 +117,7 @@ if ($isPatient) {
             <ul>
               <li>Pick your name from the unclaimed roster and request that person.</li>
               <li>Wait for Department Heads to approve the claim. You can cancel a pending claim from the same page.</li>
-              <li>Until the claim is finished you can still open Staff Roster, SOPs, Change log, and Help.</li>
+              <li>Until the claim is finished you can still open Staff Roster and SOPs. Change log and Help are in the footer.</li>
             </ul>
           </article>
         <?php else: ?>
@@ -150,6 +151,7 @@ if ($isPatient) {
             <ul>
               <li>Open the SOP book to read hospital procedures. Use the contents list to jump to a chapter.</li>
               <li>Department Heads edit the SOP book from Admin.</li>
+              <li>Surgeons can open Surgeon SOPs from the hospital SOP book. Only surgeons can see and edit that book.</li>
             </ul>
           </article>
 
@@ -221,13 +223,10 @@ if ($isPatient) {
               <h2>FTO</h2>
               <ul>
                 <li>FTO lists submitted certification requests and their progress. The menu number is the count of open requests.</li>
-                <li>A current FTO can claim an open record so everyone can see who is training that person. The claiming FTO or Department Heads can release the claim.</li>
+                <li>A current FTO can claim an open record so everyone can see who is training that person. The claiming FTO can release the claim.</li>
                 <li>Open a trainee to review the checklist. Current FTOs can sign off demonstrated items. You cannot sign off your own request.</li>
-                <li>FTOs and Department Heads can add training notes without signing off a checklist item. Those notes stay on the request.</li>
-                <li>FTOs and Department Heads can remove a submission from the FTO board or checklist. Confirm the removal first. Removing a completed request also removes that certification.</li>
-                <?php if ($isMedicalBoard): ?>
-                  <li>Medical Board can review requests and checklists. Sign-offs stay with current FTOs.</li>
-                <?php endif; ?>
+                <li>FTOs can add training notes without signing off a checklist item. Those notes stay on the request.</li>
+                <li>FTOs can remove a submission from the FTO board or checklist. Confirm the removal first. Removing a completed request also removes that certification.</li>
               </ul>
             </article>
           <?php endif; ?>
@@ -311,12 +310,14 @@ if ($isPatient) {
             <article class="panel" id="psych">
               <h2>Psych</h2>
               <ul>
+                <?php if ($canPsychCharts): ?>
                 <li>Psych providers see assigned patients and can claim an unassigned chart.</li>
                 <li>Open a chart to add a diagnosis from the department list, write notes, share or hide provider notes, and schedule appointments.</li>
                 <li>Patient notes start as unread. Mark one note or all patient notes as seen. The Psych menu number is the unread count.</li>
                 <li>Use the psych calendar to see requested and scheduled appointments. All appointment times are Eastern.</li>
-                <li>Psych SOPs hold the department procedures. Diagnoses lists each psych diagnosis type with symptoms, criteria, severity, treatment, medications, and care notes.</li>
-                <li>Psych providers can edit the psych SOP book and the diagnosis list. Department Heads can edit those pages too. Medical Board can view them.</li>
+                <?php endif; ?>
+                <li>Open Psych SOPs and Diagnoses from the Psych page.</li>
+                <li>Diagnoses lists each psych diagnosis type with symptoms, criteria, severity, treatment, medications, and care notes. Psych providers can add, edit, remove, or delete a diagnosis. Department Heads can edit that list too. Medical Board can view it.</li>
                 <li>Psych work is paused while an approved LOA is active. Charts, the calendar, psych SOPs, and the diagnosis list stay viewable.</li>
                 <?php if ($isMedicalBoard): ?>
                   <li>Medical Board can open every psych chart. Those pages are view-only.</li>
@@ -359,7 +360,7 @@ if ($isPatient) {
       <article class="panel" id="help-more">
         <h2>Change log and version</h2>
         <ul>
-          <li>The footer version opens the Change log. That page lists every portal update and the version it shipped in.</li>
+          <li>Help and the Change log are in the footer. The footer version opens the Change log. That page lists every portal update and the version it shipped in.</li>
           <li>If something on this Help page does not match the screen, check the Change log for a newer update.</li>
         </ul>
       </article>

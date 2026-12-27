@@ -307,7 +307,7 @@ function migrate_roster_assignments(array $employees): array
 
 function store_boot_key(): string
 {
-    return 'portal_boot_psych_reference';
+    return 'portal_boot_surgeon_sops';
 }
 
 function store_ensure(): void
@@ -336,6 +336,7 @@ function store_ensure(): void
 
     db_install();
     psych_reference_ensure();
+    surgeon_sops_ensure();
     if (db_imported(store_boot_key())) {
         changelog_seed();
         if (cna_lemon_dates_need_sync()) {
@@ -2525,12 +2526,12 @@ function employee_can_view_psych(array $employee): bool
 
 function employee_is_fto(array $employee): bool
 {
-    return !empty($employee['is_fto']);
+    return !empty($employee['active']) && employee_has_certification($employee, 'fto');
 }
 
 function employee_can_view_fto_signoff(array $employee): bool
 {
-    return employee_is_fto($employee) || employee_is_medical_board($employee) || employee_is_high_command($employee);
+    return employee_is_fto($employee);
 }
 
 function fto_applications(): array

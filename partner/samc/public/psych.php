@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
-$user = require_psych_staff();
+$user = require_psych_reference();
 $flash = '';
 $error = '';
 
@@ -11,6 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
 
     try {
+        if (!employee_can_view_psych($user)) {
+            throw new RuntimeException('Psych charts stay with psych providers and Medical Board.');
+        }
         reject_view_only_write($user);
         reject_active_loa($user);
         if ($action === 'claim_patient') {
@@ -35,11 +38,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $onLoa = employee_on_loa($user);
+$canCharts = employee_can_view_psych($user);
 $boardView = employee_is_medical_board($user);
-$viewOnly = $boardView || $onLoa;
-$myPatients = $boardView ? psych_patients() : psych_patients_for_provider((int) $user['id']);
-$unassigned = psych_unassigned_patients();
-$upcomingSource = $boardView ? psych_all_appointments() : psych_appointments_for_provider((int) $user['id']);
+$viewOnly = $boardView || $onLoa || !$canCharts;
+$myPatients = !$canCharts ? [] : ($boardView ? psych_patients() : psych_patients_for_provider((int) $user['id']));
+$unassigned = $canCharts ? psych_unassigned_patients() : [];
+$upcomingSource = !$canCharts ? [] : ($boardView ? psych_all_appointments() : psych_appointments_for_provider((int) $user['id']));
 $upcoming = array_values(array_filter(
     $upcomingSource,
     static function (array $appointment): bool {
@@ -56,10 +60,12 @@ render_header('Psych', 'psych', $user);
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Psychiatric care</p>
-    <h1><?= $boardView ? 'Psych charts' : 'Your psych patients' ?></h1>
-    <p class="lead"><?= $onLoa ? 'Psych work is paused while your approved LOA is active. You can still open charts, the psych calendar, psych SOPs, and the diagnosis list.' : ($viewOnly ? 'Medical Board can open every psych chart, note, diagnosis, and appointment. Nothing on these pages can be changed from a Medical Board account.' : 'Open a chart to write notes, record diagnoses, and manage appointments. Use the psych calendar, psych SOPs, and the diagnosis list as you work. All times are Eastern.') ?></p>
+    <h1><?= !$canCharts ? 'Psych department' : ($boardView ? 'Psych charts' : 'Your psych patients') ?></h1>
+    <p class="lead"><?= !$canCharts ? 'Open the psych SOP book and the diagnosis list from this page.' : ($onLoa ? 'Psych work is paused while your approved LOA is active. You can still open charts, the psych calendar, psych SOPs, and the diagnosis list.' : ($viewOnly ? 'Medical Board can open every psych chart, note, diagnosis, and appointment. Nothing on these pages can be changed from a Medical Board account.' : 'Open a chart to write notes, record diagnoses, and manage appointments. Use the psych calendar, psych SOPs, and the diagnosis list as you work. All times are Eastern.')) ?></p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="psych-calendar.php">Open psych calendar</a>
+      <?php if ($canCharts): ?>
+        <a class="btn btn-primary" href="psych-calendar.php">Open psych calendar</a>
+      <?php endif; ?>
       <a class="btn btn-secondary" href="psych-sops.php">Psych SOPs</a>
       <a class="btn btn-secondary" href="psych-diagnoses.php">Diagnosis list</a>
     </div>
@@ -72,6 +78,9 @@ render_header('Psych', 'psych', $user);
     <?php if ($error): ?><p class="form-status error"><?= h($error) ?></p><?php endif; ?>
     <?php if ($onLoa): ?><p class="notice"><?= h(loa_restriction_message($user)) ?></p><?php endif; ?>
 
+    <?php if (!$canCharts): ?>
+      <p class="empty-note">Psych charts stay with psych providers and Medical Board. Use Psych SOPs and the diagnosis list for department reference.</p>
+    <?php else: ?>
     <div class="psych-layout">
       <div>
         <div class="section-head">
@@ -167,6 +176,7 @@ render_header('Psych', 'psych', $user);
         </div>
       </div>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 <?php

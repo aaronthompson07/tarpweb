@@ -43,6 +43,7 @@ require_once __DIR__ . '/lottery.php';
 require_once __DIR__ . '/feedback.php';
 require_once __DIR__ . '/uniforms.php';
 require_once __DIR__ . '/psych.php';
+require_once __DIR__ . '/surgeon.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/changelog.php';

@@ -16,10 +16,10 @@ function db_install(): void
     }
 
     // After the portal has finished setup, skip the schema checks on later requests.
-    // Rename portal_boot_psych_reference if a later change needs db_install to run again.
+    // Rename portal_boot_surgeon_sops if a later change needs db_install to run again.
     try {
         $stmt = db()->prepare('SELECT value FROM store_meta WHERE name = ?');
-        $stmt->execute(['portal_boot_psych_reference']);
+        $stmt->execute(['portal_boot_surgeon_sops']);
         if ((string) $stmt->fetchColumn() === '1') {
             $installed = true;
             return;
@@ -268,6 +268,15 @@ function db_install(): void
             uploaded_by INT UNSIGNED NOT NULL DEFAULT 0,
             created_at VARCHAR(32) NOT NULL,
             UNIQUE KEY filename (filename)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS surgeon_sops (
+            id VARCHAR(120) NOT NULL PRIMARY KEY,
+            sort_order INT NOT NULL,
+            chapter VARCHAR(190) NOT NULL DEFAULT "",
+            title VARCHAR(255) NOT NULL,
+            blocks_json LONGTEXT NOT NULL
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
     );
     $pdo->exec(
@@ -628,6 +637,7 @@ function db_load_collection(string $file): array
         'psych.json' => db_load_psych(),
         'psych-sops.json' => db_load_psych_sops(),
         'psych-diagnoses.json' => db_load_psych_diagnoses(),
+        'surgeon-sops.json' => db_load_surgeon_sops(),
         default => throw new RuntimeException('Unknown data collection: ' . $file),
     };
 }
@@ -645,6 +655,7 @@ function db_save_collection(string $file, array $data): void
         'psych.json' => db_save_psych($data),
         'psych-sops.json' => db_save_psych_sops($data),
         'psych-diagnoses.json' => db_save_psych_diagnoses($data),
+        'surgeon-sops.json' => db_save_surgeon_sops($data),
         default => throw new RuntimeException('Unknown data collection: ' . $file),
     };
 }
@@ -1221,6 +1232,38 @@ function db_save_psych_sops(array $sops): void
     $pdo = db();
     $pdo->exec('DELETE FROM psych_sops');
     $insert = $pdo->prepare('INSERT INTO psych_sops (id, sort_order, chapter, title, blocks_json) VALUES (?, ?, ?, ?, ?)');
+    foreach (array_values($sops) as $index => $sop) {
+        $blocks = $sop['blocks'] ?? [];
+        $insert->execute([
+            (string) ($sop['id'] ?? ''),
+            $index,
+            (string) ($sop['chapter'] ?? ''),
+            (string) ($sop['title'] ?? ''),
+            json_encode(is_array($blocks) ? $blocks : [], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+        ]);
+    }
+}
+
+function db_load_surgeon_sops(): array
+{
+    $sops = [];
+    foreach (db()->query('SELECT * FROM surgeon_sops ORDER BY sort_order ASC, id ASC') as $row) {
+        $blocks = json_decode((string) $row['blocks_json'], true);
+        $sops[] = [
+            'id' => (string) $row['id'],
+            'chapter' => (string) $row['chapter'],
+            'title' => (string) $row['title'],
+            'blocks' => is_array($blocks) ? $blocks : [],
+        ];
+    }
+    return $sops;
+}
+
+function db_save_surgeon_sops(array $sops): void
+{
+    $pdo = db();
+    $pdo->exec('DELETE FROM surgeon_sops');
+    $insert = $pdo->prepare('INSERT INTO surgeon_sops (id, sort_order, chapter, title, blocks_json) VALUES (?, ?, ?, ?, ?)');
     foreach (array_values($sops) as $index => $sop) {
         $blocks = $sop['blocks'] ?? [];
         $insert->execute([

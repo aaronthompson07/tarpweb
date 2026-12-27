@@ -53,6 +53,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['psych_flash'] = 'Diagnosis restored to the active list.';
             header('Location: psych-diagnoses.php?id=' . rawurlencode($diagnosisId));
             exit;
+        } elseif ($action === 'delete_diagnosis') {
+            $diagnosisId = trim((string) ($_POST['id'] ?? ''));
+            $currentDelete = psych_diagnosis_by_id($diagnosisId);
+            delete_psych_diagnosis($diagnosisId);
+            audit_log('Deleted psych diagnosis', 'Deleted psych diagnosis: ' . (string) ($currentDelete['name'] ?? $diagnosisId) . '.');
+            $_SESSION['psych_flash'] = 'Diagnosis deleted.';
+            header('Location: psych-diagnoses.php');
+            exit;
         } else {
             throw new RuntimeException('Unknown action.');
         }
@@ -112,11 +120,9 @@ render_header('Psych diagnoses', 'psych-diagnoses', $user);
   <div class="wrap">
     <p class="eyebrow">Psychiatric care</p>
     <h1>Psych diagnoses</h1>
-    <p class="lead"><?= $canEdit ? 'This is the department list of psych diagnoses. Psych providers can add, edit, or remove types, including the symptoms, criteria, treatment, medications, and care notes that go with each one.' : 'This is the department list of psych diagnoses, including the symptoms, criteria, treatment, medications, and care notes that go with each one.' ?></p>
+    <p class="lead"><?= $canEdit ? 'This is the department list of psych diagnoses. Psych providers can add, edit, remove, or delete types, including the symptoms, criteria, treatment, medications, and care notes that go with each one.' : 'This is the department list of psych diagnoses, including the symptoms, criteria, treatment, medications, and care notes that go with each one.' ?></p>
     <div class="hero-actions">
-      <?php if (employee_can_view_psych($user)): ?>
-        <a class="btn btn-secondary" href="psych.php">Back to psych</a>
-      <?php endif; ?>
+      <a class="btn btn-secondary" href="psych.php">Back to psych</a>
       <a class="btn btn-secondary" href="psych-sops.php">Psych SOPs</a>
       <?php if ($canEdit): ?>
         <a class="btn btn-primary" href="psych-diagnoses.php?new=1">Add diagnosis</a>
@@ -237,6 +243,12 @@ render_header('Psych diagnoses', 'psych-diagnoses', $user);
                 <button class="btn btn-secondary" type="submit">Restore to list</button>
               </form>
             <?php endif; ?>
+            <form method="post" data-confirm="Delete this diagnosis permanently? Charts that already recorded it will keep the name.">
+              <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
+              <input type="hidden" name="action" value="delete_diagnosis">
+              <input type="hidden" name="id" value="<?= h((string) $current['id']) ?>">
+              <button class="btn btn-secondary" type="submit">Delete diagnosis</button>
+            </form>
           <?php endif; ?>
         </div>
       </article>

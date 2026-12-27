@@ -125,9 +125,7 @@ render_header('Psych SOPs', 'psych-sops', $user);
     <h1>Psych SOPs</h1>
     <p class="lead"><?= $canEdit ? 'Read the psych department book, or edit a section. Psych providers keep these procedures current.' : 'Read the psych department procedures. Use the contents list to jump to a chapter.' ?></p>
     <div class="hero-actions">
-      <?php if (employee_can_view_psych($user)): ?>
-        <a class="btn btn-secondary" href="psych.php">Back to psych</a>
-      <?php endif; ?>
+      <a class="btn btn-secondary" href="psych.php">Back to psych</a>
       <a class="btn btn-secondary" href="psych-diagnoses.php">Diagnosis list</a>
       <?php if ($canEdit && !$editing): ?>
         <a class="btn btn-primary" href="psych-sops.php?edit=1">Edit psych SOPs</a>

@@ -21,7 +21,7 @@ function render_header(string $title, string $active, array $user, string $admin
             $unpaidBonusCount = unpaid_bonus_count();
             $unpaidCommissionCount = unpaid_commission_count();
         }
-        if (!$adminMenu && employee_can_view_fto_signoff($user)) {
+        if (!$adminMenu && employee_is_fto($user)) {
             $openFtoCount = open_fto_count();
         }
         if (!$adminMenu && employee_can_view_psych($user)) {
@@ -95,7 +95,6 @@ function render_header(string $title, string $active, array $user, string $admin
             <a href="admin.php?section=ideas" <?= $adminSection === 'ideas' ? 'aria-current="page"' : '' ?>>Ideas</a>
           <?php endif; ?>
           <a href="admin.php?section=logs" <?= $adminSection === 'logs' ? 'aria-current="page"' : '' ?>>Logs</a>
-          <a href="admin.php?section=changelog" <?= $adminSection === 'changelog' ? 'aria-current="page"' : '' ?>>Change log</a>
           <a href="admin.php?section=certs" <?= $adminSection === 'certs' ? 'aria-current="page"' : '' ?>>Certifications</a>
           <a href="admin.php?section=roster" <?= $adminSection === 'roster' ? 'aria-current="page"' : '' ?>>Roster</a>
           <a href="admin.php?section=approvals" <?= $adminSection === 'approvals' ? 'aria-current="page"' : '' ?>>Pending approvals</a>
@@ -116,8 +115,6 @@ function render_header(string $title, string $active, array $user, string $admin
           <a href="claim.php" <?= $active === 'claim' ? 'aria-current="page"' : '' ?>>Claim roster</a>
           <a href="roster.php" <?= $active === 'roster' ? 'aria-current="page"' : '' ?>>Staff Roster</a>
           <a href="sops.php" <?= $active === 'sops' ? 'aria-current="page"' : '' ?>>SOPs</a>
-          <a href="changelog.php" <?= $active === 'changelog' ? 'aria-current="page"' : '' ?>>Change log</a>
-          <a href="help.php" <?= $active === 'help' ? 'aria-current="page"' : '' ?>>Help</a>
         <?php else: ?>
           <a href="dashboard.php" <?= $active === 'dashboard' ? 'aria-current="page"' : '' ?>>Home</a>
           <a href="roster.php" <?= $active === 'roster' ? 'aria-current="page"' : '' ?>>Staff Roster</a>
@@ -137,7 +134,7 @@ function render_header(string $title, string $active, array $user, string $admin
             <?php endif; ?>
           </a>
           <a href="cert-request.php" <?= $active === 'cert-request' ? 'aria-current="page"' : '' ?>>Cert Request</a>
-          <?php if (employee_can_view_fto_signoff($user)): ?>
+          <?php if (employee_is_fto($user)): ?>
             <a href="fto.php" <?= $active === 'fto' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('FTO', $openFtoCount)) ?></a>
           <?php endif; ?>
           <a href="reports.php" <?= $active === 'reports' ? 'aria-current="page"' : '' ?>>Reports</a>
@@ -147,14 +144,8 @@ function render_header(string $title, string $active, array $user, string $admin
           <a href="feedback.php" <?= $active === 'feedback' ? 'aria-current="page"' : '' ?>>Feedback</a>
           <a href="ideas.php" <?= $active === 'ideas' ? 'aria-current="page"' : '' ?>>Ideas</a>
           <a href="uniform.php" <?= $active === 'uniform' ? 'aria-current="page"' : '' ?>>Uniform</a>
-          <a href="changelog.php" <?= $active === 'changelog' ? 'aria-current="page"' : '' ?>>Change log</a>
-          <a href="help.php" <?= $active === 'help' ? 'aria-current="page"' : '' ?>>Help</a>
-          <?php if (employee_can_view_psych($user)): ?>
-            <a href="psych.php" <?= $active === 'psych' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('Psych', $unreadPsychCount)) ?></a>
-          <?php endif; ?>
           <?php if (employee_can_view_psych_reference($user)): ?>
-            <a href="psych-sops.php" <?= $active === 'psych-sops' ? 'aria-current="page"' : '' ?>>Psych SOPs</a>
-            <a href="psych-diagnoses.php" <?= $active === 'psych-diagnoses' ? 'aria-current="page"' : '' ?>>Diagnoses</a>
+            <a href="psych.php" <?= $active === 'psych' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('Psych', $unreadPsychCount)) ?></a>
           <?php endif; ?>
           <?php if (employee_can_view_admin($user)): ?>
             <a href="admin.php" <?= $active === 'admin' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('Admin', $unpaidBonusCount + $unpaidCommissionCount + $pendingLoaCount)) ?></a>
@@ -223,9 +214,7 @@ function render_patient_header(string $title, array $patient): void
     <aside class="side-nav" id="site-nav">
       <nav class="nav" aria-label="Patient sections">
         <?php $patientScript = basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')); ?>
-        <a href="patient.php" <?= $patientScript !== 'changelog.php' ? 'aria-current="page"' : '' ?>>My care</a>
-        <a href="changelog.php" <?= $patientScript === 'changelog.php' ? 'aria-current="page"' : '' ?>>Change log</a>
-        <a href="help.php" <?= $patientScript === 'help.php' ? 'aria-current="page"' : '' ?>>Help</a>
+        <a href="patient.php" <?= $patientScript === 'patient.php' || $patientScript === 'patient-profile.php' ? 'aria-current="page"' : '' ?>>My care</a>
       </nav>
     </aside>
     <div class="portal-main">
@@ -246,7 +235,7 @@ function render_footer(): void
       <footer class="site-footer">
         <div class="wrap legal">
           <span>San Andreas Medical Center · Internal staff systems · <a href="changelog.php">v<?= h(portal_version()) ?></a></span>
-          <span><a href="privacy.php">Privacy Policy</a> · <a href="terms.php">Terms of Service</a></span>
+          <span><a href="help.php">Help</a> · <a href="privacy.php">Privacy Policy</a> · <a href="terms.php">Terms of Service</a></span>
         </div>
       </footer>
     </div>

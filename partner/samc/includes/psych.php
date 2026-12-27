@@ -1026,6 +1026,25 @@ function update_psych_diagnosis(string $id, array $fields, int $staffId): array
     return $saved;
 }
 
+function delete_psych_diagnosis(string $id): void
+{
+    $found = false;
+    store_update('psych-diagnoses.json', static function (array $diagnoses) use ($id, &$found): array {
+        $kept = [];
+        foreach ($diagnoses as $diagnosis) {
+            if ((string) ($diagnosis['id'] ?? '') === $id) {
+                $found = true;
+                continue;
+            }
+            $kept[] = $diagnosis;
+        }
+        return $kept;
+    });
+    if (!$found) {
+        throw new RuntimeException('That diagnosis could not be found.');
+    }
+}
+
 function set_psych_diagnosis_active(string $id, bool $active, int $staffId): void
 {
     $found = false;

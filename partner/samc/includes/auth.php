@@ -187,7 +187,17 @@ function require_admin_view(): array
 function require_fto_signoff_view(): array
 {
     $user = require_login();
-    if (!employee_can_view_fto_signoff($user)) {
+    if (!employee_is_fto($user)) {
+        header('Location: dashboard.php');
+        exit;
+    }
+    return $user;
+}
+
+function require_surgeon(): array
+{
+    $user = require_login();
+    if (!employee_is_surgeon($user)) {
         header('Location: dashboard.php');
         exit;
     }
