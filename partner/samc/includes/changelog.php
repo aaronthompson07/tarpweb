@@ -72,6 +72,7 @@ function changelog_history(): array
         ['1.0.65', '2026-12-28', 'Lemon checkoff sheet', 'Replaced the short Lemon checklist with a new-hire FTO checkoff sheet for system sign-ins, Day 1 through Day 4 training, and day notes.'],
         ['1.0.66', '2026-12-28', 'Lemon checkoff layout', 'Kept the Lemon checkoff in aligned columns and sized the check boxes so the sheet stays readable on the training page.'],
         ['1.0.67', '2026-12-28', 'Lemon checkoff width', 'Stretched the Lemon checkoff across the training page so the sheet is no longer left in a narrow column.'],
+        ['1.0.68', '2026-12-28', 'Lemon checkoff centered', 'Centered the Lemon checkoff on the training page instead of stretching it across the full screen.'],
     ];
 }
 

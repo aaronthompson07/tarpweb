@@ -78,9 +78,6 @@ p { margin: 0 0 1em; }
   width: min(1560px, calc(100% - 40px));
   margin-inline: auto;
 }
-.lemon-wrap {
-  width: calc(100% - 40px);
-}
 
 .site-header {
   position: sticky;
