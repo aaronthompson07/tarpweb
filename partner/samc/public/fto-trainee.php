@@ -169,7 +169,7 @@ $lemonExtra = $isLemon ? lemon_extra_tasks($checklist) : [];
 render_header($isLemon ? 'Lemon checkoff' : 'Training checklist', $canViewSignoff ? 'fto' : 'cert-request', $user);
 ?>
 <section class="page-hero">
-  <div class="wrap<?= $isLemon ? '-wide' : '' ?>">
+  <div class="wrap<?= $isLemon ? '-wide lemon-wrap' : '' ?>">
     <p class="eyebrow"><?= h($tracks[$application['track']] ?? 'Training') ?> track</p>
     <h1><?= h($trainee['name'] ?? 'Trainee') ?></h1>
     <p class="lead">
@@ -182,7 +182,7 @@ render_header($isLemon ? 'Lemon checkoff' : 'Training checklist', $canViewSignof
 
 <?php if ($isLemon): ?>
 <section class="section lemon-sheet-section">
-  <div class="wrap-wide">
+  <div class="wrap-wide lemon-wrap">
     <?php if ($flash): ?><p class="form-status"><?= h($flash) ?></p><?php endif; ?>
     <?php if ($error): ?><p class="form-status error"><?= h($error) ?></p><?php endif; ?>
     <div class="lemon-sheet">
