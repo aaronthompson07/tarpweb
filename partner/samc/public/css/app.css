@@ -1732,6 +1732,7 @@ body:has(.home-wrap) .site-footer .wrap {
   border: 1px solid var(--line-strong);
   border-radius: 18px;
   background: rgba(0, 16, 56, 0.72);
+  container-type: inline-size;
 }
 .lemon-sheet-head h2 { margin-bottom: 6px; }
 .lemon-sheet-head p { margin: 0; color: var(--muted); }
@@ -1788,26 +1789,33 @@ body:has(.home-wrap) .site-footer .wrap {
 .lemon-cards h3 { color: var(--cyan); }
 .lemon-block p { color: var(--muted); font-size: 0.86rem; }
 .lemon-checks { display: grid; gap: 8px; }
+.lemon-systems .lemon-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .lemon-day-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lemon-check {
-  padding: 8px;
+  padding: 8px 10px;
   border-radius: 10px;
   background: rgba(0, 8, 32, 0.35);
 }
 .lemon-check.done { background: rgba(125, 255, 255, 0.1); }
 .lemon-check label {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
   color: var(--ice);
   font-size: 0.86rem;
+  font-weight: 600;
   line-height: 1.35;
+  text-align: left;
 }
-.lemon-check input {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  flex: 0 0 auto;
+.lemon-check input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  margin: 1px 0 0;
+  padding: 0 !important;
+  border-radius: 4px;
+  accent-color: var(--cyan);
 }
 .lemon-check small {
   display: block;
@@ -1965,12 +1973,19 @@ body:has(.home-wrap) .site-footer .wrap {
   .sop-editor-book .book-page { min-height: 0; }
 }
 
-@media (max-width: 1100px) {
+@container (max-width: 1100px) {
+  .lemon-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lemon-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lemon-top { grid-template-columns: 1fr; }
+  .lemon-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (max-width: 640px) {
   .lemon-info,
   .lemon-notes,
-  .lemon-top,
   .lemon-days,
-  .lemon-day-cards { grid-template-columns: 1fr; }
+  .lemon-day-cards,
+  .lemon-systems .lemon-checks { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {

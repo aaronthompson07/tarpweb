@@ -70,6 +70,7 @@ function changelog_history(): array
         ['1.0.63', '2026-12-27', 'Menu, FTO, and surgeon SOPs', 'Moved Help to the footer, hid Change log from the menu, limited FTO to certified FTOs, added diagnosis delete, and added a surgeon SOP book.'],
         ['1.0.64', '2026-12-27', 'Psych cert and surgeon menu', 'Hid Psych unless the staff member holds the Psych certification, and put Surgeon SOPs on the menu for surgeons.'],
         ['1.0.65', '2026-12-28', 'Lemon checkoff sheet', 'Replaced the short Lemon checklist with a new-hire FTO checkoff sheet for system sign-ins, Day 1 through Day 4 training, and day notes.'],
+        ['1.0.66', '2026-12-28', 'Lemon checkoff layout', 'Kept the Lemon checkoff in aligned columns and sized the check boxes so the sheet stays readable on the training page.'],
     ];
 }
 
