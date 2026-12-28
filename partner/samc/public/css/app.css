@@ -1724,6 +1724,97 @@ body:has(.home-wrap) .site-footer .wrap {
 .check-card.done { border-color: rgba(125, 255, 255, 0.4); }
 .check-card h3 { font-size: 1rem; margin-bottom: 8px; }
 .check-card p { margin-bottom: 8px; }
+.lemon-sheet-section { padding-top: 8px; }
+.lemon-sheet {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: rgba(0, 16, 56, 0.72);
+}
+.lemon-sheet-head h2 { margin-bottom: 6px; }
+.lemon-sheet-head p { margin: 0; color: var(--muted); }
+.lemon-info,
+.lemon-notes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.lemon-notes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lemon-info > div,
+.lemon-info label,
+.lemon-additional,
+.lemon-notes label {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 24, 72, 0.45);
+}
+.lemon-info span,
+.lemon-additional span,
+.lemon-notes span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lemon-info input,
+.lemon-additional textarea,
+.lemon-notes textarea {
+  width: 100%;
+}
+.lemon-top,
+.lemon-days {
+  display: grid;
+  gap: 12px;
+}
+.lemon-top { grid-template-columns: 1.4fr 1fr; }
+.lemon-days { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lemon-block {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(0, 24, 72, 0.4);
+}
+.lemon-block h3 {
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+}
+.lemon-systems h3 { color: #ffb4b4; }
+.lemon-cards h3 { color: var(--cyan); }
+.lemon-block p { color: var(--muted); font-size: 0.86rem; }
+.lemon-checks { display: grid; gap: 8px; }
+.lemon-day-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lemon-check {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(0, 8, 32, 0.35);
+}
+.lemon-check.done { background: rgba(125, 255, 255, 0.1); }
+.lemon-check label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--ice);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.lemon-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+.lemon-check small {
+  display: block;
+  margin: 4px 0 0 26px;
+  color: var(--muted);
+}
+.lemon-details { display: grid; gap: 12px; }
 .fto-notes { margin-top: 22px; }
 .fto-notes h2 { margin-bottom: 8px; }
 .fto-remove { margin-top: 18px; }
@@ -1872,6 +1963,14 @@ body:has(.home-wrap) .site-footer .wrap {
   .side-nav.open { display: block; }
   .book-page { padding: 28px 22px 22px 28px; min-height: 0; }
   .sop-editor-book .book-page { min-height: 0; }
+}
+
+@media (max-width: 1100px) {
+  .lemon-info,
+  .lemon-notes,
+  .lemon-top,
+  .lemon-days,
+  .lemon-day-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {

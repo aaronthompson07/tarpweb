@@ -215,6 +215,7 @@ if ($isPatient) {
               <li>Fourteen days after Lemon is complete, a CNA is promoted to Registered Nurse automatically.</li>
               <li>Write at least 20 characters explaining why you are applying. You can only have one open request per track.</li>
               <li>After you submit, a current FTO signs off each required demonstration.</li>
+              <li>Lemon uses the new-hire checkoff sheet. An FTO checks each system sign-in and training item, marks Day 2, Day 3, and Day 4 complete, and can save Discord, dates, day notes, and any extra training needed.</li>
               <li>Your training card shows the FTO who claimed the record. Unclaimed means no FTO has taken it yet.</li>
               <li>You can withdraw an open request from Cert Request or the checklist. Confirm the withdrawal first.</li>
             </ul>
@@ -331,7 +332,7 @@ if ($isPatient) {
               <h2>Admin</h2>
               <ul>
                 <li>Admin is for Department Heads and Medical Board. The Admin menu number is unpaid bonuses, unpaid commissions, and pending LOA requests.</li>
-                <li>Track tasks holds the FTO and certification checklists, including Lemon.</li>
+                <li>Track tasks holds the FTO and certification checklists. Lemon items stay on the new-hire checkoff sheet. Extra Lemon items appear under Additional items.</li>
                 <li>Hours report shows monthly hours and prime time hours by group. Open a name to review punches. Department Heads can edit a punch with a reason. The report also lists punches left open for 12 hours.</li>
                 <li>Monthly bonuses lists staff who earned a bonus. Click a name to see the hours, PT, Employee of the Month, and punch details behind that bonus. Department Heads mark each bonus paid or unpaid.</li>
                 <li>Bonus scales sets hours and PT payouts, the Employee of the Month amount, the minimum hours required for any bonus, and the prime time window used for PT hours.</li>

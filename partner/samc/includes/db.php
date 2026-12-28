@@ -16,10 +16,10 @@ function db_install(): void
     }
 
     // After the portal has finished setup, skip the schema checks on later requests.
-    // Rename portal_boot_surgeon_sops if a later change needs db_install to run again.
+    // Rename portal_boot_lemon_sheet if a later change needs db_install to run again.
     try {
         $stmt = db()->prepare('SELECT value FROM store_meta WHERE name = ?');
-        $stmt->execute(['portal_boot_surgeon_sops']);
+        $stmt->execute(['portal_boot_lemon_sheet']);
         if ((string) $stmt->fetchColumn() === '1') {
             $installed = true;
             return;
@@ -563,6 +563,7 @@ function db_install(): void
     db()->exec('ALTER TABLE psych_conditions MODIFY name VARCHAR(160) NOT NULL');
     db_add_column('fto_applications', 'trainer_id', 'INT UNSIGNED NULL');
     db_add_column('fto_applications', 'claimed_at', 'VARCHAR(32) NULL');
+    db_add_column('fto_applications', 'sheet_json', 'LONGTEXT NULL');
     db_add_column('uniform_photos', 'gender', 'VARCHAR(16) NOT NULL DEFAULT "male"');
     $installed = true;
 }
@@ -888,6 +889,7 @@ function db_load_fto(): array
             'status' => (string) $row['status'],
             'trainer_id' => (int) ($row['trainer_id'] ?? 0),
             'claimed_at' => (string) ($row['claimed_at'] ?? ''),
+            'lemon_sheet' => json_decode((string) ($row['sheet_json'] ?? ''), true) ?: null,
             'signoffs' => [],
             'notes' => [],
         ];
@@ -925,7 +927,7 @@ function db_save_fto(array $applications): void
     $pdo->exec('DELETE FROM fto_signoffs');
     $pdo->exec('DELETE FROM fto_applications');
     $insert = $pdo->prepare(
-        'INSERT INTO fto_applications (id, employee_id, track, statement, submitted_at, status, trainer_id, claimed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        'INSERT INTO fto_applications (id, employee_id, track, statement, submitted_at, status, trainer_id, claimed_at, sheet_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $signoff = $pdo->prepare(
         'INSERT INTO fto_signoffs (application_id, task_id, signed_by, signed_at, note) VALUES (?, ?, ?, ?, ?)'
@@ -944,6 +946,9 @@ function db_save_fto(array $applications): void
             (string) ($application['status'] ?? ''),
             !empty($application['trainer_id']) ? (int) $application['trainer_id'] : null,
             trim((string) ($application['claimed_at'] ?? '')) !== '' ? (string) $application['claimed_at'] : null,
+            isset($application['lemon_sheet']) && is_array($application['lemon_sheet'])
+                ? json_encode($application['lemon_sheet'], JSON_UNESCAPED_SLASHES)
+                : null,
         ]);
         foreach ($application['signoffs'] ?? [] as $taskId => $sign) {
             if (!is_array($sign)) {

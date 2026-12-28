@@ -307,7 +307,7 @@ function migrate_roster_assignments(array $employees): array
 
 function store_boot_key(): string
 {
-    return 'portal_boot_surgeon_sops';
+    return 'portal_boot_lemon_sheet';
 }
 
 function store_ensure(): void
@@ -395,6 +395,7 @@ function store_ensure(): void
         }
         return $lists;
     });
+    lemon_sync_checklist();
 
     store_update('fto.json', static function (array $applications): array {
             return array_values(array_filter(
@@ -2476,14 +2477,7 @@ function seed_track_tasks(): array
             'handoff' => 'Complete the landing handoff',
             'record' => 'Write the flight medical record',
         ],
-        'lemon' => [
-            'vitals' => 'Record a full set of patient vitals',
-            'assist' => 'Assist a provider during patient care',
-            'transport' => 'Prepare a patient for transport',
-            'infection' => 'Demonstrate infection control',
-            'radio' => 'Use radio procedure on a live watch',
-            'document' => 'Complete the Lemon care notes',
-        ],
+        'lemon' => lemon_seed_tasks(),
     ];
 }
 
