@@ -907,7 +907,6 @@ body:has(.home-wrap) .site-footer .wrap {
 .home-side { min-width: 0; }
 .home-main .stat-row { margin-top: 22px; }
 .home-side .duty-board,
-.home-side .forgotten-board { margin-top: 0; }
 .home-side .forgotten-board { margin-top: 22px; }
 .home-side .section-head {
   flex-direction: row;
@@ -932,7 +931,7 @@ body:has(.home-wrap) .site-footer .wrap {
 }
 .home-winners {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 18px;
 }
 .home-winners .eom-banner,
@@ -1034,7 +1033,9 @@ body:has(.home-wrap) .site-footer .wrap {
 }
 .lottery-layout > * { min-width: 0; }
 .lottery-draw { margin: 18px 0; }
-.home-carousel { margin-top: 22px; }
+.home-carousel { margin-top: 0; }
+.home-notices + .home-carousel,
+.clock-alert + .home-carousel { margin-top: 22px; }
 .home-carousel-stage {
   position: relative;
   overflow: hidden;
