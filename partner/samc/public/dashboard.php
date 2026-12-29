@@ -97,7 +97,6 @@ render_header('Home', 'dashboard', $user);
           <p class="eyebrow"><?= h(format_month_label($previousMonth)) ?> Employee of the Month</p>
           <?php if (!$previousWinners): ?>
             <h2>No winner posted yet</h2>
-            <p class="muted">The previous month’s winner appears here after votes are counted.</p>
           <?php else: ?>
             <h2>
               <?php foreach ($previousWinners as $index => $winner): ?>
@@ -114,7 +113,6 @@ render_header('Home', 'dashboard', $user);
           <p class="eyebrow">Lottery winner</p>
           <?php if (!$lotteryWinner): ?>
             <h2>No winner posted yet</h2>
-            <p class="muted">The lottery winner appears here after Department Heads run the draw.</p>
           <?php else: ?>
             <h2><?= h($lotteryWinner['player_name']) ?></h2>
             <p><?= h($lotteryWinner['phone']) ?></p>
