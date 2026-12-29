@@ -20,7 +20,14 @@ foreach ($submissions as $submission) {
         $unpaidCommission += (int) $submission['earned_cents'];
     }
 }
-$bonusUnpaid = (int) $bonus['bonus'] > 0 && empty($bonus['paid']);
+$bonusMonthClosed = bonus_month_is_closed($monthKey);
+$bonusUnpaid = $bonusMonthClosed && (int) $bonus['bonus'] > 0 && empty($bonus['paid']);
+$bonusStatus = 'None due';
+if (!$bonusMonthClosed) {
+    $bonusStatus = 'Month open';
+} elseif ((int) $bonus['bonus'] > 0) {
+    $bonusStatus = !empty($bonus['paid']) ? 'Paid' : 'Unpaid';
+}
 
 render_header('Payouts', 'payouts', $user);
 ?>
@@ -47,7 +54,7 @@ render_header('Payouts', 'payouts', $user);
 
     <div class="stat-row compact four">
       <div class="stat"><strong><?= h(format_bonus_amount((int) $bonus['bonus'])) ?></strong><span>Bonus this month</span></div>
-      <div class="stat"><strong><?= (int) $bonus['bonus'] > 0 ? (!empty($bonus['paid']) ? 'Paid' : 'Unpaid') : 'None due' ?></strong><span>Bonus status</span></div>
+      <div class="stat"><strong><?= h($bonusStatus) ?></strong><span>Bonus status</span></div>
       <div class="stat"><strong><?= h(format_commission_money($unpaidCommission)) ?></strong><span>Unpaid this month</span></div>
       <div class="stat"><strong><?= h(format_commission_money($paidCommission)) ?></strong><span>Paid this month</span></div>
     </div>
@@ -80,7 +87,9 @@ render_header('Payouts', 'payouts', $user);
           </tbody>
         </table>
       </div>
-      <?php if ((int) $bonus['bonus'] > 0): ?>
+      <?php if (!$bonusMonthClosed): ?>
+        <p class="muted">This month is still open. The bonus can be paid after the month ends.</p>
+      <?php elseif ((int) $bonus['bonus'] > 0): ?>
         <p><span class="pay-status <?= !empty($bonus['paid']) ? 'paid' : 'unpaid' ?>"><?= !empty($bonus['paid']) ? 'Paid' : 'Unpaid' ?></span>
           <?php if (!empty($bonus['paid']) && !empty($bonus['paid_at'])): ?>
             <span class="muted"> · <?= h(format_stamp((string) $bonus['paid_at'])) ?></span>

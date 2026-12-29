@@ -3498,6 +3498,16 @@ function previous_month_key(?string $monthKey = null): string
     return $date->modify('-1 month')->format('Y-m');
 }
 
+function bonus_month_is_closed(string $monthKey): bool
+{
+    return $monthKey < current_month_key();
+}
+
+function bonus_payout_month_key(): string
+{
+    return previous_month_key();
+}
+
 function format_month_label(string $monthKey): string
 {
     $date = DateTimeImmutable::createFromFormat('Y-m-d', $monthKey . '-01');
@@ -4520,6 +4530,10 @@ function bonus_payouts_for_month(string $monthKey): array
 
 function set_bonus_paid(string $monthKey, int $employeeId, bool $paid, int $actorId): array
 {
+    if (!bonus_month_is_closed($monthKey)) {
+        throw new RuntimeException('Monthly bonuses can be paid after the month ends.');
+    }
+
     $report = month_bonus_report($monthKey);
     $row = null;
     foreach ($report as $entry) {
@@ -4552,7 +4566,7 @@ function set_bonus_paid(string $monthKey, int $employeeId, bool $paid, int $acto
 
 function unpaid_bonus_count(): int
 {
-    $months = [current_month_key() => true];
+    $months = [];
     foreach (timeclock_all() as $entry) {
         $clockIn = (string) ($entry['clock_in'] ?? '');
         if (strlen($clockIn) >= 7) {
@@ -4562,6 +4576,9 @@ function unpaid_bonus_count(): int
 
     $count = 0;
     foreach (array_keys($months) as $monthKey) {
+        if (!bonus_month_is_closed($monthKey)) {
+            continue;
+        }
         foreach (month_bonus_report($monthKey) as $row) {
             if (empty($row['paid'])) {
                 $count++;

@@ -43,6 +43,12 @@ if ($month < 1 || $month > 12) {
     $month = (int) date('n');
 }
 $monthKey = sprintf('%04d-%02d', $year, $month);
+if ($section === 'bonuses' && !isset($_GET['month']) && !isset($_GET['year']) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    $monthKey = bonus_payout_month_key();
+    $year = (int) substr($monthKey, 0, 4);
+    $month = (int) substr($monthKey, 5, 2);
+}
+$bonusMonthClosed = bonus_month_is_closed($monthKey);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -709,6 +715,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$bonusMonthClosed = bonus_month_is_closed($monthKey);
+
 $sops = sops_all();
 $sopDraft = [
     'chapter' => (string) ($editingSop['chapter'] ?? ''),
@@ -1202,7 +1210,33 @@ render_header('Admin', 'admin', $user, $section);
       <?php endif; ?>
 
     <?php elseif ($section === 'bonuses'): ?>
-      <?php if ($bonusBreakdown): ?>
+      <?php if (!$bonusMonthClosed): ?>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Monthly bonuses</p>
+          <h2><?= h($monthNames[$month] . ' ' . $year) ?></h2>
+        </div>
+        <form method="get" class="search-bar report-filters">
+          <input type="hidden" name="section" value="bonuses">
+          <label>Month
+            <select name="month">
+              <?php foreach ($monthNames as $i => $name): ?>
+                <option value="<?= $i ?>" <?= $i === $month ? 'selected' : '' ?>><?= h($name) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label>Year
+            <select name="year">
+              <?php foreach ($years as $optionYear): ?>
+                <option value="<?= $optionYear ?>" <?= $optionYear === $year ? 'selected' : '' ?>><?= $optionYear ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">Run report</button>
+        </form>
+      </div>
+      <p class="muted"><?= h($monthNames[$month] . ' ' . $year) ?> bonuses can be viewed and paid after the month ends. Hours and bonus amounts keep changing until then.</p>
+      <?php elseif ($bonusBreakdown): ?>
         <?php
           $bonusBackUrl = 'admin.php?section=bonuses&month=' . $month . '&year=' . $year;
           $bonusPunchHours = 0.0;

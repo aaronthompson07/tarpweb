@@ -75,6 +75,7 @@ function changelog_history(): array
         ['1.0.68', '2026-12-28', 'Lemon checkoff centered', 'Centered the Lemon checkoff on the training page instead of stretching it across the full screen.'],
         ['1.0.69', '2026-12-29', 'Home winner layout', 'Moved Employee of the Month and the lottery winner to the right side of Home, above On duty, so notices and the carousel stay in the middle.'],
         ['1.0.70', '2026-12-29', 'Home winner empty text', 'Removed the extra empty-state sentences under Employee of the Month and the lottery winner on Home.'],
+        ['1.0.71', '2026-12-29', 'Bonus payout month', 'Kept monthly bonuses closed until the month ends so they cannot be viewed or marked paid while hours are still changing.'],
     ];
 }
 

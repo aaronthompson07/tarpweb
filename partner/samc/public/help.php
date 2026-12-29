@@ -258,7 +258,7 @@ if ($isPatient) {
             <h2>Payouts</h2>
             <ul>
               <li>Payouts shows your bonus for the selected month, including hours, PT, and Employee of the Month, even when the bonus is $0.</li>
-              <li>The page lists commissions submitted or paid in the selected month, and whether each bonus or commission is paid or unpaid. It does not keep a running total of every past commission.</li>
+              <li>The page lists commissions submitted or paid in the selected month, and whether each bonus or commission is paid or unpaid. A current-month bonus stays open until the month ends. It does not keep a running total of every past commission.</li>
               <li>Use Previous month and Next month to review an earlier payout.</li>
             </ul>
           </article>
@@ -335,7 +335,7 @@ if ($isPatient) {
                 <li>Admin is for Department Heads and Medical Board. The Admin menu number is unpaid bonuses, unpaid commissions, and pending LOA requests.</li>
                 <li>Track tasks holds the FTO and certification checklists. Lemon items stay on the new-hire checkoff sheet. Extra Lemon items appear under Additional items.</li>
                 <li>Hours report shows monthly hours and prime time hours by group. Open a name to review punches. Department Heads can edit a punch with a reason. The report also lists punches left open for 12 hours.</li>
-                <li>Monthly bonuses lists staff who earned a bonus. Click a name to see the hours, PT, Employee of the Month, and punch details behind that bonus. Department Heads mark each bonus paid or unpaid.</li>
+                <li>Monthly bonuses lists staff who earned a bonus for a finished month. The current month stays closed until it ends, because hours and bonus amounts keep changing. Click a name to see the hours, PT, Employee of the Month, and punch details behind that bonus. Department Heads mark each bonus paid or unpaid after the month is over.</li>
                 <li>Bonus scales sets hours and PT payouts, the Employee of the Month amount, the minimum hours required for any bonus, and the prime time window used for PT hours.</li>
                 <li>Commission setup sets the commission percent and catalog items. Commissions lists submitted batches. Department Heads mark them paid or unpaid.</li>
                 <li>Lottery lists the open ticket receipts. Department Heads run the draw, posts the winner on Home, and clears the entries for the next month.</li>
