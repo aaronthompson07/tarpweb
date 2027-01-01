@@ -226,7 +226,7 @@ if ($isPatient) {
               <li>Fourteen days after Lemon is complete, a CNA is promoted to Registered Nurse automatically.</li>
               <li>Write at least 20 characters explaining why you are applying. You can only have one open request per track.</li>
               <li>After you submit, a current FTO signs off each required demonstration.</li>
-              <li>Lemon uses the new-hire checkoff sheet. An FTO checks each system sign-in and training item, marks Day 2, Day 3, and Day 4 complete, and can save Discord, dates, day notes, and any extra training needed.</li>
+              <li>Lemon uses the new-hire checkoff sheet. An FTO checks each system sign-in and training item, marks Day 2, Day 3, and Day 4 complete, and can save Discord, dates, day notes, and any extra training needed. Checked boxes stay saved after a refresh.</li>
               <li>Your training card shows the FTO who claimed the record. Unclaimed means no FTO has taken it yet.</li>
               <li>You can withdraw an open request from Cert Request or the checklist. Confirm the withdrawal first.</li>
             </ul>

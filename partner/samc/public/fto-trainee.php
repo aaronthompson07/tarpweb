@@ -50,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'training_start' => (string) ($_POST['training_start'] ?? ''),
                 'additional' => (string) ($_POST['additional'] ?? ''),
                 'day_notes' => is_array($_POST['day_notes'] ?? null) ? $_POST['day_notes'] : [],
+                'checks' => is_array($_POST['checks'] ?? null) ? $_POST['checks'] : [],
             ]);
             $flash = 'Lemon checkoff saved.';
             audit_log('Updated Lemon checkoff', 'Updated the Lemon checkoff for ' . audit_staff_label($traineeLog) . '.');
@@ -431,12 +432,7 @@ function lemon_render_check(string $key, string $label, array $signoffs, bool $c
     $signer = $signed ? employee_by_id((int) ($signoffs[$key]['signed_by'] ?? 0)) : null;
     echo '<div class="lemon-check' . ($signed ? ' done' : '') . '">';
     if ($canSign) {
-        echo '<form method="post">';
-        echo '<input type="hidden" name="csrf" value="' . h(csrf_token()) . '">';
-        echo '<input type="hidden" name="action" value="' . ($signed ? 'unsignoff' : 'signoff') . '">';
-        echo '<input type="hidden" name="item" value="' . h($key) . '">';
-        echo '<label><input type="checkbox"' . ($signed ? ' checked' : '') . ' onchange="this.form.submit()"> <span>' . h($label) . '</span></label>';
-        echo '</form>';
+        echo '<label><input type="checkbox" form="lemon-save" name="checks[]" value="' . h($key) . '"' . ($signed ? ' checked' : '') . ' data-autosubmit> <span>' . h($label) . '</span></label>';
     } else {
         echo '<label><input type="checkbox"' . ($signed ? ' checked' : '') . ' disabled> <span>' . h($label) . '</span></label>';
     }

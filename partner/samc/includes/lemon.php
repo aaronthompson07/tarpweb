@@ -208,8 +208,18 @@ function save_lemon_sheet(string $applicationId, array $user, array $input): voi
         'day_notes' => $notes,
     ];
 
+    $checklist = fto_checklist('lemon');
+    $wanted = [];
+    foreach (is_array($input['checks'] ?? null) ? $input['checks'] : [] as $item) {
+        $key = (string) $item;
+        if ($key !== '' && isset($checklist[$key])) {
+            $wanted[$key] = true;
+        }
+    }
+
     $saved = false;
-    store_update('fto.json', static function (array $applications) use ($applicationId, $user, $sheet, &$saved): array {
+    $completedEmployeeId = 0;
+    store_update('fto.json', static function (array $applications) use ($applicationId, $user, $sheet, $wanted, &$saved, &$completedEmployeeId): array {
         foreach ($applications as &$application) {
             if (($application['id'] ?? '') !== $applicationId) {
                 continue;
@@ -220,7 +230,31 @@ function save_lemon_sheet(string $applicationId, array $user, array $input): voi
             if ((int) ($application['employee_id'] ?? 0) === (int) $user['id']) {
                 throw new RuntimeException('You cannot update your own Lemon checkoff.');
             }
+            if (($application['status'] ?? '') === 'complete') {
+                throw new RuntimeException('A completed certification cannot be unchecked.');
+            }
             $application['lemon_sheet'] = $sheet;
+            $signoffs = is_array($application['signoffs'] ?? null) ? $application['signoffs'] : [];
+            foreach (array_keys($signoffs) as $key) {
+                if (!isset($wanted[$key])) {
+                    unset($signoffs[$key]);
+                }
+            }
+            foreach (array_keys($wanted) as $key) {
+                if (!isset($signoffs[$key])) {
+                    $signoffs[$key] = [
+                        'signed_by' => (int) $user['id'],
+                        'signed_at' => (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s'),
+                        'note' => '',
+                    ];
+                }
+            }
+            $application['signoffs'] = $signoffs;
+            $progress = fto_progress($application);
+            $application['status'] = $progress['complete'] ? 'complete' : 'in_training';
+            if ($progress['complete']) {
+                $completedEmployeeId = (int) ($application['employee_id'] ?? 0);
+            }
             $saved = true;
             break;
         }
@@ -230,6 +264,24 @@ function save_lemon_sheet(string $applicationId, array $user, array $input): voi
 
     if (!$saved) {
         throw new RuntimeException('That Lemon record could not be found.');
+    }
+
+    if ($completedEmployeeId > 0) {
+        store_update('employees.json', static function (array $employees) use ($completedEmployeeId): array {
+            foreach ($employees as &$employee) {
+                if ((int) $employee['id'] !== $completedEmployeeId) {
+                    continue;
+                }
+                $certs = $employee['certs'] ?? [];
+                if (!in_array('lemon', $certs, true)) {
+                    $certs[] = 'lemon';
+                }
+                $employee['certs'] = array_values($certs);
+                $employee['lemon_certified_at'] = portal_stamp_now();
+            }
+            unset($employee);
+            return $employees;
+        });
     }
 }
 

@@ -1856,7 +1856,7 @@ function sop_render_blocks(array $blocks, string $query = '', string $mediaEndpo
             foreach ($block['items'] ?? [] as $item) {
                 $text = is_array($item) ? (string) ($item['text'] ?? '') : (string) $item;
                 $level = is_array($item) ? (int) ($item['level'] ?? 0) : 0;
-                echo '<li' . ($level > 0 ? ' class="sop-subitem"' : '') . '>' . sop_highlight($text, $query) . '</li>';
+                echo '<li' . ($level > 0 ? ' class="sop-subitem"' : '') . '><span>' . sop_highlight($text, $query) . '</span></li>';
             }
             echo '</ul>';
             continue;
