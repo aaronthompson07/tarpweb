@@ -1537,15 +1537,43 @@ function sop_media_url(string $file, string $endpoint = 'sop-media.php'): string
     return $file === '' ? '' : $endpoint . '?f=' . rawurlencode($file);
 }
 
+function sop_plain_markup(string $text): string
+{
+    $plain = preg_replace('/\*\*(.+?)\*\*/s', '$1', $text);
+    return trim(is_string($plain) ? $plain : $text);
+}
+
+function sop_normalize_markup(string $text): string
+{
+    $text = str_replace("\u{00A0}", ' ', $text);
+    $text = preg_replace('/<\s*(strong|b)\b[^>]*>/i', '**', $text) ?? $text;
+    $text = preg_replace('/<\s*\/\s*(strong|b)\s*>/i', '**', $text) ?? $text;
+    $text = strip_tags($text);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace('/\s+/u', ' ', $text) ?? $text;
+    return trim($text);
+}
+
+function sop_apply_bold(string $escaped): string
+{
+    $formatted = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $escaped);
+    return is_string($formatted) ? $formatted : $escaped;
+}
+
+function sop_editor_html(string $text): string
+{
+    return sop_apply_bold(h($text));
+}
+
 function sop_normalize_list_items(array $items): array
 {
     $normalized = [];
     foreach ($items as $item) {
         if (is_array($item)) {
-            $text = trim((string) ($item['text'] ?? ''));
+            $text = sop_normalize_markup((string) ($item['text'] ?? ''));
             $level = (int) ($item['level'] ?? 0);
         } else {
-            $text = trim((string) $item);
+            $text = sop_normalize_markup((string) $item);
             $level = 0;
         }
         if ($text === '') {
@@ -1568,7 +1596,7 @@ function sop_normalize_blocks(array $blocks): array
         }
         $type = (string) ($block['type'] ?? '');
         if ($type === 'p' || $type === 'h3' || $type === 'h4') {
-            $text = trim((string) ($block['text'] ?? ''));
+            $text = sop_normalize_markup((string) ($block['text'] ?? ''));
             if ($text !== '') {
                 $normalized[] = ['type' => $type, 'text' => $text];
             }
@@ -1584,7 +1612,7 @@ function sop_normalize_blocks(array $blocks): array
         if ($type === 'table') {
             $headers = [];
             foreach ($block['headers'] ?? [] as $header) {
-                $headers[] = trim((string) $header);
+                $headers[] = sop_normalize_markup((string) $header);
             }
             $rows = [];
             foreach ($block['rows'] ?? [] as $row) {
@@ -1593,7 +1621,7 @@ function sop_normalize_blocks(array $blocks): array
                 }
                 $cells = [];
                 foreach ($row as $cell) {
-                    $cells[] = trim((string) $cell);
+                    $cells[] = sop_normalize_markup((string) $cell);
                 }
                 if (array_filter($cells, static fn(string $cell): bool => $cell !== '')) {
                     $rows[] = $cells;
@@ -1613,7 +1641,7 @@ function sop_normalize_blocks(array $blocks): array
                 'type' => 'image',
                 'file' => $file,
                 'alt' => trim((string) ($block['alt'] ?? '')),
-                'caption' => trim((string) ($block['caption'] ?? '')),
+                'caption' => sop_normalize_markup((string) ($block['caption'] ?? '')),
             ];
         }
     }
@@ -1628,7 +1656,7 @@ function sop_blocks(array $sop): array
 
     $blocks = [];
     foreach ($sop['body'] ?? [] as $paragraph) {
-        $text = trim((string) $paragraph);
+        $text = sop_normalize_markup((string) $paragraph);
         if ($text !== '') {
             $blocks[] = ['type' => 'p', 'text' => $text];
         }
@@ -1665,23 +1693,23 @@ function sop_block_texts(array $block): array
 {
     $type = (string) ($block['type'] ?? '');
     if ($type === 'p' || $type === 'h3' || $type === 'h4') {
-        return [trim((string) ($block['text'] ?? ''))];
+        return [sop_plain_markup((string) ($block['text'] ?? ''))];
     }
     if ($type === 'ul') {
         $parts = [];
         foreach ($block['items'] ?? [] as $item) {
-            $parts[] = trim((string) (is_array($item) ? ($item['text'] ?? '') : $item));
+            $parts[] = sop_plain_markup((string) (is_array($item) ? ($item['text'] ?? '') : $item));
         }
         return $parts;
     }
     if ($type === 'table') {
         $parts = [];
         foreach ($block['headers'] ?? [] as $header) {
-            $parts[] = trim((string) $header);
+            $parts[] = sop_plain_markup((string) $header);
         }
         foreach ($block['rows'] ?? [] as $row) {
             foreach (is_array($row) ? $row : [] as $cell) {
-                $parts[] = trim((string) $cell);
+                $parts[] = sop_plain_markup((string) $cell);
             }
         }
         return $parts;
@@ -1689,7 +1717,7 @@ function sop_block_texts(array $block): array
     if ($type === 'image') {
         return [
             trim((string) ($block['alt'] ?? '')),
-            trim((string) ($block['caption'] ?? '')),
+            sop_plain_markup((string) ($block['caption'] ?? '')),
         ];
     }
     return [];
@@ -1782,7 +1810,7 @@ function sop_highlight(string $text, string $query): string
     $safe = h($text);
     $query = trim($query);
     if ($query === '') {
-        return $safe;
+        return sop_apply_bold($safe);
     }
 
     $highlighted = preg_replace(
@@ -1791,7 +1819,7 @@ function sop_highlight(string $text, string $query): string
         $safe
     );
 
-    return is_string($highlighted) ? $highlighted : $safe;
+    return sop_apply_bold(is_string($highlighted) ? $highlighted : $safe);
 }
 
 function sop_page_url(int $page, string $query = ''): string
@@ -1871,11 +1899,11 @@ function sop_render_editor_blocks(array $blocks, string $mediaEndpoint = 'sop-me
     foreach ($blocks as $block) {
         $type = (string) ($block['type'] ?? '');
         if ($type === 'p') {
-            echo '<p contenteditable="true" data-sop-block="p" data-placeholder="Write a paragraph">' . h((string) ($block['text'] ?? '')) . '</p>';
+            echo '<p contenteditable="true" data-sop-block="p" data-placeholder="Write a paragraph">' . sop_editor_html((string) ($block['text'] ?? '')) . '</p>';
             continue;
         }
         if ($type === 'h3' || $type === 'h4') {
-            echo '<' . $type . ' class="sop-subhead" contenteditable="true" data-sop-block="' . h($type) . '" data-placeholder="Heading">' . h((string) ($block['text'] ?? '')) . '</' . $type . '>';
+            echo '<' . $type . ' class="sop-subhead" contenteditable="true" data-sop-block="' . h($type) . '" data-placeholder="Heading">' . sop_editor_html((string) ($block['text'] ?? '')) . '</' . $type . '>';
             continue;
         }
         if ($type === 'ul') {
@@ -1883,7 +1911,7 @@ function sop_render_editor_blocks(array $blocks, string $mediaEndpoint = 'sop-me
             foreach ($block['items'] ?? [] as $item) {
                 $text = is_array($item) ? (string) ($item['text'] ?? '') : (string) $item;
                 $level = is_array($item) ? (int) ($item['level'] ?? 0) : 0;
-                echo '<li' . ($level > 0 ? ' class="sop-subitem"' : '') . '><span contenteditable="true" data-placeholder="Bullet point">' . h($text) . '</span></li>';
+                echo '<li' . ($level > 0 ? ' class="sop-subitem"' : '') . '><span contenteditable="true" data-placeholder="Bullet point">' . sop_editor_html($text) . '</span></li>';
             }
             echo '</ul>';
             continue;
@@ -1894,7 +1922,7 @@ function sop_render_editor_blocks(array $blocks, string $mediaEndpoint = 'sop-me
             if ($headers) {
                 echo '<thead><tr>';
                 foreach ($headers as $header) {
-                    echo '<th contenteditable="true">' . h((string) $header) . '</th>';
+                    echo '<th contenteditable="true">' . sop_editor_html((string) $header) . '</th>';
                 }
                 echo '</tr></thead>';
             }
@@ -1902,7 +1930,7 @@ function sop_render_editor_blocks(array $blocks, string $mediaEndpoint = 'sop-me
             foreach ($block['rows'] ?? [] as $row) {
                 echo '<tr>';
                 foreach (is_array($row) ? $row : [] as $cell) {
-                    echo '<td contenteditable="true">' . h((string) $cell) . '</td>';
+                    echo '<td contenteditable="true">' . sop_editor_html((string) $cell) . '</td>';
                 }
                 echo '</tr>';
             }
@@ -1919,7 +1947,7 @@ function sop_render_editor_blocks(array $blocks, string $mediaEndpoint = 'sop-me
             $caption = (string) ($block['caption'] ?? '');
             echo '<figure class="sop-figure" data-sop-block="image" data-file="' . h($file) . '" data-alt="' . h($alt) . '">';
             echo '<img src="' . h($url) . '" alt="' . h($alt !== '' ? $alt : $caption) . '">';
-            echo '<figcaption contenteditable="true" data-placeholder="Image caption">' . h($caption) . '</figcaption>';
+            echo '<figcaption contenteditable="true" data-placeholder="Image caption">' . sop_editor_html($caption) . '</figcaption>';
             echo '<button class="btn btn-secondary sop-image-remove" type="button" data-sop-remove-image>Remove image</button>';
             echo '</figure>';
         }

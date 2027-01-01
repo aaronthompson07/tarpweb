@@ -79,6 +79,7 @@ function changelog_history(): array
         ['1.0.72', '2026-12-31', 'Staff profile files', 'Added an optional staff photo, in-city phone number, and bank account on My profile, visible to the staff member and Department Heads.'],
         ['1.0.73', '2026-12-31', 'High Command titles', 'Added official titles for ER-5 through ER-8: Lead of ER, Lead of Surgery, Lead of Psych, and Lead of FTO.'],
         ['1.0.74', '2026-12-31', 'Promotion date on notes', 'Moved the last promotion date off the staff roster and onto Admin Employee notes.'],
+        ['1.0.75', '2026-12-31', 'SOP bold text', 'Added a Bold button so Department Heads can emphasize selected text in the SOP book.'],
     ];
 }
 

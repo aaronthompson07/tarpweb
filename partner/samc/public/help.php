@@ -161,7 +161,7 @@ if ($isPatient) {
             <h2>SOPs</h2>
             <ul>
               <li>Open the SOP book to read hospital procedures. Use the contents list to jump to a chapter.</li>
-              <li>Department Heads edit the SOP book from Admin.</li>
+              <li>Department Heads edit the SOP book from Admin. Select text and use Bold to emphasize it.</li>
               <?php if ($canSurgeon): ?>
               <li>Surgeon SOPs is in the left menu. Only surgeons can see and edit that book.</li>
               <?php endif; ?>

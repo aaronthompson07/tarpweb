@@ -282,24 +282,45 @@ function initSopEditor() {
 
   const cleanText = (value) => value.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
 
+  const isBoldNode = (node) => {
+    if (!(node instanceof HTMLElement)) return false;
+    if (node.tagName === "B" || node.tagName === "STRONG") return true;
+    const weight = node.style && node.style.fontWeight;
+    return weight === "bold" || weight === "700";
+  };
+
+  const serializeRich = (root) => {
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return node.nodeValue || "";
+      }
+      if (!(node instanceof HTMLElement)) return "";
+      const inner = [...node.childNodes].map(walk).join("");
+      if (!isBoldNode(node)) return inner;
+      const text = cleanText(inner);
+      return text ? `**${text}**` : "";
+    };
+    return cleanText(walk(root));
+  };
+
   const serializeBlocks = () => {
     const blocks = [];
     [...blocksField.children].forEach((node) => {
       if (!(node instanceof HTMLElement)) return;
       if (node.matches("p")) {
-        const text = cleanText(node.textContent || "");
+        const text = serializeRich(node);
         if (text) blocks.push({ type: "p", text });
         return;
       }
       if (node.matches("h3, h4")) {
-        const text = cleanText(node.textContent || "");
+        const text = serializeRich(node);
         if (text) blocks.push({ type: node.tagName.toLowerCase(), text });
         return;
       }
       if (node.matches("ul")) {
         const items = [...node.querySelectorAll("li")]
           .map((item) => ({
-            text: cleanText((item.querySelector("span") || item).textContent || ""),
+            text: serializeRich(item.querySelector("span") || item),
             level: item.classList.contains("sop-subitem") ? 1 : 0,
           }))
           .filter((item) => item.text);
@@ -309,9 +330,9 @@ function initSopEditor() {
       if (node.matches("[data-sop-block='table']")) {
         const table = node.querySelector("table");
         if (!table) return;
-        const headers = [...table.querySelectorAll("thead th")].map((cell) => cleanText(cell.textContent || ""));
+        const headers = [...table.querySelectorAll("thead th")].map((cell) => serializeRich(cell));
         const rows = [...table.querySelectorAll("tbody tr")].map((row) =>
-          [...row.querySelectorAll("td")].map((cell) => cleanText(cell.textContent || ""))
+          [...row.querySelectorAll("td")].map((cell) => serializeRich(cell))
         ).filter((row) => row.some(Boolean));
         if (headers.some(Boolean) || rows.length) {
           blocks.push({ type: "table", headers, rows });
@@ -321,7 +342,8 @@ function initSopEditor() {
       if (node.matches("[data-sop-block='image']")) {
         const file = node.dataset.file || "";
         if (!file) return;
-        const caption = cleanText((node.querySelector("figcaption") || {}).textContent || "");
+        const captionNode = node.querySelector("figcaption");
+        const caption = captionNode ? serializeRich(captionNode) : "";
         blocks.push({
           type: "image",
           file,
@@ -433,6 +455,24 @@ function initSopEditor() {
     serialize();
   };
 
+  const applyBold = () => {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+    const anchor = selection.anchorNode;
+    const element = anchor instanceof HTMLElement ? anchor : anchor && anchor.parentElement;
+    if (!(element instanceof HTMLElement) || !element.closest("[data-sop-field='blocks']")) return;
+    document.execCommand("bold");
+    serialize();
+  };
+
+  const boldButton = sopEditor.querySelector("[data-sop-bold]");
+  if (boldButton) {
+    boldButton.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+    });
+    boldButton.addEventListener("click", applyBold);
+  }
+
   sopEditor.querySelectorAll("[data-sop-add]").forEach((button) => {
     button.addEventListener("click", () => {
       if (button.dataset.sopAdd === "bullet") {
@@ -485,6 +525,12 @@ function initSopEditor() {
   sopEditor.addEventListener("keydown", (event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
+
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "b") {
+      event.preventDefault();
+      applyBold();
+      return;
+    }
 
     if ((target === chapterField || target === titleField) && event.key === "Enter") {
       event.preventDefault();

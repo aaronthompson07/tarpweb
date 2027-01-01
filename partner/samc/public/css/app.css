@@ -1461,6 +1461,8 @@ body:has(.home-wrap) .site-footer .wrap {
 .book-page h2, .book-page h3, .book-page h4, .book-page p, .book-page li, .book-page td, .book-page th { color: #12304f; }
 .book-page .eyebrow { color: #0b6f8a; }
 .book-page .list li::before { background: linear-gradient(135deg, #2daaff, #e292f8); }
+.book-page strong,
+.sop-editor-book strong { font-weight: 800; }
 .book-page .sop-subhead {
   margin: 22px 0 8px;
   font-size: 1.05rem;
