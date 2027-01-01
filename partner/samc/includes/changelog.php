@@ -80,6 +80,7 @@ function changelog_history(): array
         ['1.0.73', '2026-12-31', 'High Command titles', 'Added official titles for ER-5 through ER-8: Lead of ER, Lead of Surgery, Lead of Psych, and Lead of FTO.'],
         ['1.0.74', '2026-12-31', 'Promotion date on notes', 'Moved the last promotion date off the staff roster and onto Admin Employee notes.'],
         ['1.0.75', '2026-12-31', 'SOP bold text', 'Added a Bold button so Department Heads can emphasize selected text in the SOP book.'],
+        ['1.0.76', '2026-12-31', 'SOP underline text', 'Added an Underline button so Department Heads can underline selected text in the SOP book.'],
     ];
 }
 

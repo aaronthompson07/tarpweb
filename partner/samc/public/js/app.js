@@ -289,16 +289,29 @@ function initSopEditor() {
     return weight === "bold" || weight === "700";
   };
 
+  const isUnderlineNode = (node) => {
+    if (!(node instanceof HTMLElement)) return false;
+    if (node.tagName === "U") return true;
+    const decoration = ((node.style && (node.style.textDecorationLine || node.style.textDecoration)) || "").toLowerCase();
+    return decoration.includes("underline");
+  };
+
   const serializeRich = (root) => {
     const walk = (node) => {
       if (node.nodeType === Node.TEXT_NODE) {
         return node.nodeValue || "";
       }
       if (!(node instanceof HTMLElement)) return "";
-      const inner = [...node.childNodes].map(walk).join("");
-      if (!isBoldNode(node)) return inner;
-      const text = cleanText(inner);
-      return text ? `**${text}**` : "";
+      let inner = [...node.childNodes].map(walk).join("");
+      if (isUnderlineNode(node)) {
+        const text = cleanText(inner);
+        inner = text ? `__${text}__` : "";
+      }
+      if (isBoldNode(node)) {
+        const text = cleanText(inner);
+        inner = text ? `**${text}**` : "";
+      }
+      return inner;
     };
     return cleanText(walk(root));
   };
@@ -455,23 +468,27 @@ function initSopEditor() {
     serialize();
   };
 
-  const applyBold = () => {
+  const applyFormat = (command) => {
     const selection = window.getSelection();
     if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
     const anchor = selection.anchorNode;
     const element = anchor instanceof HTMLElement ? anchor : anchor && anchor.parentElement;
     if (!(element instanceof HTMLElement) || !element.closest("[data-sop-field='blocks']")) return;
-    document.execCommand("bold");
+    document.execCommand(command);
     serialize();
   };
 
-  const boldButton = sopEditor.querySelector("[data-sop-bold]");
-  if (boldButton) {
-    boldButton.addEventListener("mousedown", (event) => {
+  const bindFormatButton = (selector, command) => {
+    const button = sopEditor.querySelector(selector);
+    if (!button) return;
+    button.addEventListener("mousedown", (event) => {
       event.preventDefault();
     });
-    boldButton.addEventListener("click", applyBold);
-  }
+    button.addEventListener("click", () => applyFormat(command));
+  };
+
+  bindFormatButton("[data-sop-bold]", "bold");
+  bindFormatButton("[data-sop-underline]", "underline");
 
   sopEditor.querySelectorAll("[data-sop-add]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -528,7 +545,13 @@ function initSopEditor() {
 
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "b") {
       event.preventDefault();
-      applyBold();
+      applyFormat("bold");
+      return;
+    }
+
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "u") {
+      event.preventDefault();
+      applyFormat("underline");
       return;
     }
 

@@ -2429,12 +2429,13 @@ render_header('Admin', 'admin', $user, $section);
           <input type="hidden" name="blocks" value="<?= h(json_encode($sopDraft['blocks'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]') ?>">
           <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden data-sop-image-input>
 
-          <p class="sop-editor-hint">Click any text on the page to edit it. Select text and use Bold to emphasize it. Press Enter to start a new paragraph or bullet. Use Add image for charts and photos. Images must be 2 MB or smaller.</p>
+          <p class="sop-editor-hint">Click any text on the page to edit it. Select text and use Bold or Underline to emphasize it. Press Enter to start a new paragraph or bullet. Use Add image for charts and photos. Images must be 2 MB or smaller.</p>
           <div class="sop-editor-toolbar">
             <button class="btn btn-secondary" type="button" data-sop-add="paragraph">Add paragraph</button>
             <button class="btn btn-secondary" type="button" data-sop-add="bullet">Add bullet</button>
             <button class="btn btn-secondary" type="button" data-sop-add="heading">Add heading</button>
             <button class="btn btn-secondary" type="button" data-sop-bold>Bold</button>
+            <button class="btn btn-secondary" type="button" data-sop-underline>Underline</button>
             <button class="btn btn-secondary" type="button" data-sop-add="image">Add image</button>
           </div>
 

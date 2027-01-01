@@ -1540,6 +1540,8 @@ function sop_media_url(string $file, string $endpoint = 'sop-media.php'): string
 function sop_plain_markup(string $text): string
 {
     $plain = preg_replace('/\*\*(.+?)\*\*/s', '$1', $text);
+    $plain = is_string($plain) ? $plain : $text;
+    $plain = preg_replace('/__(.+?)__/s', '$1', $plain);
     return trim(is_string($plain) ? $plain : $text);
 }
 
@@ -1548,21 +1550,25 @@ function sop_normalize_markup(string $text): string
     $text = str_replace("\u{00A0}", ' ', $text);
     $text = preg_replace('/<\s*(strong|b)\b[^>]*>/i', '**', $text) ?? $text;
     $text = preg_replace('/<\s*\/\s*(strong|b)\s*>/i', '**', $text) ?? $text;
+    $text = preg_replace('/<\s*u\b[^>]*>/i', '__', $text) ?? $text;
+    $text = preg_replace('/<\s*\/\s*u\s*>/i', '__', $text) ?? $text;
     $text = strip_tags($text);
     $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $text = preg_replace('/\s+/u', ' ', $text) ?? $text;
     return trim($text);
 }
 
-function sop_apply_bold(string $escaped): string
+function sop_apply_markup(string $escaped): string
 {
     $formatted = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $escaped);
+    $formatted = is_string($formatted) ? $formatted : $escaped;
+    $formatted = preg_replace('/__(.+?)__/s', '<u>$1</u>', $formatted);
     return is_string($formatted) ? $formatted : $escaped;
 }
 
 function sop_editor_html(string $text): string
 {
-    return sop_apply_bold(h($text));
+    return sop_apply_markup(h($text));
 }
 
 function sop_normalize_list_items(array $items): array
@@ -1810,7 +1816,7 @@ function sop_highlight(string $text, string $query): string
     $safe = h($text);
     $query = trim($query);
     if ($query === '') {
-        return sop_apply_bold($safe);
+        return sop_apply_markup($safe);
     }
 
     $highlighted = preg_replace(
@@ -1819,7 +1825,7 @@ function sop_highlight(string $text, string $query): string
         $safe
     );
 
-    return sop_apply_bold(is_string($highlighted) ? $highlighted : $safe);
+    return sop_apply_markup(is_string($highlighted) ? $highlighted : $safe);
 }
 
 function sop_page_url(int $page, string $query = ''): string

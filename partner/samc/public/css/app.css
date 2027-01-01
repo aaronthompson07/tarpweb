@@ -1463,6 +1463,8 @@ body:has(.home-wrap) .site-footer .wrap {
 .book-page .list li::before { background: linear-gradient(135deg, #2daaff, #e292f8); }
 .book-page strong,
 .sop-editor-book strong { font-weight: 800; }
+.book-page u,
+.sop-editor-book u { text-decoration: underline; }
 .book-page .sop-subhead {
   margin: 22px 0 8px;
   font-size: 1.05rem;
