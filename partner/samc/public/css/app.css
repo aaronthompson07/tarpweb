@@ -777,6 +777,18 @@ textarea { min-height: 110px; resize: vertical; }
   color: var(--cyan);
   font-weight: 800;
 }
+.staff-promotion {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 14px 0 8px;
+}
+.staff-promotion p { margin: 0; }
+.staff-promotion label {
+  display: grid;
+  gap: 6px;
+}
 .staff-note-form { margin: 16px 0 22px; }
 .staff-note-list { display: grid; gap: 12px; }
 .staff-note {

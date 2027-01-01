@@ -154,7 +154,6 @@ if ($isPatient) {
               <li>If someone is on an approved LOA, the roster hides their callsign and hours and shows LOA in the top right of the card.</li>
               <li>A CNA roster box turns yellow if Lemon is still incomplete 30 days after they joined CNA.</li>
               <li>Fourteen days after a CNA earns Lemon, they are promoted to Registered Nurse automatically.</li>
-              <li>Each roster card shows the last promotion date when Department Heads have marked one.</li>
             </ul>
           </article>
 
@@ -355,8 +354,8 @@ if ($isPatient) {
                   <li>Feedback shows confidential survey answers and averages. The page does not show who submitted a survey.</li>
                   <li>Ideas lists every department idea with the staff member who submitted it.</li>
                 <?php endif; ?>
-                <li>Logs records who did what and when. Certifications lets Department Heads add or remove certs. Roster is where staff are added, moved, or removed, and where Department Heads mark each person’s last promotion date.</li>
-                <li>Pending approvals holds claims that need Department Heads. LOA holds leave requests for Department Heads to approve, deny, or end. Employee notes stores disciplinary notes and points.</li>
+                <li>Logs records who did what and when. Certifications lets Department Heads add or remove certs. Roster is where staff are added, moved, or removed.</li>
+                <li>Pending approvals holds claims that need Department Heads. LOA holds leave requests for Department Heads to approve, deny, or end. Employee notes stores disciplinary notes, points, and each person’s last promotion date.</li>
                 <?php if ($isHighCommand): ?>
                   <li>Staff files shows each person’s optional photo, in-city phone number, and bank account. Only Department Heads can open that list.</li>
                 <?php endif; ?>

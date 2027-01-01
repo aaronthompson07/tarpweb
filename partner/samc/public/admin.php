@@ -364,8 +364,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ? $target['name'] . ' no longer has a last promotion date.'
                 : $target['name'] . ' last promotion is marked ' . format_promotion_date((string) $updated['last_promoted_at']) . '.';
             audit_log('Updated last promotion', $flash);
-            $section = 'roster';
-            $rosterAnchor = (string) ($updated['group'] ?? '');
+            $section = 'notes';
+            $_GET['notes_for'] = (string) $employeeId;
         } elseif ($action === 'unlink_gmail') {
             $employeeId = (int) ($_POST['employee_id'] ?? 0);
             $target = employee_by_id($employeeId);
@@ -680,7 +680,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (in_array($action, ['approve_claim', 'deny_claim'], true)) {
             $section = 'approvals';
         }
-        if (in_array($action, ['add_staff_note', 'delete_staff_note'], true)) {
+        if (in_array($action, ['add_staff_note', 'delete_staff_note', 'edit_last_promotion'], true)) {
             $section = 'notes';
             $_GET['notes_for'] = (string) ($_POST['employee_id'] ?? '');
         }
@@ -2696,7 +2696,7 @@ render_header('Admin', 'admin', $user, $section);
         </div>
         <p><?= count($employees) ?> people</p>
       </div>
-      <p class="muted"><?= $canEdit ? 'Save a callsign to set it by hand. Moving someone to another group gives them the next open callsign for that group and marks today as their last promotion. Save a last promotion date to set it by hand. Removing someone frees their callsign so it can be used again. The ER-1 through ER-4 section is Department Heads, and those callsigns keep their chief titles. The ER-5 through ER-8 section is High Command, and those callsigns keep their lead titles.' : 'Medical Board can view the roster, Google links, last promotion dates, and termination reasons. Changes stay with Department Heads.' ?></p>
+      <p class="muted"><?= $canEdit ? 'Save a callsign to set it by hand. Moving someone to another group gives them the next open callsign for that group and marks today as their last promotion. Removing someone frees their callsign so it can be used again. The ER-1 through ER-4 section is Department Heads, and those callsigns keep their chief titles. The ER-5 through ER-8 section is High Command, and those callsigns keep their lead titles.' : 'Medical Board can view the roster, Google links, and termination reasons. Changes stay with Department Heads.' ?></p>
       <div class="chip-row">
         <?php foreach ($groups as $key => $label): ?>
           <a class="chip" href="#admin-roster-<?= h($key) ?>"><?= h($label) ?></a>
@@ -2729,7 +2729,6 @@ render_header('Admin', 'admin', $user, $section);
                       <?php if (roster_group_has_title($key)): ?>
                         <th>Title</th>
                       <?php endif; ?>
-                      <th>Last promotion</th>
                       <th>Remove</th>
                     </tr>
                   </thead>
@@ -2794,19 +2793,6 @@ render_header('Admin', 'admin', $user, $section);
                         <?php if (roster_group_has_title($key)): ?>
                           <td><?= h(employee_roster_title($employee) !== '' ? employee_roster_title($employee) : '—') ?></td>
                         <?php endif; ?>
-                        <td>
-                          <?php if ($canEdit): ?>
-                            <form method="post" class="inline-edit promotion-edit">
-                              <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
-                              <input type="hidden" name="action" value="edit_last_promotion">
-                              <input type="hidden" name="employee_id" value="<?= h($employee['id']) ?>">
-                              <input type="date" name="last_promoted_at" value="<?= h((string) ($employee['last_promoted_at'] ?? '')) ?>" max="<?= h((new DateTimeImmutable('now'))->format('Y-m-d')) ?>" aria-label="Last promotion for <?= h($employee['name']) ?>">
-                              <button class="btn btn-secondary edit-toggle" type="submit">Save</button>
-                            </form>
-                          <?php else: ?>
-                            <?= h(format_promotion_date((string) ($employee['last_promoted_at'] ?? ''))) ?>
-                          <?php endif; ?>
-                        </td>
                         <td>
                           <?php if (!$canEdit): ?>
                             <span class="muted">View only</span>
@@ -2891,7 +2877,7 @@ render_header('Admin', 'admin', $user, $section);
     <?php elseif ($section === 'notes'): ?>
       <section class="panel staff-notes" id="staff-notes">
         <h2>Employee notes and points</h2>
-        <p class="muted"><?= $canEdit ? 'Add disciplinary notes or any other employee note. Each note records who wrote it. Points can be positive or negative and are totaled for that person.' : 'View disciplinary notes and points. Each note records who wrote it.' ?></p>
+        <p class="muted"><?= $canEdit ? 'Add disciplinary notes or any other employee note. Each note records who wrote it. Points can be positive or negative and are totaled for that person. Last promotion dates are marked here.' : 'View disciplinary notes, points, and last promotion dates. Each note records who wrote it.' ?></p>
         <form method="get" class="staff-notes-picker">
           <input type="hidden" name="section" value="notes">
           <label>Staff member
@@ -2914,6 +2900,21 @@ render_header('Admin', 'admin', $user, $section);
               <h3><?= h(employee_identifier($notesEmployee) !== '' ? employee_identifier($notesEmployee) : 'No callsign') ?></h3>
             </div>
             <p class="staff-points">Points: <?= h((string) $selectedPoints) ?></p>
+          </div>
+          <div class="staff-promotion">
+            <?php if ($canEdit): ?>
+              <form method="post" class="inline-edit promotion-edit">
+                <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
+                <input type="hidden" name="action" value="edit_last_promotion">
+                <input type="hidden" name="employee_id" value="<?= h((string) $notesEmployee['id']) ?>">
+                <label>Last promotion
+                  <input type="date" name="last_promoted_at" value="<?= h((string) ($notesEmployee['last_promoted_at'] ?? '')) ?>" max="<?= h((new DateTimeImmutable('now'))->format('Y-m-d')) ?>" aria-label="Last promotion for <?= h($notesEmployee['name']) ?>">
+                </label>
+                <button class="btn btn-secondary edit-toggle" type="submit">Save</button>
+              </form>
+            <?php else: ?>
+              <p>Last promotion <?= h(format_promotion_date((string) ($notesEmployee['last_promoted_at'] ?? ''))) ?></p>
+            <?php endif; ?>
           </div>
           <?php if ($canEdit): ?>
           <form method="post" class="form staff-note-form">
