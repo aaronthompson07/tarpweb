@@ -81,7 +81,7 @@ function roster_callsign_ranges(): array
 
 function roster_group_has_title(string $group): bool
 {
-    return $group === 'high_command';
+    return $group === 'high_command' || $group === 'attending_mds';
 }
 
 function high_command_title_for_callsign(string $callsign): string
@@ -91,6 +91,10 @@ function high_command_title_for_callsign(string $callsign): string
         'ER-2' => 'Chief Executive Officer',
         'ER-3' => 'Chief Administrative Officer',
         'ER-4' => 'Chief Clinical Officer',
+        'ER-5' => 'Lead of ER',
+        'ER-6' => 'Lead of Surgery',
+        'ER-7' => 'Lead of Psych',
+        'ER-8' => 'Lead of FTO',
         default => '',
     };
 }
@@ -346,6 +350,9 @@ function store_ensure(): void
         if (cna_lemon_dates_need_sync()) {
             sync_cna_lemon_dates();
         }
+        if (roster_titles_need_sync()) {
+            sync_roster_titles();
+        }
         process_cna_lemon_promotions();
         return;
     }
@@ -545,10 +552,10 @@ function seed_employees(): array
         ['ER-2', 'Casey Nguyen', 'high_command', 'Chief Executive Officer'],
         ['ER-3', 'Jordan Blake', 'high_command', 'Chief Administrative Officer'],
         ['ER-4', 'Samira Patel', 'high_command', 'Chief Clinical Officer'],
-        ['ER-5', 'Drew Ellis', 'attending_mds', ''],
-        ['ER-6', 'Harper Singh', 'attending_mds', ''],
-        ['ER-7', 'Logan Price', 'attending_mds', ''],
-        ['ER-8', 'Quinn Adler', 'attending_mds', ''],
+        ['ER-5', 'Drew Ellis', 'attending_mds', 'Lead of ER'],
+        ['ER-6', 'Harper Singh', 'attending_mds', 'Lead of Surgery'],
+        ['ER-7', 'Logan Price', 'attending_mds', 'Lead of Psych'],
+        ['ER-8', 'Quinn Adler', 'attending_mds', 'Lead of FTO'],
         ['ER-122', 'Reese Dalton', 'cna_cadet', ''],
         ['ER-123', 'Cameron West', 'cna_cadet', ''],
         ['ER-9', 'Taylor Brooks', 'fellow_mds', 'Fellow MD'],
@@ -3050,6 +3057,32 @@ function employee_ready_for_rn_promotion(array $employee): bool
     );
     $days = days_since_stamp($readyFrom);
     return $days !== null && $days >= 14;
+}
+
+function roster_titles_need_sync(): bool
+{
+    foreach (employees_all() as $employee) {
+        $expected = empty($employee['active'])
+            ? ''
+            : roster_title_for_assignment((string) ($employee['group'] ?? ''), employee_identifier($employee));
+        if ((string) ($employee['title'] ?? '') !== $expected) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function sync_roster_titles(): void
+{
+    store_update('employees.json', static function (array $employees): array {
+        foreach ($employees as &$employee) {
+            $employee['title'] = empty($employee['active'])
+                ? ''
+                : roster_title_for_assignment((string) ($employee['group'] ?? ''), employee_identifier($employee));
+        }
+        unset($employee);
+        return $employees;
+    });
 }
 
 function cna_lemon_dates_need_sync(): bool

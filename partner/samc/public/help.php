@@ -149,6 +149,7 @@ if ($isPatient) {
             <ul>
               <li>The roster is grouped by rank, from Department Heads through Volunteer, plus Spec Ops and Medical Board.</li>
               <li>Each person shows their callsign, name, and certifications. Callsign and hours stay at the bottom of the card. Use the group chips to jump down the page.</li>
+              <li>Department Heads ER-1 through ER-4 show their chief titles. High Command ER-5 through ER-8 show Lead of ER, Lead of Surgery, Lead of Psych, and Lead of FTO.</li>
               <li>FTO, Psych, and Surgeon sit on the first certification line. Mountain, Dive, Flight, and Lemon sit on the next line.</li>
               <li>If someone is on an approved LOA, the roster hides their callsign and hours and shows LOA in the top right of the card.</li>
               <li>A CNA roster box turns yellow if Lemon is still incomplete 30 days after they joined CNA.</li>
