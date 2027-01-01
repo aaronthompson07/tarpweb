@@ -307,7 +307,7 @@ function migrate_roster_assignments(array $employees): array
 
 function store_boot_key(): string
 {
-    return 'portal_boot_lemon_sheet';
+    return 'portal_boot_staff_profile';
 }
 
 function store_ensure(): void
@@ -332,6 +332,10 @@ function store_ensure(): void
     $uniformMedia = STORAGE_PATH . DIRECTORY_SEPARATOR . 'uniforms';
     if (!is_dir($uniformMedia)) {
         mkdir($uniformMedia, 0775, true);
+    }
+    $staffPhotos = STORAGE_PATH . DIRECTORY_SEPARATOR . 'staff-photos';
+    if (!is_dir($staffPhotos)) {
+        mkdir($staffPhotos, 0775, true);
     }
 
     db_install();
@@ -1025,6 +1029,9 @@ function add_roster_employee(array $fields): array
             'cna_started_at' => $group === 'cna_cadet' ? (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s') : '',
             'lemon_certified_at' => '',
             'last_promoted_at' => '',
+            'phone' => '',
+            'bank_account' => '',
+            'photo_filename' => '',
         ];
         $employees[] = $created;
         return $employees;
@@ -1337,6 +1344,7 @@ function delete_removed_roster_employee(int $employeeId): void
     if (!empty($target['active'])) {
         throw new RuntimeException('Remove this person from the roster before deleting them.');
     }
+    delete_staff_photo_file((string) ($target['photo_filename'] ?? ''));
 
     store_update('employees.json', static function (array $employees) use ($employeeId): array {
         return array_values(array_filter(
@@ -2511,6 +2519,21 @@ function employee_can_edit_portal(array $employee): bool
 function employee_can_view_admin(array $employee): bool
 {
     return employee_is_command($employee) || employee_is_medical_board($employee);
+}
+
+function employee_can_view_staff_files(array $employee): bool
+{
+    return employee_is_high_command($employee);
+}
+
+function employee_can_view_staff_photo(array $viewer, array $target): bool
+{
+    $viewerId = (int) ($viewer['id'] ?? 0);
+    $targetId = (int) ($target['id'] ?? 0);
+    if ($viewerId > 0 && $viewerId === $targetId) {
+        return true;
+    }
+    return employee_can_view_staff_files($viewer);
 }
 
 function employee_can_view_psych(array $employee): bool
@@ -3757,6 +3780,176 @@ function carousel_media_url(string $file): string
 {
     $file = carousel_media_filename($file);
     return $file === '' ? '' : 'carousel-media.php?f=' . rawurlencode($file);
+}
+
+function staff_photo_dir(): string
+{
+    return STORAGE_PATH . DIRECTORY_SEPARATOR . 'staff-photos';
+}
+
+function staff_photo_filename(string $file): string
+{
+    $file = basename(str_replace('\\', '/', $file));
+    if (!preg_match('/^[A-Za-z0-9._-]+$/', $file)) {
+        return '';
+    }
+    return $file;
+}
+
+function staff_photo_path(string $file): ?string
+{
+    $file = staff_photo_filename($file);
+    if ($file === '') {
+        return null;
+    }
+    $path = staff_photo_dir() . DIRECTORY_SEPARATOR . $file;
+    return is_file($path) ? $path : null;
+}
+
+function staff_photo_url(array $employee): string
+{
+    $file = staff_photo_filename((string) ($employee['photo_filename'] ?? ''));
+    $id = (int) ($employee['id'] ?? 0);
+    if ($file === '' || $id <= 0 || staff_photo_path($file) === null) {
+        return '';
+    }
+    return 'profile-media.php?id=' . $id;
+}
+
+function delete_staff_photo_file(string $filename): void
+{
+    $path = staff_photo_path($filename);
+    if ($path !== null) {
+        @unlink($path);
+    }
+}
+
+function normalize_in_city_phone(string $phone): string
+{
+    $phone = trim($phone);
+    if ($phone === '') {
+        return '';
+    }
+    if (strlen($phone) > 30) {
+        throw new RuntimeException('In-city phone numbers can be up to 30 characters.');
+    }
+    if (!preg_match('/^[0-9+\-().\s]+$/', $phone)) {
+        throw new RuntimeException('Enter an in-city phone number using numbers, spaces, dashes, or parentheses.');
+    }
+    return $phone;
+}
+
+function normalize_bank_account(string $account): string
+{
+    $account = trim($account);
+    if ($account === '') {
+        return '';
+    }
+    if (strlen($account) > 40) {
+        throw new RuntimeException('Bank account numbers can be up to 40 characters.');
+    }
+    if (!preg_match('/^[A-Za-z0-9\- ]+$/', $account)) {
+        throw new RuntimeException('Enter a bank account number using letters, numbers, spaces, or dashes.');
+    }
+    return $account;
+}
+
+function save_staff_profile_photo(int $employeeId, array $file): string
+{
+    $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
+        throw new RuntimeException('That image is larger than the 2 MB upload limit.');
+    }
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        throw new RuntimeException('Choose a photo to upload.');
+    }
+    if ($error !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('The image could not be uploaded.');
+    }
+
+    $tmp = (string) ($file['tmp_name'] ?? '');
+    if ($tmp === '' || !is_uploaded_file($tmp)) {
+        throw new RuntimeException('The image could not be uploaded.');
+    }
+
+    $info = @getimagesize($tmp);
+    if ($info === false) {
+        throw new RuntimeException('Upload a PNG, JPG, GIF, or WEBP image.');
+    }
+
+    $mime = (string) ($info['mime'] ?? '');
+    $extensions = [
+        'image/png' => 'png',
+        'image/jpeg' => 'jpg',
+        'image/gif' => 'gif',
+        'image/webp' => 'webp',
+    ];
+    if (!isset($extensions[$mime])) {
+        throw new RuntimeException('Upload a PNG, JPG, GIF, or WEBP image.');
+    }
+
+    $dir = staff_photo_dir();
+    if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        throw new RuntimeException('The staff photo folder could not be created.');
+    }
+
+    $name = 'staff-' . $employeeId . '-' . bin2hex(random_bytes(8)) . '.' . $extensions[$mime];
+    $dest = $dir . DIRECTORY_SEPARATOR . $name;
+    if (!move_uploaded_file($tmp, $dest)) {
+        throw new RuntimeException('The image could not be saved.');
+    }
+
+    return $name;
+}
+
+function save_employee_profile(array $user, string $phone, string $bank, ?array $photoFile, bool $removePhoto): array
+{
+    $employeeId = (int) ($user['id'] ?? 0);
+    if ($employeeId <= 0) {
+        throw new RuntimeException('Sign in to update your profile.');
+    }
+
+    $phone = normalize_in_city_phone($phone);
+    $bank = normalize_bank_account($bank);
+    $hasUpload = is_array($photoFile) && (int) ($photoFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+    $newPhoto = $hasUpload ? save_staff_profile_photo($employeeId, $photoFile) : '';
+    if ($newPhoto !== '') {
+        $removePhoto = false;
+    }
+
+    $oldPhoto = '';
+    $saved = null;
+    store_update('employees.json', static function (array $employees) use ($employeeId, $phone, $bank, $newPhoto, $removePhoto, &$oldPhoto, &$saved): array {
+        foreach ($employees as &$employee) {
+            if ((int) ($employee['id'] ?? 0) !== $employeeId) {
+                continue;
+            }
+            $oldPhoto = (string) ($employee['photo_filename'] ?? '');
+            $employee['phone'] = $phone;
+            $employee['bank_account'] = $bank;
+            if ($newPhoto !== '') {
+                $employee['photo_filename'] = $newPhoto;
+            } elseif ($removePhoto) {
+                $employee['photo_filename'] = '';
+            }
+            $saved = $employee;
+            break;
+        }
+        unset($employee);
+        if ($saved === null) {
+            throw new RuntimeException('Your staff record could not be found.');
+        }
+        return $employees;
+    });
+
+    if ($newPhoto !== '' && $oldPhoto !== '' && $oldPhoto !== $newPhoto) {
+        delete_staff_photo_file($oldPhoto);
+    } elseif ($removePhoto && $oldPhoto !== '') {
+        delete_staff_photo_file($oldPhoto);
+    }
+
+    audit_log('Updated profile', audit_staff_label($saved));
+    return $saved;
 }
 
 function carousel_photos_all(): array

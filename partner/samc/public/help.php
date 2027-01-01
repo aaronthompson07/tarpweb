@@ -50,6 +50,7 @@ if ($isPatient) {
           <a href="#claim-roster">Claim roster</a>
         <?php else: ?>
           <a href="#home">Home</a>
+          <a href="#profile">My profile</a>
           <a href="#roster">Staff Roster</a>
           <a href="#sops">SOPs</a>
           <a href="#timeclock">Timeclock</a>
@@ -131,6 +132,15 @@ if ($isPatient) {
               <li>Department Heads also see a Forgotten clock outs box on the right side of Home.</li>
               <li>The lottery winner shows the player name and in-city phone number after Department Heads run the draw.</li>
               <li>Hours include regular hours and prime time hours. Department Heads set the prime time window in Admin. The default is 7:00 PM to 10:00 PM Eastern.</li>
+            </ul>
+          </article>
+
+          <article class="panel" id="profile">
+            <h2>My profile</h2>
+            <ul>
+              <li>My profile is where you can add an optional photo of yourself, your in-city phone number, and your bank account number.</li>
+              <li>You can leave any of those blank, replace a photo, or remove a photo later.</li>
+              <li>Only you and Department Heads can see these details. They do not appear on Staff Roster.</li>
             </ul>
           </article>
 
@@ -346,6 +356,9 @@ if ($isPatient) {
                 <?php endif; ?>
                 <li>Logs records who did what and when. Certifications lets Department Heads add or remove certs. Roster is where staff are added, moved, or removed, and where Department Heads mark each person’s last promotion date.</li>
                 <li>Pending approvals holds claims that need Department Heads. LOA holds leave requests for Department Heads to approve, deny, or end. Employee notes stores disciplinary notes and points.</li>
+                <?php if ($isHighCommand): ?>
+                  <li>Staff files shows each person’s optional photo, in-city phone number, and bank account. Only Department Heads can open that list.</li>
+                <?php endif; ?>
                 <?php if ($isHighCommand || $isMedicalBoard): ?>
                   <li>Department Heads also manage meeting notes, carousel photos, uniforms, SOPs, the Gemini key, and new change log versions. Medical Board can view those pages.</li>
                   <li>Uniforms lets Department Heads upload male and female vertical photos and set the category, number, and variant for tops, undershirts, arms, pants, shoes, masks, bags, vests, neck, hats, and glasses, separately for every rank and certification.</li>

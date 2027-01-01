@@ -692,6 +692,40 @@ textarea { min-height: 110px; resize: vertical; }
   background: rgba(0, 24, 72, 0.5);
 }
 .admin-add { margin-top: 18px; }
+.profile-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.profile-photo,
+.profile-photo-empty {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(0, 24, 72, 0.5);
+}
+.profile-photo-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.staff-file-photo {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.profile-form { max-width: 640px; }
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .admin-roster-stack { display: grid; gap: 28px; margin-top: 8px; }
 .admin-roster-group { scroll-margin-top: 96px; }
 .remove-staff-form {

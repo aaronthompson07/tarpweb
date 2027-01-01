@@ -12,14 +12,14 @@ if (!empty($_SESSION['admin_flash'])) {
 }
 $tracks = fto_tracks();
 $section = (string) ($_GET['section'] ?? 'tasks');
-if (!in_array($section, ['tasks', 'hours', 'bonuses', 'bonus-scales', 'commission-setup', 'commissions', 'lottery', 'notices', 'feedback', 'ideas', 'certs', 'roster', 'approvals', 'loa', 'notes', 'meetings', 'carousel', 'uniforms', 'sops', 'ai', 'logs', 'changelog'], true)) {
+if (!in_array($section, ['tasks', 'hours', 'bonuses', 'bonus-scales', 'commission-setup', 'commissions', 'lottery', 'notices', 'feedback', 'ideas', 'certs', 'roster', 'approvals', 'loa', 'notes', 'staff-files', 'meetings', 'carousel', 'uniforms', 'sops', 'ai', 'logs', 'changelog'], true)) {
     $section = 'tasks';
 }
 $isHighCommand = employee_is_high_command($user);
 if (in_array($section, ['meetings', 'carousel', 'uniforms', 'sops', 'ai'], true) && !$isHighCommand && !employee_is_medical_board($user)) {
     $section = 'tasks';
 }
-if (in_array($section, ['feedback', 'ideas'], true) && !$isHighCommand) {
+if (in_array($section, ['feedback', 'ideas', 'staff-files'], true) && !$isHighCommand) {
     $section = 'tasks';
 }
 $sopId = (string) ($_GET['id'] ?? '');
@@ -2956,6 +2956,54 @@ render_header('Admin', 'admin', $user, $section);
           <?php endif; ?>
         <?php endif; ?>
       </section>
+    <?php elseif ($section === 'staff-files'): ?>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Department Heads</p>
+          <h2>Staff files</h2>
+        </div>
+      </div>
+      <p class="muted">Each person can add an optional photo, in-city phone number, and bank account on My profile. Only Department Heads can see everyone else’s details.</p>
+      <div class="admin-roster-stack">
+        <?php foreach ($adminRosterGroups as $groupKey => $members): ?>
+          <?php if (!$members) { continue; } ?>
+          <section class="admin-roster-group">
+            <h3><?= h((string) ($groups[$groupKey] ?? $groupKey)) ?></h3>
+            <div class="table-wrap">
+              <table class="punch-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Staff</th>
+                    <th>In-city phone</th>
+                    <th>Bank account</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($members as $member): ?>
+                    <?php $photoUrl = staff_photo_url($member); ?>
+                    <tr>
+                      <td>
+                        <?php if ($photoUrl !== ''): ?>
+                          <img class="staff-file-photo" src="<?= h($photoUrl) ?>" alt="">
+                        <?php else: ?>
+                          —
+                        <?php endif; ?>
+                      </td>
+                      <td>
+                        <?= h((string) $member['name']) ?>
+                        <div class="muted"><?= h(employee_identifier($member)) ?></div>
+                      </td>
+                      <td><?= h(trim((string) ($member['phone'] ?? '')) !== '' ? (string) $member['phone'] : '—') ?></td>
+                      <td><?= h(trim((string) ($member['bank_account'] ?? '')) !== '' ? (string) $member['bank_account'] : '—') ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        <?php endforeach; ?>
+      </div>
     <?php elseif ($section === 'changelog'): ?>
       <div class="section-head">
         <div>

@@ -76,6 +76,7 @@ function changelog_history(): array
         ['1.0.69', '2026-12-29', 'Home winner layout', 'Moved Employee of the Month and the lottery winner to the right side of Home, above On duty, so notices and the carousel stay in the middle.'],
         ['1.0.70', '2026-12-29', 'Home winner empty text', 'Removed the extra empty-state sentences under Employee of the Month and the lottery winner on Home.'],
         ['1.0.71', '2026-12-29', 'Bonus payout month', 'Kept monthly bonuses closed until the month ends so they cannot be viewed or marked paid while hours are still changing.'],
+        ['1.0.72', '2026-12-31', 'Staff profile files', 'Added an optional staff photo, in-city phone number, and bank account on My profile, visible to the staff member and Department Heads.'],
     ];
 }
 

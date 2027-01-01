@@ -21,7 +21,7 @@ declare(strict_types=1);
     </a>
     <p class="eyebrow">San Andreas Medical Center</p>
     <h1>Privacy Policy</h1>
-    <p class="legal-updated">Last updated: December 20, 2026</p>
+    <p class="legal-updated">Last updated: December 31, 2026</p>
     <p>This Privacy Policy explains how the SAMC Internal Portal at tarpsamc.com collects, uses, and stores information when staff and patients sign in with Google. The portal is a private roleplay operations site for San Andreas Medical Center. It is not a real hospital, clinic, or emergency service.</p>
 
     <h2>Information we collect from Google</h2>
@@ -35,6 +35,7 @@ declare(strict_types=1);
 
     <h2>Information you provide on the site</h2>
     <p>Staff accounts may store roster details such as name, callsign, rank group, certifications, training records, timeclock punches, punch-edit reasons, calendar activity, and reports submitted for cleanup.</p>
+    <p>Staff may also add an optional profile photo, in-city phone number, and bank account number. Those details are visible to the staff member and to Department Heads.</p>
     <p>Patient accounts may store a roleplay psych profile, including character first name, last name, in-game phone number, intake thoughts, selected provider, notes, conditions, and appointment requests.</p>
     <p>Department Heads may also store a reason when a roster person is removed.</p>
 

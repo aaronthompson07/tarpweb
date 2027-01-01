@@ -100,6 +100,9 @@ function render_header(string $title, string $active, array $user, string $admin
           <a href="admin.php?section=approvals" <?= $adminSection === 'approvals' ? 'aria-current="page"' : '' ?>>Pending approvals</a>
           <a href="admin.php?section=loa" <?= $adminSection === 'loa' ? 'aria-current="page"' : '' ?>><?= h(nav_item_label('LOA', $pendingLoaCount)) ?></a>
           <a href="admin.php?section=notes" <?= $adminSection === 'notes' ? 'aria-current="page"' : '' ?>>Employee notes</a>
+          <?php if (employee_is_high_command($user)): ?>
+            <a href="admin.php?section=staff-files" <?= $adminSection === 'staff-files' ? 'aria-current="page"' : '' ?>>Staff files</a>
+          <?php endif; ?>
           <?php if ($showAdminExtras): ?>
             <a href="admin.php?section=meetings" <?= $adminSection === 'meetings' ? 'aria-current="page"' : '' ?>>Meeting notes</a>
             <a href="admin.php?section=carousel" <?= $adminSection === 'carousel' ? 'aria-current="page"' : '' ?>>Carousel</a>
@@ -117,6 +120,7 @@ function render_header(string $title, string $active, array $user, string $admin
           <a href="sops.php" <?= $active === 'sops' ? 'aria-current="page"' : '' ?>>SOPs</a>
         <?php else: ?>
           <a href="dashboard.php" <?= $active === 'dashboard' ? 'aria-current="page"' : '' ?>>Home</a>
+          <a href="profile.php" <?= $active === 'profile' ? 'aria-current="page"' : '' ?>>My profile</a>
           <a href="roster.php" <?= $active === 'roster' ? 'aria-current="page"' : '' ?>>Staff Roster</a>
           <a href="sops.php" <?= $active === 'sops' ? 'aria-current="page"' : '' ?>>SOPs</a>
           <?php if (employee_is_surgeon($user)): ?>
