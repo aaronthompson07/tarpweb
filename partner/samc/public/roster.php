@@ -40,6 +40,7 @@ render_header('Staff Roster', 'roster', $user);
       <label class="sr-only" for="roster-search">Search roster</label>
       <input id="roster-search" type="search" name="q" value="<?= h($query) ?>" placeholder="Search name or callsign">
       <button class="btn btn-primary" type="submit">Search</button>
+      <a class="btn btn-secondary" href="roster-export.php">Export roster</a>
     </form>
     <div class="chip-row">
       <?php foreach ($groups as $key => $label): ?>

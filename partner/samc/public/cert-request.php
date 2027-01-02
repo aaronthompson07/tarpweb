@@ -32,37 +32,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($action === 'apply') {
             $track = (string) ($_POST['track'] ?? '');
             $statement = trim((string) ($_POST['statement'] ?? ''));
-
-            if (!isset($tracks[$track])) {
-                throw new RuntimeException('Choose a training track or certification.');
-            }
-            if (mb_strlen($statement) < 20) {
-                throw new RuntimeException('Write at least 20 characters explaining why you are applying.');
-            }
-            if (employee_has_certification($user, $track)) {
-                throw new RuntimeException('You already hold that certification.');
-            }
-            if (fto_active_application($employeeId, $track)) {
-                throw new RuntimeException('You already have an application on file for that track.');
-            }
-
-            store_update('fto.json', static function (array $applications) use ($employeeId, $track, $statement): array {
-                $applications[] = [
-                    'id' => 'app_' . bin2hex(random_bytes(6)),
-                    'employee_id' => $employeeId,
-                    'track' => $track,
-                    'statement' => $statement,
-                    'submitted_at' => (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s'),
-                    'status' => 'in_training',
-                    'trainer_id' => 0,
-                    'claimed_at' => '',
-                    'signoffs' => [],
-                    'notes' => [],
-                ];
-                return $applications;
-            });
+            create_fto_application($employeeId, $track, $statement, $user);
             $flash = 'Certification request submitted. You are now listed for FTO sign-off.';
             audit_log('Submitted cert request', 'Applied for ' . ($tracks[$track] ?? $track) . '.');
+        } elseif ($action === 'apply_for') {
+            if (!employee_can_submit_cert_request_for_others($user)) {
+                throw new RuntimeException('Only Department Heads and High Command can submit a certification request for someone else.');
+            }
+            $targetId = (int) ($_POST['employee_id'] ?? 0);
+            $target = employee_by_id($targetId);
+            if ($target === null || empty($target['active'])) {
+                throw new RuntimeException('Choose a staff member.');
+            }
+            if ($targetId === $employeeId) {
+                throw new RuntimeException('Use your own certification request form to apply for yourself.');
+            }
+            $track = (string) ($_POST['track'] ?? '');
+            $statement = trim((string) ($_POST['statement'] ?? ''));
+            create_fto_application($targetId, $track, $statement, $user);
+            $flash = 'Certification request submitted for ' . audit_staff_label($target) . '. They are now listed for FTO sign-off.';
+            audit_log('Submitted cert request', 'Submitted a ' . ($tracks[$track] ?? $track) . ' request for ' . audit_staff_label($target) . '.');
         }
     } catch (RuntimeException $exception) {
         $error = $exception->getMessage();
@@ -73,6 +62,8 @@ $myApplications = array_values(array_filter(
     fto_applications_for_employee($employeeId),
     static fn(array $application): bool => ($application['status'] ?? '') !== 'withdrawn'
 ));
+$canSubmitForOthers = employee_can_submit_cert_request_for_others($user);
+$staffChoices = $canSubmitForOthers ? cert_request_staff_choices($user) : [];
 
 render_header('Cert Request', 'cert-request', $user);
 ?>
@@ -85,14 +76,17 @@ render_header('Cert Request', 'cert-request', $user);
 </section>
 
 <section class="section">
+  <div class="wrap">
+    <?php if ($flash): ?><p class="form-status"><?= h($flash) ?></p><?php endif; ?>
+    <?php if ($error): ?><p class="form-status error"><?= h($error) ?></p><?php endif; ?>
+  </div>
   <div class="wrap fto-top">
     <?php if (employee_can_edit_portal($user)): ?>
+    <div class="cert-request-forms">
     <form class="panel form" method="post">
       <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
       <input type="hidden" name="action" value="apply">
       <h2>Submit a certification request</h2>
-      <?php if ($flash): ?><p class="form-status"><?= h($flash) ?></p><?php endif; ?>
-      <?php if ($error): ?><p class="form-status error"><?= h($error) ?></p><?php endif; ?>
       <label>Track
         <select name="track" required>
           <option value="">Select a track or certification</option>
@@ -106,12 +100,39 @@ render_header('Cert Request', 'cert-request', $user);
       </label>
       <button class="btn btn-primary" type="submit">Submit request</button>
     </form>
+    <?php if ($canSubmitForOthers): ?>
+    <form class="panel form" method="post">
+      <input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>">
+      <input type="hidden" name="action" value="apply_for">
+      <h2>Submit a request for someone else</h2>
+      <p class="muted">Department Heads and High Command can open a certification request for another staff member. The request is listed under that person for FTO sign-off.</p>
+      <label>Staff member
+        <select name="employee_id" required>
+          <option value="">Select a staff member</option>
+          <?php foreach ($staffChoices as $choice): ?>
+            <option value="<?= h((string) $choice['id']) ?>"><?= h($choice['name']) ?><?= employee_identifier($choice) !== '' ? ' · ' . h(employee_identifier($choice)) : '' ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label>Track
+        <select name="track" required>
+          <option value="">Select a track or certification</option>
+          <?php foreach ($tracks as $key => $label): ?>
+            <option value="<?= h($key) ?>"><?= h($label) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label>Why is this staff member applying?
+        <textarea name="statement" required minlength="20" placeholder="Describe their experience and why they need this track."></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Submit request for staff member</button>
+    </form>
+    <?php endif; ?>
+    </div>
     <?php else: ?>
     <div class="panel">
       <h2>View only</h2>
       <p class="muted">Medical Board can review certification requests. Applications stay with SAMC staff.</p>
-      <?php if ($flash): ?><p class="form-status"><?= h($flash) ?></p><?php endif; ?>
-      <?php if ($error): ?><p class="form-status error"><?= h($error) ?></p><?php endif; ?>
     </div>
     <?php endif; ?>
 

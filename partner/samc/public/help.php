@@ -149,6 +149,7 @@ if ($isPatient) {
             <ul>
               <li>The roster is grouped by rank, from Department Heads through Volunteer, plus Spec Ops and Medical Board.</li>
               <li>Each person shows their callsign, name, and certifications. Callsign and hours stay at the bottom of the card. Use the group chips to jump down the page.</li>
+              <li>Export roster downloads a spreadsheet with only name, callsign, level, and certs.</li>
               <li>Department Heads ER-1 through ER-4 show their chief titles. High Command ER-5 through ER-8 show Lead of ER, Lead of Surgery, Lead of Psych, and Lead of FTO.</li>
               <li>FTO, Psych, and Surgeon sit on the first certification line. Mountain, Dive, Flight, and Lemon sit on the next line.</li>
               <li>If someone is on an approved LOA, the roster hides their callsign and hours and shows LOA in the top right of the card.</li>
@@ -225,6 +226,7 @@ if ($isPatient) {
               <li>When someone is added to CNA, or moved into CNA, a Lemon certification request is opened automatically.</li>
               <li>Fourteen days after Lemon is complete, a CNA is promoted to Registered Nurse automatically.</li>
               <li>Write at least 20 characters explaining why you are applying. You can only have one open request per track.</li>
+              <li>Department Heads and High Command can also submit a certification request for another staff member from Cert Request.</li>
               <li>After you submit, a current FTO signs off each required demonstration.</li>
               <li>Lemon uses the new-hire checkoff sheet. An FTO checks each system sign-in and training item, marks Day 2, Day 3, and Day 4 complete, and can save Discord, dates, day notes, and any extra training needed. Checked boxes stay saved after a refresh.</li>
               <li>Your training card shows the FTO who claimed the record. Unclaimed means no FTO has taken it yet.</li>

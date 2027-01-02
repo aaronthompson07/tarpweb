@@ -976,6 +976,55 @@ function employees_active(): array
     ));
 }
 
+function roster_export_rows(): array
+{
+    $groups = roster_groups();
+    $active = employees_active();
+    $rows = [];
+
+    $appendGroup = static function (array $members, string $level) use (&$rows): void {
+        usort($members, static function (array $a, array $b): int {
+            $rank = static function (array $employee): int {
+                $callsign = employee_identifier($employee);
+                return str_starts_with($callsign, 'HC-') ? 0 : 1;
+            };
+            $byRank = $rank($a) <=> $rank($b);
+            return $byRank !== 0 ? $byRank : strnatcasecmp(employee_identifier($a), employee_identifier($b));
+        });
+        foreach ($members as $member) {
+            $certs = [];
+            foreach (employee_certification_map($member) as $track => $label) {
+                $certs[] = roster_certification_label($track, $label);
+            }
+            $rows[] = [
+                'name' => (string) ($member['name'] ?? ''),
+                'callsign' => employee_identifier($member),
+                'level' => $level,
+                'certs' => implode(', ', $certs),
+            ];
+        }
+    };
+
+    foreach ($groups as $key => $label) {
+        $members = array_values(array_filter(
+            $active,
+            static fn(array $employee): bool => ($employee['group'] ?? '') === $key
+        ));
+        $appendGroup($members, $label);
+    }
+
+    $known = array_keys($groups);
+    $other = array_values(array_filter(
+        $active,
+        static fn(array $employee): bool => !in_array((string) ($employee['group'] ?? ''), $known, true)
+    ));
+    if ($other) {
+        $appendGroup($other, 'Other');
+    }
+
+    return $rows;
+}
+
 function next_employee_id(array $employees): int
 {
     $max = 0;
@@ -2638,6 +2687,90 @@ function fto_active_application(int $employeeId, string $track): ?array
         }
     }
     return null;
+}
+
+function employee_can_submit_cert_request_for_others(array $employee): bool
+{
+    if (!employee_can_edit_portal($employee)) {
+        return false;
+    }
+    return roster_group_has_title((string) ($employee['group'] ?? ''));
+}
+
+function cert_request_staff_choices(array $actor): array
+{
+    $actorId = (int) ($actor['id'] ?? 0);
+    $choices = [];
+    foreach (employees_active() as $employee) {
+        if ((int) ($employee['id'] ?? 0) === $actorId) {
+            continue;
+        }
+        if (employee_is_medical_board($employee)) {
+            continue;
+        }
+        $choices[] = $employee;
+    }
+    usort($choices, static fn(array $a, array $b): int => strnatcasecmp(employee_identifier($a), employee_identifier($b)));
+    return $choices;
+}
+
+function create_fto_application(int $employeeId, string $track, string $statement, array $actor): array
+{
+    $tracks = fto_tracks();
+    $statement = trim($statement);
+    $forSelf = (int) ($actor['id'] ?? 0) === $employeeId;
+
+    if (!isset($tracks[$track])) {
+        throw new RuntimeException('Choose a training track or certification.');
+    }
+    if (mb_strlen($statement) < 20) {
+        throw new RuntimeException('Write at least 20 characters explaining why this request is being submitted.');
+    }
+
+    $employee = employee_by_id($employeeId);
+    if ($employee === null || empty($employee['active'])) {
+        throw new RuntimeException('That staff member was not found.');
+    }
+    if (employee_is_medical_board($employee)) {
+        throw new RuntimeException('Medical Board staff cannot receive a certification request.');
+    }
+    if (!$forSelf && !employee_can_submit_cert_request_for_others($actor)) {
+        throw new RuntimeException('Only Department Heads and High Command can submit a certification request for someone else.');
+    }
+    if (employee_has_certification($employee, $track)) {
+        throw new RuntimeException($forSelf ? 'You already hold that certification.' : 'That staff member already holds that certification.');
+    }
+    if (fto_active_application($employeeId, $track)) {
+        throw new RuntimeException($forSelf ? 'You already have an application on file for that track.' : 'That staff member already has an application on file for that track.');
+    }
+
+    $created = [
+        'id' => 'app_' . bin2hex(random_bytes(6)),
+        'employee_id' => $employeeId,
+        'track' => $track,
+        'statement' => $statement,
+        'submitted_at' => (new DateTimeImmutable('now'))->format('Y-m-d\TH:i:s'),
+        'status' => 'in_training',
+        'trainer_id' => 0,
+        'claimed_at' => '',
+        'signoffs' => [],
+        'notes' => [],
+    ];
+
+    store_update('fto.json', static function (array $applications) use ($created, $employeeId, $track): array {
+        foreach ($applications as $application) {
+            if ((int) ($application['employee_id'] ?? 0) !== $employeeId) {
+                continue;
+            }
+            if (($application['track'] ?? '') === $track && ($application['status'] ?? '') !== 'withdrawn') {
+                throw new RuntimeException('That staff member already has an application on file for that track.');
+            }
+        }
+        $applications[] = $created;
+        return $applications;
+    });
+
+    return $created;
 }
 
 function fto_trainer(array $application): ?array

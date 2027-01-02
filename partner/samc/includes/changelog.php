@@ -82,6 +82,8 @@ function changelog_history(): array
         ['1.0.75', '2026-12-31', 'SOP bold text', 'Added a Bold button so Department Heads can emphasize selected text in the SOP book.'],
         ['1.0.76', '2026-12-31', 'SOP underline text', 'Added an Underline button so Department Heads can underline selected text in the SOP book.'],
         ['1.0.77', '2026-12-31', 'SOP formatting and Lemon checks', 'Kept bold and underlined SOP bullets on one line in the staff book, and saved Lemon checkoff boxes when an FTO checks them or saves the sheet.'],
+        ['1.0.78', '2026-12-31', 'Cert request for staff', 'Allowed Department Heads and High Command to submit a certification request for another staff member.'],
+        ['1.0.79', '2027-01-01', 'Roster export', 'Added a roster export with name, callsign, level, and certs.'],
     ];
 }
 
